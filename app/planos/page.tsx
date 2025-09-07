@@ -18,7 +18,8 @@ import {
   Clock,
   Target,
   BarChart3,
-  Headphones
+  Headphones,
+  Gift
 } from 'lucide-react'
 
 export default function PlanosPage() {
@@ -26,95 +27,120 @@ export default function PlanosPage() {
 
   const plans = [
     {
-      name: "Starter",
-      description: "Perfeito para começar",
-      icon: Zap,
-      color: "from-cyber-green to-cyber-blue",
-      borderColor: "border-cyber-green/30",
-      popular: false,
+      name: "Free",
+      description: "Comece gratuitamente com nossa seleção essencial",
+      icon: Gift,
+      color: "from-emerald-500 to-teal-600",
+      borderColor: "border-emerald-500/30",
+      popular: true,
       prices: {
-        monthly: 30,
-        yearly: 290
+        monthly: 0,
+        yearly: 0
       },
       features: [
-        "50 automações por mês",
-        "5 integrações incluídas",
-        "Suporte por email",
-        "Dashboard básico",
-        "Templates prontos",
-        "API básica",
-        "Histórico de 30 dias",
-        "1 usuário"
+        "10 agentes de automação incluídos",
+        "Analytics.pro - Análise inteligente de planilhas",
+        "Chatbot-IA treinável para sites",
+        "Gerador de certificados profissionais",
+        "Gerador de contratos personalizados",
+        "Gerador de landing pages otimizadas",
+        "Gerador de QR codes avançados",
+        "Sistema de controle de estoque",
+        "Gerador de email marketing",
+        "Organizador de tarefas e projetos",
+        "Gerador de relatórios automáticos",
+        "Suporte via comunidade Discord",
+        "Tutoriais e documentação completa",
+        "1GB de armazenamento"
       ],
       limits: {
-        automations: "50/mês",
-        integrations: "5",
-        users: "1",
-        support: "Email"
+        automations: "10 agentes incluídos",
+        usage: "Uso ilimitado dos agentes",
+        users: "1 usuário por conta",
+        support: "Comunidade Discord",
+        storage: "1GB"
+      },
+      callToAction: {
+        text: "Começar Gratuitamente",
+        subtext: "Cadastre-se e tenha acesso imediato"
       }
     },
-    {
+  {
       name: "Professional",
-      description: "Para equipes em crescimento",
+      description: "Para equipes em crescimento que precisam de mais poder",
       icon: Crown,
       color: "from-cyber-blue to-cyber-purple",
       borderColor: "border-cyber-blue/60",
-      popular: true,
+      popular: false,
       prices: {
-        monthly: 99,
-        yearly: 990
+        monthly: 97,
+        yearly: 970
       },
       features: [
-        "500 automações por mês",
-        "Integrações ilimitadas",
-        "Suporte prioritário 24/7",
-        "Analytics avançados",
-        "Templates premium",
-        "API completa",
-        "Histórico ilimitado",
-        "Até 10 usuários",
-        "White-label disponível",
+        "Todos os agentes do plano Free",
+        "15+ agentes premium exclusivos",
+        "Integrações com WhatsApp Business",
+        "API completa para desenvolvedores",
+        "Automações com IA avançada",
+        "Templates premium personalizáveis",
+        "Analytics avançados e relatórios",
+        "Suporte prioritário via chat",
+        "Até 5 usuários por conta",
+        "10GB de armazenamento",
         "Webhooks customizados",
-        "SSO (Single Sign-On)",
-        "Backup automático"
+        "Backup automático diário",
+        "Histórico ilimitado de execuções",
+        "White-label (remover marca Zanvexis)"
       ],
       limits: {
-        automations: "500/mês",
-        integrations: "Ilimitadas",
-        users: "10",
-        support: "24/7 Prioritário"
+        automations: "25+ agentes",
+        usage: "Execuções ilimitadas",
+        users: "5 usuários",
+        support: "Chat prioritário",
+        storage: "10GB"
+      },
+      callToAction: {
+        text: "Começar Professional",
+        subtext: "7 dias grátis para testar"
       }
     },
     {
       name: "Enterprise",
-      description: "Solução corporativa completa",
+      description: "Solução corporativa completa com recursos exclusivos",
       icon: Sparkles,
       color: "from-cyber-purple to-cyber-pink",
       borderColor: "border-cyber-purple/60",
       popular: false,
       prices: {
-        monthly: 299,
-        yearly: 2990
+        monthly: 297,
+        yearly: 2970
       },
       features: [
-        "Automações ilimitadas",
-        "Integrações customizadas",
+        "Todos os recursos do Professional",
+        "Agentes customizados sob demanda",
+        "Integrações corporativas (ERP, CRM)",
         "Gerente de conta dedicado",
-        "BI e relatórios avançados",
-        "Desenvolvimento customizado",
-        "API enterprise",
-        "SLA 99.9% uptime",
+        "BI e dashboards executivos",
+        "Desenvolvimento de automações exclusivas",
+        "SLA 99.9% de uptime garantido",
         "Usuários ilimitados",
+        "Armazenamento ilimitado",
         "Compliance LGPD/GDPR",
         "Infraestrutura dedicada",
-        "Treinamento presencial",
-        "Suporte white-glove"
+        "Treinamento presencial da equipe",
+        "Suporte 24/7 com engenheiro dedicado",
+        "Consultoria estratégica mensal"
       ],
       limits: {
-        automations: "Ilimitadas",
-        integrations: "Customizadas",
+        automations: "Ilimitadas + Customizadas",
+        usage: "Sem limites",
         users: "Ilimitados",
-        support: "Dedicado"
+        support: "Engenheiro dedicado 24/7",
+        storage: "Ilimitado"
+      },
+      callToAction: {
+        text: "Falar com Consultor",
+        subtext: "Demonstração personalizada"
       }
     }
   ]
@@ -122,19 +148,31 @@ export default function PlanosPage() {
   const testimonials = [
     {
       name: "Carlos Mendes",
-      role: "CTO, TechStart",
+      role: "CEO, TechStart Brasil",
       plan: "Professional",
-      content: "ROI de 400% em 6 meses. A automação revolucionou nossa operação.",
-      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60&h=60&fit=crop&crop=face"
+      content: "Em 3 meses, automatizamos 80% dos processos repetitivos. ROI de 350% comprovado!",
+      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60&h=60&fit=crop&crop=face",
+      results: "350% ROI em 3 meses"
     },
     {
       name: "Marina Santos",
-      role: "CEO, InnovaCorp",
+      role: "Diretora de Operações, InnovaCorp",
       plan: "Enterprise",
-      content: "Suporte excepcional e resultados que superaram todas as expectativas.",
-      avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=60&h=60&fit=crop&crop=face"
+      content: "Suporte excepcional e automações que realmente transformaram nossa operação. Recomendo!",
+      avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=60&h=60&fit=crop&crop=face",
+      results: "80% menos tempo em tarefas manuais"
+    },
+    {
+      name: "Ricardo Silva",
+      role: "Fundador, AgileFlow",
+      plan: "Free",
+      content: "Comecei no plano gratuito e em 2 semanas já estava economizando 10 horas por semana!",
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face",
+      results: "10h/semana economizadas"
     }
   ]
+
+   
 
   const comparisonFeatures = [
     {
