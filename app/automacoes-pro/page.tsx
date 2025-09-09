@@ -72,8 +72,8 @@ const handleExecuteAutomation = async (automation: Automation) => {
       if (automation.isPremiumExternal) {
         console.log('🔑 Acessando automação externa Premium:', automation.name)
         
-        // Buscar API Key usando a API direta (bypass temporário)
-        const apiKeyResponse = await fetch('/api/user/api-key-direct', {
+        // Buscar API Key usando a API cookie (com verificação rigorosa)
+        const apiKeyResponse = await fetch('/api/user/api-key-cookie', {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json'
@@ -113,7 +113,7 @@ const handleExecuteAutomation = async (automation: Automation) => {
             console.log('🔄 Gerando nova API Key...')
             
             // Gerar API Key automaticamente
-            const generateResponse = await fetch('/api/user/api-key-direct', {
+            const generateResponse = await fetch('/api/user/api-key-cookie', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json'

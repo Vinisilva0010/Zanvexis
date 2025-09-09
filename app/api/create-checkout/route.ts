@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
       ],
       mode: 'subscription',
       currency: 'brl',
-      success_url: `${req.headers.get('origin')}/dashboard?success=true&plan=${planName}&userId=${userId}`,
+      success_url: `${req.headers.get('origin')}/checkout-success?session_id={CHECKOUT_SESSION_ID}&customer_id=${stripeCustomer?.id || 'none'}&subscription_id={SUBSCRIPTION_ID}`,
       cancel_url: `${req.headers.get('origin')}/planos?canceled=true`,
       metadata: {
         userId: userId,

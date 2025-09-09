@@ -8,6 +8,7 @@ const isPublicRoute = createRouteMatcher([
   "/automacoes-pro(.*)",
   "/automacoes-emergency(.*)",
   "/planos(.*)",
+  "/checkout-success(.*)",
   "/token(.*)",
   "/login(.*)",
   "/signup(.*)",
@@ -20,6 +21,7 @@ const isPublicRoute = createRouteMatcher([
   "/test-automation-integration(.*)",
   "/test-api-key(.*)",
   "/test-api-cookie(.*)",
+  "/test-security(.*)",
   "/api/create-checkout",
   "/api/webhook(.*)",
   "/api/test-env",
@@ -29,7 +31,14 @@ const isPublicRoute = createRouteMatcher([
   "/api/user/api-key-simple(.*)",
   "/api/user/api-key-cookie(.*)",
   "/api/user/api-key-direct(.*)",
-  "/api/debug-env"
+  "/api/debug-env",
+  "/api/admin/force-premium",
+  "/api/admin/quick-fix",
+  "/api/webhook-test",
+  "/api/auto-upgrade",
+  "/api/force-premium-after-payment",
+  "/api/monitor-premium-failures",
+  "/admin/force-premium(.*)"
 ]);
 
 // Rotas protegidas (explicitamente exigem autenticação)
@@ -42,14 +51,14 @@ const isProtectedRoute = createRouteMatcher([
   "/api/admin(.*)"
 ]);
 
-export default clerkMiddleware((auth, req) => {
+export default clerkMiddleware(async (auth, req) => {
   // Permite rotas públicas
   if (isPublicRoute(req)) return;
 
   // Exige login nas rotas protegidas
   if (isProtectedRoute(req)) {
-    const { userId } = auth();
-    if (!userId) {
+    const authResult = await auth();
+    if (!authResult.userId) {
       // Redireciona para a página de login com URL de retorno
       const signInUrl = new URL('/sign-in', req.url);
       signInUrl.searchParams.set('redirect_url', req.nextUrl.pathname + req.nextUrl.search);

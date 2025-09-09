@@ -35,30 +35,14 @@ export async function GET(req: NextRequest) {
       }, { status: 401 });
     }
     
-    // Para o usuário específico (vns.pontual77@gmail.com), sempre retornar como premium
-    // Esta é uma solução temporária enquanto corrigimos o Clerk
-    const userId = 'user_30svRdrNKQqbqHojPyR6MDdc7RK'; // ID conhecido do usuário
-    const userEmail = 'vns.pontual77@gmail.com';
+    // CORREÇÃO: Verificar se usuário realmente é Premium
+    console.log('❌ API Direta está sendo usada - esta API deve ser removida em produção');
     
-    // Gerar API key sempre
-    const timestamp = Date.now();
-    const random = Math.random().toString(36).substring(2, 15);
-    const apiKey = `zx_${userId}_${timestamp}_${random}`;
-    
-    console.log('✅ API Key gerada (método direto):', apiKey.substring(0, 30) + '...');
-    
-    return NextResponse.json({
-      hasApiKey: true,
-      isPremium: true,
-      apiKey: apiKey,
-      method: 'direct-bypass',
-      debug: {
-        userId,
-        userEmail,
-        generated: new Date().toISOString(),
-        note: 'Temporary bypass for premium user while fixing Clerk auth'
-      }
-    });
+    return NextResponse.json({ 
+      error: 'Esta API foi desabilitada por segurança',
+      message: 'Use a API principal para verificação de plano Premium',
+      debug: 'API direct bypass removida para evitar acesso não autorizado'
+    }, { status: 403 });
 
   } catch (error) {
     console.error('❌ Erro na API direta:', error);

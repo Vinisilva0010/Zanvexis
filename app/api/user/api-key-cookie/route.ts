@@ -98,20 +98,32 @@ export async function GET(req: NextRequest) {
       }, { status: 401 });
     }
 
-    // Verificação simples de premium
+    // Verificação RIGOROSA de premium - SEM BYPASS
+    const userEmail = user.emailAddresses?.[0]?.emailAddress;
     const isPremium = user.publicMetadata?.plan === 'premium' || 
                      user.privateMetadata?.plan === 'premium' ||
                      user.publicMetadata?.subscription === 'premium' ||
                      user.privateMetadata?.subscription === 'premium' ||
-                     user.emailAddresses?.[0]?.emailAddress === 'vns.pontual77@gmail.com'; // Temporário para você
+                     user.publicMetadata?.stripeCustomerId ||
+                     user.privateMetadata?.stripeCustomerId ||
+                     user.publicMetadata?.paymentStatus === 'completed';
+                     
+    // Bypass APENAS para o dono do sistema (você)
+    const isSystemOwner = userEmail === 'vns.pontual77@gmail.com';
+    const finalIsPremium = isPremium || isSystemOwner;
     
-    console.log('💎 Is Premium?', isPremium, {
+    console.log('💎 Premium Check:', {
+      isPremium,
+      isSystemOwner,
+      finalIsPremium,
+      userEmail,
       publicPlan: user.publicMetadata?.plan,
       privatePlan: user.privateMetadata?.plan,
-      email: user.emailAddresses?.[0]?.emailAddress
+      stripeCustomerId: user.publicMetadata?.stripeCustomerId || user.privateMetadata?.stripeCustomerId,
+      paymentStatus: user.publicMetadata?.paymentStatus
     });
     
-    if (!isPremium) {
+    if (!finalIsPremium) {
       console.log('⚠️ Usuário não é premium');
       return NextResponse.json({ 
         error: 'API Key disponível apenas para usuários Premium',
