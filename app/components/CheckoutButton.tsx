@@ -7,13 +7,15 @@ interface CheckoutButtonProps {
   planName: string
   className?: string
   children: React.ReactNode
+  onSuccess?: (planName: string) => void
 }
 
 export default function CheckoutButton({ 
   priceId, 
   planName, 
   className = '',
-  children 
+  children,
+  onSuccess
 }: CheckoutButtonProps) {
   const [loading, setLoading] = useState(false)
   const { isSignedIn } = useAuth()

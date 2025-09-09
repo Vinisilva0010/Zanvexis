@@ -112,13 +112,13 @@ const Header = () => {
             ) : (
               <div className="flex items-center space-x-4">
                 <Link
-                  href="/login"
+                  href="/sign-in"
                   className="text-gray-300 hover:text-cyber-blue transition-colors font-tech font-medium"
                 >
                   Login
                 </Link>
                 <Link
-                  href="/signup"
+                  href="/sign-up"
                   className="cyber-button text-sm px-6 py-2"
                 >
                   Cadastro

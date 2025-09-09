@@ -36,3 +36,6 @@ dist/
 # Arquivos de lock (caso prefira não subir, opcional)
 # package-lock.json
 # yarn.lock
+
+# clerk configuration (can include secrets)
+/.clerk/

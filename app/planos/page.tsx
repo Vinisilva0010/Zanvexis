@@ -1,8 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import CheckoutButton from '@/app/components/CheckoutButton'
 import { 
   Check, 
@@ -19,11 +20,73 @@ import {
   Target,
   BarChart3,
   Headphones,
-  Gift
+  Gift,
+  AlertCircle,
+  Wand2
 } from 'lucide-react'
+
+// Mapeamento de automações para nomes amigáveis
+const automationNames: Record<string, string> = {
+  'analytics-pro': 'Analytics Pro',
+  'chatbot-ia': 'Chatbot IA',
+  'sistema-estoque': 'Sistema de Estoque',
+  'gerador-certificados': 'Gerador de Certificados',
+  'email-marketing': 'Email Marketing',
+  'landing-pages': 'Landing Pages',
+  'qr-codes': 'QR Codes Avançados',
+  'contratos': 'Gerador de Contratos',
+  'relatorios': 'Relatórios Automáticos',
+  'tarefas': 'Organizador de Tarefas'
+}
 
 export default function PlanosPage() {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly')
+  const [upgradeContext, setUpgradeContext] = useState<{
+    automationId: string
+    reason: string
+    source: string
+  } | null>(null)
+  const [highlightPremium, setHighlightPremium] = useState(false)
+  const router = useRouter()
+
+  // Detectar origem de automação via URL params
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search)
+    const automationId = urlParams.get('upgrade')
+    const reason = urlParams.get('reason')
+    const source = urlParams.get('source')
+
+    if (automationId && reason) {
+      setUpgradeContext({
+        automationId,
+        reason,
+        source: source || 'unknown'
+      })
+      setHighlightPremium(true)
+
+      // Scroll para seção Premium após um pequeno delay
+      setTimeout(() => {
+        const premiumElement = document.getElementById('premium-plan')
+        if (premiumElement) {
+          premiumElement.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'center' 
+          })
+        }
+      }, 1000)
+    }
+  }, [])
+
+  // Handler para sucesso do pagamento
+  const handlePaymentSuccess = (planName: string) => {
+    if (upgradeContext?.automationId) {
+      // Redirecionar para dashboard premium com contexto da automação
+      router.push(`/premium-dashboard?welcome=true&automation=${upgradeContext.automationId}`)
+    } else {
+      // Redirecionar para dashboard premium normal
+      router.push('/premium-dashboard?welcome=true')
+    }
+  }
 
   const plans = [
     {
@@ -213,6 +276,38 @@ export default function PlanosPage() {
   return (
     <div className="min-h-screen pt-20 bg-dark-bg">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Banner Contextual para Automação */}
+        {upgradeContext && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-8"
+          >
+            <div className="cyber-card bg-gradient-to-r from-cyber-purple/20 to-cyber-blue/20 border-2 border-cyber-blue/50">
+              <div className="flex items-center gap-4">
+                <div className="flex-shrink-0">
+                  <div className="p-3 bg-cyber-blue/20 rounded-full">
+                    <Wand2 className="h-6 w-6 text-cyber-blue" />
+                  </div>
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-lg font-cyber font-bold text-white mb-2">
+                    🚀 Desbloqueie a Automação Premium
+                  </h3>
+                  <p className="text-gray-300 font-tech">
+                    Para usar <span className="text-cyber-blue font-semibold">
+                      {automationNames[upgradeContext.automationId] || upgradeContext.automationId}
+                    </span> você precisa do plano <span className="text-cyber-purple font-semibold">Professional</span>.
+                  </p>
+                </div>
+                <div className="flex-shrink-0">
+                  <AlertCircle className="h-5 w-5 text-cyber-yellow" />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -220,11 +315,21 @@ export default function PlanosPage() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl lg:text-6xl font-cyber font-bold text-white mb-6">
-            Escolha seu <span className="text-cyber-blue">Plano</span>
+            {upgradeContext ? (
+              <>Upgrade para <span className="text-cyber-purple">Premium</span></>
+            ) : (
+              <>Escolha seu <span className="text-cyber-blue">Plano</span></>
+            )}
           </h1>
           <p className="text-xl text-gray-400 font-tech max-w-3xl mx-auto leading-relaxed mb-8">
-            Soluções flexíveis para empresas de todos os tamanhos. 
-            Comece grátis e evolua conforme seu crescimento.
+            {upgradeContext ? (
+              <>Desbloqueie todo o potencial da automação <span className="text-cyber-blue">
+                {automationNames[upgradeContext.automationId] || upgradeContext.automationId}
+              </span> e mais de 15 ferramentas premium.</>
+            ) : (
+              <>Soluções flexíveis para empresas de todos os tamanhos. 
+              Comece grátis e evolua conforme seu crescimento.</>
+            )}
           </p>
 
           {/* Billing Toggle */}
@@ -262,25 +367,44 @@ export default function PlanosPage() {
             const price = billingCycle === 'monthly' ? plan.prices.monthly : plan.prices.yearly
             const yearlyDiscount = billingCycle === 'yearly' ? Math.round((1 - plan.prices.yearly / (plan.prices.monthly * 12)) * 100) : 0
 
+            // Destacar Professional quando vem de automação
+            const isProfessionalHighlighted = upgradeContext && plan.name === 'Professional'
+            const isHighlighted = plan.popular || isProfessionalHighlighted
+
             return (
               <motion.div
                 key={plan.name}
+                id={plan.name === 'Professional' ? 'premium-plan' : undefined}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 className={`relative cyber-card ${
-                  plan.popular 
-                    ? 'ring-2 ring-cyber-blue scale-105 lg:scale-110' 
+                  isHighlighted
+                    ? 'ring-2 ring-cyber-purple scale-105 lg:scale-110' 
                     : ''
-                } hover:scale-105 transition-all duration-300`}
+                } ${isProfessionalHighlighted ? 'bg-gradient-to-br from-cyber-purple/10 to-cyber-blue/10' : ''} 
+                hover:scale-105 transition-all duration-300`}
               >
-                {/* Popular Badge */}
-                {plan.popular && (
+                {/* Badge - Popular ou Recomendado para Automação */}
+                {(plan.popular || isProfessionalHighlighted) && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <div className="bg-gradient-to-r from-cyber-blue to-cyber-purple px-6 py-2 rounded-full">
+                    <div className={`px-6 py-2 rounded-full ${
+                      isProfessionalHighlighted 
+                        ? 'bg-gradient-to-r from-cyber-purple to-cyber-pink animate-pulse'
+                        : 'bg-gradient-to-r from-cyber-blue to-cyber-purple'
+                    }`}>
                       <span className="text-white font-tech font-bold text-sm flex items-center space-x-1">
-                        <Star className="h-4 w-4" />
-                        <span>MAIS POPULAR</span>
+                        {isProfessionalHighlighted ? (
+                          <>
+                            <Wand2 className="h-4 w-4" />
+                            <span>RECOMENDADO</span>
+                          </>
+                        ) : (
+                          <>
+                            <Star className="h-4 w-4" />
+                            <span>MAIS POPULAR</span>
+                          </>
+                        )}
                       </span>
                     </div>
                   </div>
@@ -341,17 +465,17 @@ export default function PlanosPage() {
                 </div>
 
                 {/* CTA Button */}
-                {plan.name === 'Starter' ? (
+                {plan.name === 'Free' ? (
                   <button
                     onClick={() => handlePayment(plan.name, price)}
                     className={`w-full py-4 px-6 rounded-lg font-tech font-bold transition-all duration-300 ${
-                      plan.popular
+                      isHighlighted
                         ? 'cyber-button-glow'
                         : 'cyber-button'
                     }`}
                   >
                     <span className="flex items-center justify-center space-x-2">
-                      <span>Começar Agora</span>
+                      <span>Começar Grátis</span>
                       <ArrowRight className="h-5 w-5" />
                     </span>
                   </button>
@@ -359,15 +483,25 @@ export default function PlanosPage() {
                   <CheckoutButton
                     priceId={plan.name === 'Professional' ? 'price_1S3JlJRvEr5tJJH26wmX0nuy' : 'price_1S3JlJRvEr5tJJH26wmX0nuy'}
                     planName={plan.name}
+                    onSuccess={() => handlePaymentSuccess(plan.name)}
                     className={`w-full py-4 px-6 rounded-lg font-tech font-bold transition-all duration-300 ${
-                      plan.popular
+                      isHighlighted
                         ? 'cyber-button-glow'
                         : 'cyber-button'
                     }`}
                   >
                     <span className="flex items-center justify-center space-x-2">
-                      <span>Assinar {plan.name}</span>
-                      <ArrowRight className="h-5 w-5" />
+                      {isProfessionalHighlighted ? (
+                        <>
+                          <Wand2 className="h-5 w-5" />
+                          <span>Desbloquear Automação</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Assinar {plan.name}</span>
+                          <ArrowRight className="h-5 w-5" />
+                        </>
+                      )}
                     </span>
                   </CheckoutButton>
                 )}

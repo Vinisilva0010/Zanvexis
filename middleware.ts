@@ -5,6 +5,8 @@ import { NextResponse } from "next/server";
 const isPublicRoute = createRouteMatcher([
   "/",
   "/automacoes(.*)",
+  "/automacoes-pro(.*)",
+  "/automacoes-emergency(.*)",
   "/planos(.*)",
   "/token(.*)",
   "/login(.*)",
@@ -12,14 +14,32 @@ const isPublicRoute = createRouteMatcher([
   "/sign-in(.*)",
   "/sign-up(.*)",
   "/contato(.*)",
+  "/emergency-login(.*)",
+  "/debug-premium(.*)",
+  "/test-middleware(.*)",
+  "/test-automation-integration(.*)",
+  "/test-api-key(.*)",
+  "/test-api-cookie(.*)",
   "/api/create-checkout",
   "/api/webhook(.*)",
   "/api/test-env",
+  "/api/test-middleware(.*)",
+  "/api/emergency-upgrade",
+  "/api/validate-key(.*)",
+  "/api/user/api-key-simple(.*)",
+  "/api/user/api-key-cookie(.*)",
+  "/api/user/api-key-direct(.*)",
+  "/api/debug-env"
 ]);
 
 // Rotas protegidas (explicitamente exigem autenticação)
 const isProtectedRoute = createRouteMatcher([
   "/dashboard(.*)",
+  "/premium-dashboard(.*)",
+  "/docs(.*)",
+  "/admin(.*)",
+  "/api/user(.*)",
+  "/api/admin(.*)"
 ]);
 
 export default clerkMiddleware((auth, req) => {

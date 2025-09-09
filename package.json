@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node test-middleware.js"
   },
   "dependencies": {
     "@clerk/nextjs": "^6.30.0",
@@ -38,3 +39,5 @@
     "typescript": "^5"
   }
 }
+
+

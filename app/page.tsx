@@ -527,7 +527,7 @@ export default function Home() {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <Link href="/signup" className="cyber-button-glow text-lg px-10 py-4">
+              <Link href="/sign-up" className="cyber-button-glow text-lg px-10 py-4">
                 Começar Agora - Grátis
               </Link>
               <Link href="/contato" className="cyber-button text-lg px-10 py-4">

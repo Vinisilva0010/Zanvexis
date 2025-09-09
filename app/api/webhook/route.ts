@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe-server'
 import { headers } from 'next/headers'
+import { clerkClient } from '@clerk/nextjs/server'
 
 export async function POST(req: NextRequest) {
   console.log('🎣 Webhook do Stripe recebido!')
@@ -107,8 +108,111 @@ async function handleCheckoutCompleted(event: any) {
   console.log('📋 Subscription ID:', session.subscription)
   console.log('🏷️ Metadata:', session.metadata)
   
-  // TODO: Atualizar banco de dados - checkout completado
-  console.log('✅ Status: Checkout processado com sucesso')
+  try {
+    // Buscar usuário no Clerk pelo email
+    const userEmail = session.customer_email
+    if (userEmail) {
+      console.log('🔍 Buscando usuário no Clerk:', userEmail)
+      
+      // Tentativa múltipla de busca - por email e por metadata
+      let users = []
+      
+      try {
+        // Método 1: Buscar por email
+        users = await clerkClient.users.getUserList({
+          emailAddress: [userEmail]
+        })
+        console.log('📧 Busca por email encontrou:', users.length, 'usuários')
+      } catch (error) {
+        console.log('⚠️ Erro na busca por email:', error)
+      }
+      
+      // Se não encontrou por email, tentar buscar por userId nos metadados
+      if (users.length === 0 && session.metadata?.userId) {
+        try {
+          const userById = await clerkClient.users.getUser(session.metadata.userId)
+          if (userById) {
+            users = [userById]
+            console.log('🆔 Usuário encontrado por ID dos metadados')
+          }
+        } catch (error) {
+          console.log('⚠️ Erro na busca por ID:', error)
+        }
+      }
+      
+      if (users.length > 0) {
+        const user = users[0]
+        console.log('👤 Usuário encontrado:', user.id)
+        console.log('📧 Email do usuário:', user.emailAddresses?.[0]?.emailAddress)
+        
+        // Preparar metadados premium
+        const premiumMetadata = {
+          plan: 'premium',
+          subscription: 'premium',
+          stripeCustomerId: session.customer,
+          stripeSubscriptionId: session.subscription,
+          planActivatedAt: new Date().toISOString(),
+          lastPaymentAmount: session.amount_total / 100,
+          currency: session.currency.toUpperCase(),
+          paymentStatus: 'completed',
+          planName: session.metadata?.planName || 'Premium'
+        }
+        
+        // Atualizar metadados do usuário para Premium
+        await clerkClient.users.updateUserMetadata(user.id, {
+          publicMetadata: {
+            ...user.publicMetadata,
+            ...premiumMetadata
+          },
+          privateMetadata: {
+            ...user.privateMetadata,
+            ...premiumMetadata,
+            stripeSessionId: session.id
+          }
+        })
+        
+        console.log('✅ Metadados do usuário atualizados para Premium!')
+        console.log('📋 User ID:', user.id)
+        console.log('📧 Email:', userEmail)
+        console.log('💎 Plano: Premium')
+        console.log('🎯 Metadata aplicada:', premiumMetadata)
+        
+        // Log adicional para auditoria
+        console.log('🔍 AUDITORIA - Upgrade Premium:', {
+          userId: user.id,
+          email: userEmail,
+          stripeCustomerId: session.customer,
+          subscriptionId: session.subscription,
+          amount: session.amount_total / 100,
+          currency: session.currency,
+          timestamp: new Date().toISOString(),
+          sessionId: session.id
+        })
+        
+      } else {
+        console.log('⚠️ USUÁRIO NÃO ENCONTRADO no Clerk com email:', userEmail)
+        console.log('🔍 Tentativas realizadas:')
+        console.log('   - Busca por email:', userEmail)
+        if (session.metadata?.userId) {
+          console.log('   - Busca por userId:', session.metadata.userId)
+        }
+        
+        // Criar log detalhado para debug
+        console.log('🚨 DADOS PARA DEBUG:')
+        console.log('   - Session ID:', session.id)
+        console.log('   - Customer Email:', session.customer_email)
+        console.log('   - Metadata:', session.metadata)
+        console.log('   - Customer ID:', session.customer)
+      }
+    } else {
+      console.log('❌ Email do cliente não encontrado na sessão')
+    }
+  } catch (error) {
+    console.error('❌ Erro crítico ao processar checkout:', error)
+    console.error('📊 Stack trace:', error instanceof Error ? error.stack : 'No stack trace')
+  }
+  
+  console.log('✅ Status: Checkout processado')
 }
 
 // Handler para assinatura criada

@@ -65,8 +65,38 @@ export async function POST(req: NextRequest) {
 
     console.log('💳 Criando sessão do Stripe...')
     
+    // Buscar ou criar customer no Stripe
+    let stripeCustomer = null
+    
+    try {
+      // Primeiro, tentar encontrar customer existente por email
+      const existingCustomers = await stripe.customers.list({
+        email: userEmail,
+        limit: 1
+      })
+      
+      if (existingCustomers.data.length > 0) {
+        stripeCustomer = existingCustomers.data[0]
+        console.log('👤 Customer existente encontrado:', stripeCustomer.id)
+      } else {
+        // Criar novo customer
+        stripeCustomer = await stripe.customers.create({
+          email: userEmail,
+          metadata: {
+            userId: userId,
+            planName: planName,
+            source: 'zanvexis_platform'
+          }
+        })
+        console.log('👤 Novo customer criado:', stripeCustomer.id)
+      }
+    } catch (customerError) {
+      console.log('⚠️ Erro ao gerenciar customer, continuando sem:', customerError)
+    }
+
     const session = await stripe.checkout.sessions.create({
-      customer_email: userEmail,
+      customer: stripeCustomer?.id,
+      customer_email: stripeCustomer ? undefined : userEmail, // Use customer_email apenas se não tiver customer
       line_items: [
         {
           price: priceId,
@@ -75,14 +105,17 @@ export async function POST(req: NextRequest) {
       ],
       mode: 'subscription',
       currency: 'brl',
-      success_url: `${req.headers.get('origin')}/dashboard?success=true&plan=${planName}`,
+      success_url: `${req.headers.get('origin')}/dashboard?success=true&plan=${planName}&userId=${userId}`,
       cancel_url: `${req.headers.get('origin')}/planos?canceled=true`,
       metadata: {
         userId: userId,
-        planName: planName
+        planName: planName,
+        userEmail: userEmail,
+        source: 'zanvexis_checkout',
+        timestamp: new Date().toISOString()
       },
       billing_address_collection: 'required',
-      allow_promotion_codes: true,
+      allow_promotion_codes: true
     })
 
     console.log('✅ Sessão criada com sucesso:', session.id)
