@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import { useSearchParams } from 'next/navigation'
 import { 
@@ -134,7 +134,7 @@ const premiumStats = [
   }
 ]
 
-export default function PremiumDashboard() {
+function PremiumDashboardContent() {
   const searchParams = useSearchParams()
   const { isPremium, isLoaded } = useUserPlan()
   const { apiKey, hasApiKey } = useApiKey()
@@ -522,6 +522,16 @@ export default function PremiumDashboard() {
 
       </div>
     </div>
+  )
+}
+
+export default function PremiumDashboard() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-950 flex items-center justify-center">
+      <div className="text-white">Carregando dashboard...</div>
+    </div>}>
+      <PremiumDashboardContent />
+    </Suspense>
   )
 }
 

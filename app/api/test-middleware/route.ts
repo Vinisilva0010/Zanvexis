@@ -7,46 +7,19 @@ import { NextRequest, NextResponse } from 'next/server';
 
 // Para testar o middleware JavaScript em um projeto TypeScript,
 // vamos criar uma versão simplificada em TypeScript
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     console.log('🧪 Endpoint de teste chamado');
     
-    // Simular extração de API Key
-    const apiKey = extractApiKey(request);
-    
-    if (!apiKey) {
-      return NextResponse.json({
-        error: 'API Key Required',
-        message: 'Para testar o middleware, adicione ?token=zx_test_123 ou header x-api-key',
-        testUrl: `${request.nextUrl.origin}/api/test-middleware?token=zx_test_premium_valid`,
-        instructions: 'Use zx_test_premium_valid para simular usuário premium'
-      }, { status: 402 });
-    }
-    
-    // Simular validação
-    const isValid = await simulateValidation(apiKey);
-    
-    if (!isValid.valid) {
-      return NextResponse.json({
-        error: 'Invalid API Key',
-        message: isValid.message,
-        validTestKeys: [
-          'zx_test_premium_valid',
-          'zx_test_free_valid'
-        ]
-      }, { status: 402 });
-    }
-    
-    // Sucesso
+    // Versão estática para produção (sem acessar request)
     return NextResponse.json({
       success: true,
-      message: '✅ Middleware funcionando corretamente!',
-      user: {
-        plan: isValid.isPremium ? 'premium' : 'free',
-        remainingRequests: isValid.remainingRequests
-      },
+      message: '✅ API de teste funcionando!',
+      status: 'healthy',
       middleware: 'Zanvexis Auth System',
-      timestamp: new Date().toISOString()
+      environment: process.env.NODE_ENV || 'development',
+      timestamp: new Date().toISOString(),
+      note: 'Versão estática para produção - teste específico de API Key deve usar outras rotas'
     });
     
   } catch (error) {
@@ -58,61 +31,6 @@ export async function GET(request: NextRequest) {
   }
 }
 
-function extractApiKey(request: NextRequest): string | null {
-  // 1. Header x-api-key
-  let apiKey = request.headers.get('x-api-key');
-  
-  // 2. Authorization Bearer
-  if (!apiKey) {
-    const auth = request.headers.get('authorization');
-    if (auth?.startsWith('Bearer ')) {
-      apiKey = auth.substring(7);
-    }
-  }
-  
-  // 3. Query parameter
-  if (!apiKey) {
-    apiKey = request.nextUrl.searchParams.get('token');
-  }
-  
-  return apiKey;
-}
-
-async function simulateValidation(apiKey: string) {
-  // Simular diferentes cenários de teste
-  if (apiKey === 'zx_test_premium_valid') {
-    return {
-      valid: true,
-      isPremium: true,
-      remainingRequests: 9500,
-      message: 'Premium user validated'
-    };
-  }
-  
-  if (apiKey === 'zx_test_free_valid') {
-    return {
-      valid: true,
-      isPremium: false,
-      remainingRequests: 10,
-      message: 'Free user validated'
-    };
-  }
-  
-  if (apiKey.startsWith('zx_test_')) {
-    return {
-      valid: false,
-      isPremium: false,
-      remainingRequests: 0,
-      message: 'Test API Key inválida. Use zx_test_premium_valid ou zx_test_free_valid'
-    };
-  }
-  
-  return {
-    valid: false,
-    isPremium: false,
-    remainingRequests: 0,
-    message: 'API Key inválida. Para teste, use zx_test_premium_valid'
-  };
-}
+// Funções removidas para versão estática de produção
 
 

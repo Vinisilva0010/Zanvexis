@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import { useSearchParams } from 'next/navigation'
 import Image from 'next/image'
@@ -19,7 +19,7 @@ import {
 import type { Automation } from '@/app/automacoes-pro/data'
 import { automations as automationsData } from '@/app/automacoes-pro/data'
 
-export default function AutomacoesEmergencyPage() {
+function AutomacoesEmergencyContent() {
   const searchParams = useSearchParams()
   const [selectedCategory, setSelectedCategory] = useState('todas')
   const [searchTerm, setSearchTerm] = useState('')
@@ -416,5 +416,15 @@ export default function AutomacoesEmergencyPage() {
         )}
       </div>
     </div>
+  )
+}
+
+export default function AutomacoesEmergencyPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-950 flex items-center justify-center">
+      <div className="text-white">Carregando automações...</div>
+    </div>}>
+      <AutomacoesEmergencyContent />
+    </Suspense>
   )
 }
