@@ -1,7 +1,7 @@
-
 'use client'
-
-import { useState } from 'react'
+import { SetupManager } from '@/src/utils/setupManager'
+import { Plus } from 'lucide-react'
+import { useState, useEffect } from 'react'
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
@@ -14,10 +14,18 @@ export default function AutomacoesPage() {
   const [selectedCategory, setSelectedCategory] = useState('todas')
   const [searchTerm, setSearchTerm] = useState('')
   const [showVideoModal, setShowVideoModal] = useState(false)
+  const [setupCards, setSetupCards] = useState<number[]>([])
   const [selectedAutomation, setSelectedAutomation] = useState<Automation | null>(null)
   const { isSignedIn } = useUser()
 
   const automations: Automation[] = automationsData
+
+  // Adicione este useEffect para carregar cards do setup:
+ useEffect(() => {
+  const cards = SetupManager.getSetupCards()
+  const cardIds = cards.map(card => card.id)
+  setSetupCards(cardIds)
+}, [])
 
   const categories = (() => {
     const map = new Map<string, { id: string; label: string; count: number }>()
@@ -47,7 +55,7 @@ export default function AutomacoesPage() {
     return matchesCategory && matchesSearch
   })
 
-
+ 
   const router = useRouter();
 
 // SUBSTITUA APENAS a função handleExecuteAutomation no seu page.tsx:
@@ -171,6 +179,27 @@ const handleExecuteAutomation = async (automation: Automation) => {
   }
 }
 
+// Adicione esta função para adicionar ao setup:
+const handleAddToSetup = (automation: Automation) => {
+  // Criar uma versão serializable da automação (sem o componente icon)
+  const automationToSave = {
+    ...automation,
+    icon: null // Remove o icon component para poder salvar no localStorage
+  }
+  
+  const success = SetupManager.addCardToSetup(automationToSave)
+  
+  if (success) {
+    setSetupCards(prev => [...prev, automation.id])
+    alert(`${automation.name} adicionado ao seu setup!`)
+    
+    setTimeout(() => {
+      router.push('/setup')
+    }, 1000)
+  } else {
+    alert('Esta automação já está no seu setup!')
+  }
+}
 
   const getPriceColor = (price: string) => {
     switch (price) {
@@ -192,21 +221,132 @@ const handleExecuteAutomation = async (automation: Automation) => {
 
   return (
     <div className="min-h-screen pt-20 bg-dark-bg">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-4xl lg:text-5xl font-cyber font-bold text-white mb-6">
-            Catálogo de <span className="text-cyber-blue">Automações</span>
-          </h1>
-          <p className="text-xl text-gray-400 font-tech max-w-3xl mx-auto leading-relaxed">
-            Descubra automações prontas para transformar seu negócio. 
-            Soluções testadas e aprovadas por milhares de empresas.
+  <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    {/* Header */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="text-center mb-12"
+    >
+      <h1 className="text-4xl lg:text-5xl font-cyber font-bold text-white mb-6">
+        Automações <span className="text-cyber-blue">Premium</span>
+      </h1>
+      <p className="text-xl text-gray-400 font-tech max-w-4xl mx-auto leading-relaxed mb-8">
+        Acesse nossa suíte completa de automações avançadas. Ferramentas profissionais com IA, 
+        integrações exclusivas e recursos premium para empresas que buscam máxima eficiência.
+      </p>
+      
+      {/* Info Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-8">
+        <div className="bg-dark-surface/50 border border-cyber-blue/30 rounded-lg p-6 text-center">
+          <div className="text-3xl mb-3">🚀</div>
+          <h3 className="text-lg font-tech font-bold text-cyber-blue mb-2">
+            Tecnologia Avançada
+          </h3>
+          <p className="text-gray-400 text-sm">
+            Automações com IA, machine learning e integrações com APIs exclusivas para resultados superiores.
           </p>
-        </motion.div>
+        </div>
+        
+        <div className="bg-dark-surface/50 border border-cyber-purple/30 rounded-lg p-6 text-center">
+          <div className="text-3xl mb-3">🎯</div>
+          <h3 className="text-lg font-tech font-bold text-cyber-purple mb-2">
+            Resultados Profissionais
+          </h3>
+          <p className="text-gray-400 text-sm">
+            Automações testadas por milhares de empresas, com ROI comprovado e suporte técnico dedicado.
+          </p>
+        </div>
+        
+        <div className="bg-dark-surface/50 border border-cyber-yellow/30 rounded-lg p-6 text-center">
+          <div className="text-3xl mb-3">💎</div>
+          <h3 className="text-lg font-tech font-bold text-cyber-yellow mb-2">
+            Acesso Ilimitado
+          </h3>
+          <p className="text-gray-400 text-sm">
+            Use quantas vezes quiser, sem limites de execução. Plano único de R$ 50/mês para tudo.
+          </p>
+        </div>
+      </div>
+      
+      {/* Premium Features */}
+      <div className="bg-gradient-to-r from-cyber-blue/10 to-cyber-purple/10 border border-cyber-blue/30 rounded-lg p-6 max-w-4xl mx-auto mb-8">
+        <h3 className="text-xl font-tech font-bold text-cyber-blue mb-4">
+          Recursos Exclusivos Premium
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+          <div className="flex items-center space-x-3">
+            <div className="text-cyber-green">✓</div>
+            <span className="text-gray-300 font-tech">APIs e integrações externas</span>
+          </div>
+          <div className="flex items-center space-x-3">
+            <div className="text-cyber-green">✓</div>
+            <span className="text-gray-300 font-tech">Processamento com IA avançada</span>
+          </div>
+          <div className="flex items-center space-x-3">
+            <div className="text-cyber-green">✓</div>
+            <span className="text-gray-300 font-tech">Relatórios e analytics detalhados</span>
+          </div>
+          <div className="flex items-center space-x-3">
+            <div className="text-cyber-green">✓</div>
+            <span className="text-gray-300 font-tech">Funcionalidades offline (PWA)</span>
+          </div>
+          <div className="flex items-center space-x-3">
+            <div className="text-cyber-green">✓</div>
+            <span className="text-gray-300 font-tech">Backup automático na nuvem</span>
+          </div>
+          <div className="flex items-center space-x-3">
+            <div className="text-cyber-green">✓</div>
+            <span className="text-gray-300 font-tech">Suporte prioritário 24/7</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Video Section */}
+      <div className="max-w-4xl mx-auto mb-8">
+        <div className="bg-dark-surface/30 border border-cyber-purple/30 rounded-lg p-8">
+          <h3 className="text-2xl font-tech font-bold text-cyber-purple mb-4 text-center">
+            Veja o Poder das Automações Premium
+          </h3>
+          <p className="text-gray-400 text-center mb-6 font-tech">
+            Demonstração das funcionalidades exclusivas e como elas podem transformar seu negócio
+          </p>
+          
+          {/* Video Container */}
+          <div className="aspect-video bg-gradient-to-br from-cyber-purple/20 to-cyber-blue/20 rounded-lg overflow-hidden relative">
+            <video
+              className="w-full h-full object-cover"
+              controls
+              poster="/image/video-thumbnail-premium.jpg" // Adicione uma imagem de capa se tiver
+              src="/videos/automacoes-premium-demo.mp4" // Substitua pelo caminho do seu vídeo
+            >
+              Seu navegador não suporta o elemento de vídeo.
+            </video>
+            
+            {/* Fallback caso não tenha vídeo ainda */}
+            <div className="absolute inset-0 flex items-center justify-center bg-dark-surface/50">
+              <div className="text-center">
+                <div className="text-6xl mb-4">🎬</div>
+                <p className="text-gray-400 font-tech">
+                  Demo das automações premium em breve
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* Status Banner */}
+      <div className="bg-cyber-blue/10 border border-cyber-blue/30 rounded-lg p-4 max-w-2xl mx-auto">
+        <div className="flex items-center justify-center space-x-3">
+          <div className="w-3 h-3 bg-cyber-blue rounded-full animate-pulse"></div>
+          <span className="text-cyber-blue font-tech font-medium">
+            12 automações premium ativas e funcionando
+          </span>
+          <div className="text-cyber-blue">⭐</div>
+        </div>
+      </div>
+    </motion.div>
 
         {/* Search and Filters */}
         <motion.div
@@ -352,7 +492,7 @@ const handleExecuteAutomation = async (automation: Automation) => {
                     </div>
 
                     {/* Actions */}
-                    <div className="flex space-x-3 pt-4 border-t border-cyber-blue/20">
+                    <div className="flex space-x-2 pt-4 border-t border-cyber-blue/20">
                       <button
                         onClick={() => {
                           setSelectedAutomation(automation)
@@ -363,6 +503,25 @@ const handleExecuteAutomation = async (automation: Automation) => {
                         <Eye className="h-4 w-4" />
                         <span className="font-tech font-medium">Ver Vídeo</span>
                       </button>
+                      
+                      {/* Botão Setup */}
+                      {!setupCards.includes(automation.id) ? (
+                        <button
+                          onClick={() => handleAddToSetup(automation)}
+                          className="px-3 py-3 bg-cyber-green/20 border border-cyber-green/30 rounded-lg text-cyber-green hover:bg-cyber-green/10 hover:border-cyber-green/60 transition-all duration-300"
+                          title="Adicionar ao Setup"
+                        >
+                          <Plus className="h-4 w-4" />
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() => router.push('/setup')}
+                          className="px-3 py-3 bg-gray-600/20 border border-gray-600/30 rounded-lg text-gray-400 hover:bg-gray-600/10 hover:border-gray-600/60 transition-all duration-300"
+                          title="No Setup - Ver Setup"
+                        >
+                          ✓
+                        </button>
+                      )}
                       
                       <button
                         onClick={() => handleExecuteAutomation(automation)}

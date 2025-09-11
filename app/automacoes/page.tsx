@@ -90,21 +90,99 @@ export default function AutomacoesPage() {
 
   return (
     <div className="min-h-screen pt-20 bg-dark-bg">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-4xl lg:text-5xl font-cyber font-bold text-white mb-6">
-            Catálogo de <span className="text-cyber-blue">Automações</span>
-          </h1>
-          <p className="text-xl text-gray-400 font-tech max-w-3xl mx-auto leading-relaxed">
-            Descubra automações prontas para transformar seu negócio. 
-            Soluções testadas e aprovadas por milhares de empresas.
+  <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    {/* Header */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="text-center mb-12"
+    >
+      <h1 className="text-4xl lg:text-5xl font-cyber font-bold text-white mb-6">
+        Automações <span className="text-cyber-green">Gratuitas</span>
+      </h1>
+      <p className="text-xl text-gray-400 font-tech max-w-4xl mx-auto leading-relaxed mb-8">
+        Explore nossa coleção de automações 100% gratuitas para começar a otimizar seu trabalho hoje mesmo. 
+        Sem custos, sem limites - apenas produtividade pura para impulsionar seus resultados.
+      </p>
+      
+      {/* Info Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-8">
+        <div className="bg-dark-surface/50 border border-cyber-green/30 rounded-lg p-6 text-center">
+          <div className="text-3xl mb-3">🆓</div>
+          <h3 className="text-lg font-tech font-bold text-cyber-green mb-2">
+            100% Gratuitas
+          </h3>
+          <p className="text-gray-400 text-sm">
+            Todas as automações desta seção são completamente gratuitas, sem pegadinhas ou limites ocultos.
           </p>
-        </motion.div>
+        </div>
+        
+        <div className="bg-dark-surface/50 border border-cyber-blue/30 rounded-lg p-6 text-center">
+          <div className="text-3xl mb-3">⚡</div>
+          <h3 className="text-lg font-tech font-bold text-cyber-blue mb-2">
+            Pronto para Usar
+          </h3>
+          <p className="text-gray-400 text-sm">
+            Clique e execute! Nossas automações estão prontas para funcionar imediatamente em seu navegador.
+          </p>
+        </div>
+        
+        <div className="bg-dark-surface/50 border border-cyber-purple/30 rounded-lg p-6 text-center">
+          <div className="text-3xl mb-3">🔓</div>
+          <h3 className="text-lg font-tech font-bold text-cyber-purple mb-2">
+            Sem Cadastro
+          </h3>
+          <p className="text-gray-400 text-sm">
+            Não precisa fazer login ou cadastro. Acesse e use todas as ferramentas livremente.
+          </p>
+        </div>
+      </div>
+      
+      {/* Video Section */}
+      <div className="max-w-4xl mx-auto mb-8">
+        <div className="bg-dark-surface/30 border border-cyber-blue/30 rounded-lg p-8">
+          <h3 className="text-2xl font-tech font-bold text-cyber-blue mb-4 text-center">
+            Como Funciona?
+          </h3>
+          <p className="text-gray-400 text-center mb-6 font-tech">
+            Assista este vídeo rápido para entender como usar nossas automações gratuitas
+          </p>
+          
+          {/* Video Container */}
+          <div className="aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-lg overflow-hidden relative">
+            <video
+              className="w-full h-full object-cover"
+              controls
+              poster="/image/video-thumbnail-automacoes.jpg" // Adicione uma imagem de capa se tiver
+              src="/videos/automacoes-gratuitas-tutorial.mp4" // Substitua pelo caminho do seu vídeo
+            >
+              Seu navegador não suporta o elemento de vídeo.
+            </video>
+            
+            {/* Fallback caso não tenha vídeo ainda */}
+            <div className="absolute inset-0 flex items-center justify-center bg-dark-surface/50">
+              <div className="text-center">
+                <div className="text-6xl mb-4">🎬</div>
+                <p className="text-gray-400 font-tech">
+                  Vídeo explicativo em breve
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* Status Banner */}
+      <div className="bg-cyber-green/10 border border-cyber-green/30 rounded-lg p-4 max-w-2xl mx-auto">
+        <div className="flex items-center justify-center space-x-3">
+          <div className="w-3 h-3 bg-cyber-green rounded-full animate-pulse"></div>
+          <span className="text-cyber-green font-tech font-medium">
+            Todas as automações funcionando perfeitamente
+          </span>
+          <div className="text-cyber-green">✓</div>
+        </div>
+      </div>
+    </motion.div>
 
         {/* Search and Filters */}
         <motion.div

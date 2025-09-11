@@ -48,25 +48,17 @@ export default function Home() {
   ]
 
   const testimonials = [
+   
     {
-      name: "Maria Silva",
-      role: "CEO, TechCorp",
-      avatar: "https://images.unsplash.com/photo-1494790108755-2616b74d8dc7?w=100&h=100&fit=crop&crop=face",
-      content: "Zanvexis revolucionou nossa operação. 300% de aumento em produtividade."
-    },
-    {
-      name: "João Santos",
-      role: "CTO, InnovaTech",
+      name: "Vinicius Pontual",
+      role: "CEO ",
       avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
       content: "A plataforma mais avançada que já utilizamos. Resultados impressionantes."
     },
-    {
-      name: "Ana Costa",
-      role: "Diretora, FutureCorp",
-      avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face",
-      content: "ROI de 500% no primeiro trimestre. Zanvexis é o futuro."
-    }
+   
   ]
+
+  {/*################################################################# */}
 
   return (
     <div className="min-h-screen">
