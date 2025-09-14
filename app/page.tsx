@@ -1,5 +1,6 @@
 'use client'
-
+import ZanvexisChatbot from '@/app/components/Chatbot'
+import StoreFloatingButton from '@/app/components/StoreButton'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -548,6 +549,8 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+      <ZanvexisChatbot />
+      <StoreFloatingButton />
     </div>
   )
 }

@@ -252,3 +252,4 @@ Ser a principal plataforma de automação da América Latina até 2027, processa
 
 *Documento confidencial - Para uso exclusivo de investidores qualificados*  
 *© 2024 Zanvexis Tecnologia Ltda. - Todos os direitos reservados*
+
