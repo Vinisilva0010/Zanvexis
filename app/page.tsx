@@ -677,7 +677,7 @@ export default function Home() {
                 Zanvexis em Ação
               </h3>
               <p className="text-gray-400 font-tech">
-                Veja como nossas automações podem revolucionar seu negócio em apenas alguns minutos.
+                Veja um pouco das nossas funcionalidades 
               </p>
             </div>
           </div>

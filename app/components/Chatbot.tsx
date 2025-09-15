@@ -261,7 +261,7 @@ const ZanvexisChatbot = () => {
             <div className="flex items-center justify-between p-4 border-b border-cyber-blue/30 bg-gradient-to-r from-cyber-blue/10 to-cyber-purple/10 sm:rounded-t-xl">
                 <div className="flex items-center space-x-3">
                     <div className="relative"><div className="text-xl">🤖</div><div className="absolute -top-1 -right-1 w-3 h-3 bg-cyber-green rounded-full animate-pulse"></div></div>
-                    <div><h3 className="font-tech font-bold text-white text-sm sm:text-base">Assistente Zanvexis</h3><p className="text-xs text-cyber-green">Online com Gemini</p></div>
+                    <div><h3 className="font-tech font-bold text-white text-sm sm:text-base">Assistente Zanvexis</h3><p className="text-xs text-cyber-green">Online </p></div>
                 </div>
                 <div className="flex items-center space-x-2">
                     <button onClick={() => setIsMinimized(!isMinimized)} className="p-1 hover:bg-cyber-blue/20 rounded transition-colors hidden sm:block"><Minimize2 className="h-4 w-4 text-gray-400" /></button>
