@@ -1,45 +1,107 @@
-import React, { useState } from 'react';
-import { ShoppingBag, X } from 'lucide-react';
+'use client'
+import { useState } from 'react'
+import { useAuth, useUser } from '@clerk/nextjs'
 
-const StoreFloatingButton = () => {
-  const [showTooltip, setShowTooltip] = useState(true);
+interface CheckoutButtonProps {
+  priceId: string
+  planName: string
+  className?: string
+  children: React.ReactNode
+  onSuccess?: (planName: string) => void
+}
 
-  const handleStoreClick = () => {
-    window.open('https://zanvexis-store.vercel.app/', '_blank', 'noopener,noreferrer');
-  };
+export default function CheckoutButton({ 
+  priceId, 
+  planName, 
+  className = '',
+  children,
+  onSuccess
+}: CheckoutButtonProps) {
+  const [loading, setLoading] = useState(false)
+  const { isSignedIn } = useAuth()
+  const { user } = useUser()
+
+  const handleCheckout = async () => {
+    console.log('🖱️ Botão de checkout clicado!', { priceId, planName, isSignedIn, userEmail: user?.emailAddresses[0]?.emailAddress })
+    
+    if (!isSignedIn) {
+      console.log('❌ Usuário não está logado, redirecionando para sign-in')
+      window.location.href = '/sign-in'
+      return
+    }
+
+    setLoading(true)
+    console.log('⏳ Iniciando processo de checkout...')
+    
+    try {
+      // Carregamento dinâmico do Stripe para evitar erros no servidor
+      console.log('📦 Carregando Stripe...')
+      const { getStripe } = await import('@/lib/stripe')
+      
+      console.log('🌐 Fazendo requisição para API...')
+      const response = await fetch('/api/create-checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ 
+          priceId,
+          planName,
+          userEmail: user?.emailAddresses[0]?.emailAddress
+        }),
+      })
+
+      console.log('📥 Resposta da API recebida:', { 
+        status: response.status, 
+        ok: response.ok 
+      })
+
+      const data = await response.json()
+      console.log('📊 Dados da resposta:', data)
+
+      if (!response.ok) {
+        if (response.status === 401) {
+          console.log('❌ 401 - Redirecionando para login')
+          window.location.href = '/sign-in'
+          return
+        }
+        throw new Error(data.error || 'Erro ao criar sessão de checkout')
+      }
+
+      console.log('🎯 Session ID recebido:', data.sessionId)
+      console.log('🔄 Carregando cliente Stripe...')
+      
+      const stripe = await getStripe()
+      
+      if (!stripe) {
+        throw new Error('Stripe não foi carregado')
+      }
+
+      console.log('🚀 Redirecionando para checkout do Stripe...')
+      const { error } = await stripe.redirectToCheckout({
+        sessionId: data.sessionId,
+      })
+
+      if (error) {
+        console.error('❌ Erro do Stripe:', error)
+        alert('Erro do Stripe: ' + error.message)
+      }
+    } catch (error) {
+      console.error('💥 Erro no checkout:', error)
+      alert('Erro ao processar pagamento. Tente novamente. Erro: ' + (error instanceof Error ? error.message : 'Desconhecido'))
+    } finally {
+      setLoading(false)
+      console.log('✅ Processo finalizado, loading=false')
+    }
+  }
 
   return (
-    <div className="fixed bottom-20 left-4 sm:bottom-24 sm:left-6 z-50">
-      {/* Tooltip */}
-      {showTooltip && (
-        <div className="absolute bottom-full left-0 mb-2 bg-dark-bg border border-cyber-green/30 rounded-lg p-3 shadow-xl max-w-xs">
-          <div className="flex items-center justify-between">
-            <p className="text-sm text-gray-300 font-tech">
-              Visite nossa loja
-            </p>
-            <button
-              onClick={() => setShowTooltip(false)}
-              className="ml-3 text-gray-400 hover:text-white transition-colors"
-            >
-              <X className="h-3 w-3" />
-            </button>
-          </div>
-          <div className="absolute bottom-0 left-6 transform translate-y-1/2 rotate-45 w-2 h-2 bg-dark-bg border-r border-b border-cyber-green/30"></div>
-        </div>
-      )}
-      
-      <button
-        onClick={() => {
-          handleStoreClick();
-          setShowTooltip(false);
-        }}
-        className="bg-gradient-to-r from-cyber-green to-emerald-500 p-3 sm:p-4 rounded-full shadow-2xl hover:shadow-cyber-green/25 transition-all duration-300 group"
-      >
-        <ShoppingBag className="h-5 w-5 sm:h-6 sm:w-6 text-white group-hover:scale-110 transition-transform" />
-        <div className="absolute -top-1 -right-1 w-3 h-3 bg-cyber-blue rounded-full animate-pulse"></div>
-      </button>
-    </div>
-  );
-};
-
-export default StoreFloatingButton;
+    <button 
+      onClick={handleCheckout}
+      disabled={loading}
+      className={`${className} ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
+    >
+      {loading ? 'Processando...' : children}
+    </button>
+  )
+}

@@ -178,7 +178,7 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
             {/* Copyright */}
             <div className="text-gray-400 text-sm">
-              © 2024 Zanvexis. Todos os direitos reservados. 
+              © 2025 Zanvexis. Todos os direitos reservados. 
               <span className="ml-2 text-cyber-blue">Powered by AI</span>
             </div>
 

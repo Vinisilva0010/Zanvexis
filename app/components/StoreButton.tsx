@@ -9,7 +9,7 @@ const StoreFloatingButton = () => {
   };
 
   return (
-    <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50">
+    <div className="fixed bottom-32 left-4 sm:bottom-40 sm:left-6 z-50">
       {/* Tooltip */}
       {showTooltip && (
         <div className="absolute bottom-full left-0 mb-2 bg-dark-bg border border-cyber-green/30 rounded-lg p-3 shadow-xl max-w-xs">

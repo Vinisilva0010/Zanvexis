@@ -103,7 +103,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex flex-col sm:flex-row gap-6 justify-center items-center"
+              className="flex flex-col sm:flex-row gap-8 justify-center items-center" // Aumentado o gap
             >
               <Link href="/automacoes" className="cyber-button-glow text-lg px-10 py-4">
                 <span className="flex items-center space-x-3">
@@ -112,12 +112,32 @@ export default function Home() {
                 </span>
               </Link>
               
-              <button className="flex items-center space-x-3 text-lg text-cyber-blue hover:text-white transition-colors group">
-                <div className="p-3 bg-cyber-blue/20 rounded-full group-hover:bg-cyber-blue/40 transition-colors">
-                  <Play className="h-6 w-6" />
+              {/* --- BOTÃO TIPO CARD COM IMAGEM --- */}
+              <a
+                href="/videos/apresenta.mp4"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative border border-cyber-blue/40 rounded-lg text-white group transition-all duration-300 hover:border-cyber-blue/80 hover:shadow-xl hover:shadow-cyber-blue/20 no-underline overflow-hidden"
+              >
+                {/* Imagem de Fundo */}
+                <img 
+                    src="/image/imageHome.png" // <-- SUBSTITUA PELO CAMINHO DA SUA IMAGEM
+                    alt="Capa do vídeo de demonstração"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                {/* Overlay para legibilidade */}
+                <div className="absolute inset-0 bg-black/60 group-hover:bg-black/70 transition-colors duration-300"></div>
+
+                {/* Conteúdo do Botão */}
+                <div className="relative z-10 flex items-center space-x-4 px-5 py-4">
+                    <div className="p-3 bg-cyber-blue/20 rounded-full group-hover:scale-110 group-hover:bg-cyber-blue/40 transition-all duration-300 backdrop-blur-sm">
+                        <Play className="h-6 w-6 text-cyber-blue" />
+                    </div>
+                    <span className="font-tech font-medium text-lg">Ver Demonstração</span>
                 </div>
-                <span className="font-tech font-medium">Ver Demonstração</span>
-              </button>
+              </a>
+              {/* --- FIM DO BOTÃO TIPO CARD COM IMAGEM --- */}
+
             </motion.div>
 
             {/* Stats */}
