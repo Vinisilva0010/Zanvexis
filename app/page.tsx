@@ -4,6 +4,7 @@ import StoreFloatingButton from '@/app/components/StoreButton'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useState } from 'react'
 import { 
   ArrowRight, 
   Zap, 
@@ -14,10 +15,20 @@ import {
   Star,
   Play,
   CheckCircle,
-  TrendingUp
+  TrendingUp,
+  Lightbulb,
+  Send,
+  MessageSquare,
+  X
 } from 'lucide-react'
 
 export default function Home() {
+  const [suggestion, setSuggestion] = useState('')
+  const [email, setEmail] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState('')
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false)
+
   const features = [
     {
       icon: Brain,
@@ -48,16 +59,31 @@ export default function Home() {
     { value: "24/7", label: "Suporte Premium" }
   ]
 
-  const testimonials = [
-   
-    {
-      name: "Vinicius Pontual",
-      role: "CEO ",
-      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
-      content: "A plataforma mais avançada que já utilizamos. Resultados impressionantes."
-    },
-   
-  ]
+  const handleSuggestionSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!suggestion.trim() || !email.trim()) return
+
+    setIsSubmitting(true)
+    setSubmitStatus('')
+
+    try {
+      // Aqui você pode integrar com sua API para salvar as sugestões
+      // Por enquanto, vou simular o envio
+      await new Promise(resolve => setTimeout(resolve, 1000))
+      
+      setSubmitStatus('success')
+      setSuggestion('')
+      setEmail('')
+      
+      setTimeout(() => {
+        setSubmitStatus('')
+      }, 5000)
+    } catch (error) {
+      setSubmitStatus('error')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   {/*################################################################# */}
 
@@ -113,11 +139,9 @@ export default function Home() {
               </Link>
               
               {/* --- BOTÃO TIPO CARD COM IMAGEM --- */}
-              <a
-                href="/videos/apresenta.mp4"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative border border-cyber-blue/40 rounded-lg text-white group transition-all duration-300 hover:border-cyber-blue/80 hover:shadow-xl hover:shadow-cyber-blue/20 no-underline overflow-hidden"
+              <button
+                onClick={() => setIsVideoModalOpen(true)}
+                className="relative border border-cyber-blue/40 rounded-lg text-white group transition-all duration-300 hover:border-cyber-blue/80 hover:shadow-xl hover:shadow-cyber-blue/20 no-underline overflow-hidden cursor-pointer"
               >
                 {/* Imagem de Fundo */}
                 <img 
@@ -135,7 +159,7 @@ export default function Home() {
                     </div>
                     <span className="font-tech font-medium text-lg">Ver Demonstração</span>
                 </div>
-              </a>
+              </button>
               {/* --- FIM DO BOTÃO TIPO CARD COM IMAGEM --- */}
 
             </motion.div>
@@ -476,64 +500,115 @@ export default function Home() {
         </div>
       </section>
 
-
-      {/* Testimonials Section */}
+      {/* Suggestions Section - Substituindo Testimonials */}
       <section className="py-20 bg-dark-surface/50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center mb-16"
+            className="max-w-4xl mx-auto text-center mb-16"
           >
+            <div className="flex items-center justify-center mb-6">
+              <div className="p-4 bg-cyber-blue/20 rounded-xl">
+                <Lightbulb className="h-8 w-8 text-cyber-blue" />
+              </div>
+            </div>
             <h2 className="text-4xl lg:text-5xl font-cyber font-bold text-white mb-6">
-              Líderes <span className="text-cyber-green">Confiam</span> em Nós
+              Suas <span className="text-cyber-blue">Ideias</span> Importam
             </h2>
             <p className="text-xl text-gray-400 font-tech leading-relaxed">
-              Empresas de todos os tamanhos estão transformando seus resultados com Zanvexis.
+              Ajude-nos a construir o futuro das automações! Compartilhe suas ideias para novas 
+              automações e agentes que você gostaria de ver no plano premium.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="cyber-card space-y-6"
-              >
-                <div className="flex space-x-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 text-cyber-yellow fill-current" />
-                  ))}
-                </div>
-                
-                <p className="text-gray-300 text-lg leading-relaxed italic">
-                  &ldquo;{testimonial.content}&rdquo;
-                </p>
-                
-                <div className="flex items-center space-x-4">
-                  <Image
-                    src={testimonial.avatar}
-                    alt={testimonial.name}
-                    width={48}
-                    height={48}
-                    className="w-12 h-12 rounded-full border-2 border-cyber-blue/50"
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="max-w-2xl mx-auto"
+          >
+            <div className="cyber-card p-8">
+              <form onSubmit={handleSuggestionSubmit} className="space-y-6">
+                <div>
+                  <label htmlFor="email" className="block text-sm font-tech font-semibold text-cyber-blue mb-2">
+                    Seu E-mail *
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    placeholder="seu@email.com"
+                    className="w-full px-4 py-3 bg-dark-bg border border-cyber-blue/30 rounded-lg text-white placeholder-gray-400 focus:border-cyber-blue focus:ring-2 focus:ring-cyber-blue/20 transition-all duration-300 font-tech"
                   />
-                  <div>
-                    <div className="font-tech font-semibold text-white">
-                      {testimonial.name}
-                    </div>
-                    <div className="text-sm text-cyber-blue">
-                      {testimonial.role}
-                    </div>
+                </div>
+
+                <div>
+                  <label htmlFor="suggestion" className="block text-sm font-tech font-semibold text-cyber-blue mb-2">
+                    Sua Sugestão de Automação/Agente *
+                  </label>
+                  <textarea
+                    id="suggestion"
+                    value={suggestion}
+                    onChange={(e) => setSuggestion(e.target.value)}
+                    required
+                    rows={6}
+                    placeholder="Descreva sua ideia de automação ou agente que gostaria de ver no plano premium. Ex: Um agente que monitore preços de produtos automaticamente e envie alertas..."
+                    className="w-full px-4 py-3 bg-dark-bg border border-cyber-blue/30 rounded-lg text-white placeholder-gray-400 focus:border-cyber-blue focus:ring-2 focus:ring-cyber-blue/20 transition-all duration-300 font-tech resize-none"
+                  />
+                </div>
+
+                {/* Status Messages */}
+                {submitStatus === 'success' && (
+                  <div className="flex items-center space-x-3 p-4 bg-cyber-green/20 border border-cyber-green/30 rounded-lg">
+                    <CheckCircle className="h-5 w-5 text-cyber-green flex-shrink-0" />
+                    <span className="text-cyber-green font-tech">
+                      Obrigado! Sua sugestão foi enviada com sucesso. Vamos analisá-la para futuras implementações!
+                    </span>
+                  </div>
+                )}
+
+                {submitStatus === 'error' && (
+                  <div className="flex items-center space-x-3 p-4 bg-red-500/20 border border-red-500/30 rounded-lg">
+                    <MessageSquare className="h-5 w-5 text-red-400 flex-shrink-0" />
+                    <span className="text-red-400 font-tech">
+                      Ops! Houve um erro ao enviar sua sugestão. Tente novamente.
+                    </span>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting || !suggestion.trim() || !email.trim()}
+                  className="w-full cyber-button-glow text-lg px-8 py-4 disabled:opacity-50 disabled:cursor-not-allowed group"
+                >
+                  <span className="flex items-center justify-center space-x-3">
+                    <Send className={`h-5 w-5 transition-transform duration-300 ${isSubmitting ? 'animate-pulse' : 'group-hover:translate-x-1'}`} />
+                    <span>{isSubmitting ? 'Enviando...' : 'Enviar Sugestão'}</span>
+                  </span>
+                </button>
+              </form>
+
+              {/* Info adicional */}
+              <div className="mt-6 p-4 bg-dark-bg/50 rounded-lg border border-cyber-purple/20">
+                <div className="flex items-start space-x-3">
+                  <Brain className="h-5 w-5 text-cyber-purple flex-shrink-0 mt-1" />
+                  <div className="space-y-1">
+                    <p className="text-sm font-tech font-semibold text-cyber-purple">
+                      Como suas ideias nos ajudam:
+                    </p>
+                    <p className="text-sm text-gray-400 font-tech">
+                      Suas sugestões guiam o desenvolvimento de novas funcionalidades premium. 
+                      As ideias mais solicitadas têm prioridade em nosso roadmap de desenvolvimento!
+                    </p>
                   </div>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -569,6 +644,46 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
+      {/* Modal do Vídeo */}
+      {isVideoModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="relative w-full max-w-4xl bg-dark-surface border border-cyber-blue/30 rounded-2xl overflow-hidden">
+            {/* Botão Fechar */}
+            <button
+              onClick={() => setIsVideoModalOpen(false)}
+              className="absolute top-4 right-4 z-10 p-2 bg-dark-bg/80 hover:bg-cyber-blue/20 border border-cyber-blue/30 rounded-full text-white hover:text-cyber-blue transition-all duration-300"
+            >
+              <X className="h-6 w-6" />
+            </button>
+
+            {/* Container do Vídeo */}
+            <div className="aspect-video w-full">
+              <iframe
+                width="100%"
+                height="100%"
+                src="https://www.youtube.com/embed/zno4_8D70p8?autoplay=1"
+                title="Demonstração Zanvexis"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full"
+              />
+            </div>
+
+            {/* Informações do Vídeo */}
+            <div className="p-6 bg-dark-bg/50">
+              <h3 className="text-2xl font-cyber font-bold text-white mb-2">
+                Zanvexis em Ação
+              </h3>
+              <p className="text-gray-400 font-tech">
+                Veja como nossas automações podem revolucionar seu negócio em apenas alguns minutos.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       <ZanvexisChatbot />
       <StoreFloatingButton />
     </div>
