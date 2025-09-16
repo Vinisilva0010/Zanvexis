@@ -27,7 +27,31 @@ export default function Home() {
   const [email, setEmail] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState('')
-  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false)
+  const [activeVideoModal, setActiveVideoModal] = useState<string | null>(null)
+
+  // Configurações dos vídeos
+  const videos = {
+    demo: {
+      id: 'zno4_8D70p8',
+      title: 'Demonstração Zanvexis',
+      description: 'Veja como nossas automações podem revolucionar seu negócio em apenas alguns minutos.'
+    },
+    automations: {
+      id: 'P6Zut3wt1J4', // Substitua pelo ID do seu vídeo
+      title: 'Zanvexis em Ação',
+      description: 'Demonstração completa de 5 minutos mostrando o poder das nossas automações.'
+    },
+    store: {
+      id: 'VIDEO_ID_LOJA', // Substitua pelo ID do seu vídeo
+      title: 'Loja Zanvexis',
+      description: 'Conheça nossa loja com os melhores produtos e descontos exclusivos.'
+    },
+    token: {
+      id: 'VIDEO_ID_TOKEN', // Substitua pelo ID do seu vídeo
+      title: 'Token ZVX',
+      description: 'Demonstração completa em alguns minutos mostrando o poder do nosso Token.'
+    }
+  }
 
   const features = [
     {
@@ -140,8 +164,8 @@ export default function Home() {
               
               {/* --- BOTÃO TIPO CARD COM IMAGEM --- */}
               <button
-                onClick={() => setIsVideoModalOpen(true)}
-                className="relative border border-cyber-blue/40 rounded-lg text-white group transition-all duration-300 hover:border-cyber-blue/80 hover:shadow-xl hover:shadow-cyber-blue/20 no-underline overflow-hidden cursor-pointer"
+                onClick={() => setActiveVideoModal('demo')}
+                className="relative border border-cyber-blue/40 rounded-lg text-white group transition-all duration-300 hover:border-cyber-blue/80 hover:shadow-xl hover:shadow-cyber-blue/20 overflow-hidden cursor-pointer"
               >
                 {/* Imagem de Fundo */}
                 <img 
@@ -304,9 +328,10 @@ export default function Home() {
             >
               <div className="relative bg-dark-surface border border-cyber-blue/30 rounded-2xl p-8 space-y-6">
                 {/* Video placeholder - ready for real video integration */}
-                <div className="aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-xl flex items-center justify-center group cursor-pointer">
-
-                
+                <button
+                  onClick={() => setActiveVideoModal('automations')}
+                  className="aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-xl flex items-center justify-center group cursor-pointer w-full relative overflow-hidden"
+                >
                   <img 
                     src="/image/imageAut.png" // <- SUBSTITUA pelo caminho da sua imagem
                     alt="Demo da Zanvexis - Automações em Ação"
@@ -319,7 +344,7 @@ export default function Home() {
                       <Play className="h-12 w-12 text-white drop-shadow-lg" />
                     </div>
                   </div>
-                </div>
+                </button>
                 
                 <div className="text-center space-y-3">
                   <h3 className="text-2xl font-tech font-bold text-white">
@@ -389,11 +414,13 @@ export default function Home() {
             >
               <div className="relative bg-dark-surface border border-cyber-blue/30 rounded-2xl p-8 space-y-6">
                 {/* Video placeholder - ready for real video integration */}
-                <div className="aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-xl flex items-center justify-center group cursor-pointer">
-
+                <button
+                  onClick={() => setActiveVideoModal('store')}
+                  className="aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-xl flex items-center justify-center group cursor-pointer w-full relative overflow-hidden"
+                >
                   <img 
                     src="/image/imageLoja.png" // <- SUBSTITUA pelo caminho da sua imagem
-                    alt="Demo da Zanvexis - Automações em Ação"
+                    alt="Demo da Zanvexis - Loja"
                     className="w-full h-full object-cover rounded-xl"
                   />
                   
@@ -403,14 +430,14 @@ export default function Home() {
                       <Play className="h-12 w-12 text-white drop-shadow-lg" />
                     </div>
                   </div>
-                </div>
+                </button>
                 
                 <div className="text-center space-y-3">
                   <h3 className="text-2xl font-tech font-bold text-white">
-                    Veja a Zanvexis em Ação
+                    Veja a Loja Zanvexis
                   </h3>
                   <p className="text-gray-400">
-                    Demonstração completa de 5 minutos mostrando o poder das nossas automações.
+                    Conheça nossa loja com os melhores produtos e descontos exclusivos.
                   </p>
                 </div>
               </div>
@@ -473,25 +500,28 @@ export default function Home() {
             >
               <div className="relative bg-dark-surface border border-cyber-blue/30 rounded-2xl p-8 space-y-6">
                 {/* Video placeholder - ready for real video integration */}
-                <div className="aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-xl flex items-center justify-center group cursor-pointer">
+                <button
+                  onClick={() => setActiveVideoModal('token')}
+                  className="aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-xl flex items-center justify-center group cursor-pointer w-full relative overflow-hidden"
+                >
                  <img 
                   src="/image/TokenZvx.png" // <- SUBSTITUA pelo caminho da sua imagem
-                  alt="Demo da Zanvexis - Automações em Ação"
+                  alt="Demo da Zanvexis - Token ZVX"
                   className="w-full h-full object-cover rounded-xl"
       />
-                            <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
-                  <div className="p-6 bg-cyber-blue/30 backdrop-blur-sm rounded-full group-hover:bg-cyber-blue/50 transition-all duration-300 border border-cyber-blue/50">
-                    <Play className="h-12 w-12 text-white drop-shadow-lg" />
+                  <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                    <div className="p-6 bg-cyber-blue/30 backdrop-blur-sm rounded-full group-hover:bg-cyber-blue/50 transition-all duration-300 border border-cyber-blue/50">
+                      <Play className="h-12 w-12 text-white drop-shadow-lg" />
+                    </div>
                   </div>
-                </div>
-                </div>
+                </button>
                 
                 <div className="text-center space-y-3">
                   <h3 className="text-2xl font-tech font-bold text-white">
-                    Veja como funcionara nossa moeda
+                    Veja como funcionará nossa moeda
                   </h3>
                   <p className="text-gray-400">
-                    Demonstração completa em alguns  minutos mostrando o poder das nosso Token.
+                    Demonstração completa em alguns minutos mostrando o poder do nosso Token.
                   </p>
                 </div>
               </div>
@@ -645,13 +675,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Modal do Vídeo */}
-      {isVideoModalOpen && (
+      {/* Modal do Vídeo - Sistema Unificado */}
+      {activeVideoModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
           <div className="relative w-full max-w-4xl bg-dark-surface border border-cyber-blue/30 rounded-2xl overflow-hidden">
             {/* Botão Fechar */}
             <button
-              onClick={() => setIsVideoModalOpen(false)}
+              onClick={() => setActiveVideoModal(null)}
               className="absolute top-4 right-4 z-10 p-2 bg-dark-bg/80 hover:bg-cyber-blue/20 border border-cyber-blue/30 rounded-full text-white hover:text-cyber-blue transition-all duration-300"
             >
               <X className="h-6 w-6" />
@@ -662,8 +692,8 @@ export default function Home() {
               <iframe
                 width="100%"
                 height="100%"
-                src="https://www.youtube.com/embed/zno4_8D70p8?autoplay=1"
-                title="Demonstração Zanvexis"
+                src={`https://www.youtube.com/embed/${videos[activeVideoModal as keyof typeof videos]?.id}?autoplay=1`}
+                title={videos[activeVideoModal as keyof typeof videos]?.title}
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
@@ -674,13 +704,19 @@ export default function Home() {
             {/* Informações do Vídeo */}
             <div className="p-6 bg-dark-bg/50">
               <h3 className="text-2xl font-cyber font-bold text-white mb-2">
-                Zanvexis em Ação
+                {videos[activeVideoModal as keyof typeof videos]?.title}
               </h3>
               <p className="text-gray-400 font-tech">
-                Veja um pouco das nossas funcionalidades 
+                {videos[activeVideoModal as keyof typeof videos]?.description}
               </p>
             </div>
           </div>
+
+          {/* Fechar clicando fora do modal */}
+          <div 
+            className="absolute inset-0 -z-10" 
+            onClick={() => setActiveVideoModal(null)}
+          />
         </div>
       )}
 
