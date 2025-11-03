@@ -6,10 +6,44 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Zanvexis - A Revolução das Automações',
-  description: 'Plataforma premium de automações inteligentes e personalizadas. Transforme seu negócio com tecnologia de ponta.',
-  keywords: 'automação, tecnologia, inteligência artificial, inovação, zanvexis',
-  authors: [{ name: 'Zanvexis Team' }],
+  title: 'Zanvexis | Desenvolvimento Web, Apps e Automação Digital',
+  description: 'A Zanvexis cria apps, automações e soluções digitais para empresas e empreendedores. Transforme suas ideias em produtos com tecnologia de ponta!',
+  keywords: ['zanvexis', 'desenvolvimento web', 'apps', 'automação', 'PWA', 'soluções digitais', 'inteligência artificial', 'tecnologia', 'Vinicius Pontual'],
+  authors: [{ name: 'Vinicius Pontual' }],
+  openGraph: {
+    title: 'Zanvexis | Desenvolvimento Web, Apps e Automação Digital',
+    description: 'Empresa focada em criar apps e automações para negócios digitais.',
+    url: 'https://zanvexis.com',
+    siteName: 'Zanvexis',
+    images: [
+      {
+        url: 'https://zanvexis.com/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Zanvexis - Desenvolvimento e Automação',
+      },
+    ],
+    locale: 'pt_BR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Zanvexis | Desenvolvimento Web, Apps e Automação',
+    description: 'Apps, automações e tecnologia para negócios digitais.',
+    images: ['https://zanvexis.com/og-image.jpg'],
+  },
+  metadataBase: new URL('https://zanvexis.com'),
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 }
 
 export default function RootLayout({
