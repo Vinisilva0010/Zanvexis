@@ -12,6 +12,8 @@ const clerkClient = createClerkClient({
 // GET /api/user/api-key-cookie - Versão usando cookies
 export async function GET(req: NextRequest) {
   console.log('🔑 GET /api/user/api-key-cookie - Usando cookies/headers');
+
+  console.log("🕵️  CHAVE SECRETA SENDO USADA NO BACKEND:", process.env.CLERK_SECRET_KEY);
   
   try {
     // Obter sessão do cookie
