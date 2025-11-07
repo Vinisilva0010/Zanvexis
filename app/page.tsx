@@ -1,6 +1,6 @@
 'use client'
 import ZanvexisChatbot from '@/app/components/Chatbot'
-import StoreFloatingButton from '@/app/components/StoreButton'
+
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -157,7 +157,13 @@ export default function Home() {
             >
               <Link href="/automacoes" className="cyber-button-glow text-lg px-10 py-4">
                 <span className="flex items-center space-x-3">
-                  <span>Explorar Soluções</span>
+                  <span>Explorar Soluções Gratis</span>
+                  <ArrowRight className="h-5 w-5" />
+                </span>
+              </Link>
+               <Link href="/automacoes-pro" className="cyber-button-glow text-lg px-10 py-4">
+                <span className="flex items-center space-x-3">
+                  <span>Explorar Soluções Premiu</span>
                   <ArrowRight className="h-5 w-5" />
                 </span>
               </Link>
@@ -292,29 +298,32 @@ export default function Home() {
               </h2>
               
               <div className="space-y-6">
-                {[
-                  "Automações 10x mais rápidas que a concorrência",
-                  "IA que aprende e evolui com seu negócio",
-                  "Integração com 500+ ferramentas populares",
-                  "ROI médio de 400% nos primeiros 6 meses",
-                  "Suporte white-glove para clientes premium"
-                ].map((benefit, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="flex items-center space-x-4"
-                  >
-                    <CheckCircle className="h-6 w-6 text-cyber-green flex-shrink-0" />
-                    <span className="text-lg text-gray-300 font-tech">{benefit}</span>
-                  </motion.div>
-                ))}
+                          {[
+            "Automações e aplicativos gratuitos para começar sem custo",
+            "Planos premium com dezenas de automações exclusivas e teste grátis de 7 dias",
+            "Ao assinar, você recebe 1 automação personalizada por mês — mande sua ideia e a Zanvexis desenvolve para você",
+            "Interface super intuitiva: qualquer automação pode ser usada facilmente, mesmo por iniciantes",
+            "Cada automação conta com vídeo explicativo detalhado",
+            "Setup personalizável para acessar rapidamente suas automações preferidas",
+            "Suporte 24h para tirar dúvidas e te ajudar sempre que precisar"
+          ].map((benefit, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="flex items-center space-x-4"
+            >
+            <CheckCircle className="h-6 w-6 text-cyber-green flex-shrink-0" />
+            <span className="text-lg text-gray-300 font-tech">{benefit}</span>
+          </motion.div>
+        ))}
+
               </div>
 
-              <Link href="/planos" className="cyber-button inline-flex items-center space-x-3 text-lg px-8 py-4">
-                <span>Ver Planos Premium</span>
+              <Link href="/automacoes-pro" className="cyber-button inline-flex items-center space-x-3 text-lg px-8 py-4">
+                <span>Explorar</span>
                 <TrendingUp className="h-5 w-5" />
               </Link>
             </motion.div>
@@ -370,37 +379,34 @@ export default function Home() {
               viewport={{ once: true }}
               className="space-y-8"
             >
-              <h2 className="text-4xl lg:text-5xl font-cyber font-bold text-white">
-                Tecnologia
-                 do Futuro <span className="text-cyber-purple">Loja Zanvexis?</span>
-              </h2>
+              <h2 className="text-4xl lg:text-5xl font-cyber font-bold text-white">   Projetos sob medida para o <span className="text-cyber-purple">seu negócio</span> </h2>
               
               <div className="space-y-6">
-                {[
-                  
-                  "Até 80% OFF em eletrônicos das principais lojas",
-                  "Monitoramento 24/7 dos melhores deals do mercado",
-                  "Histórico de preços para você comprar no momento certo",
-                  "Cupons exclusivos não disponíveis em outros lugares",
-                  "Sistema inteligente de recomendação personalizada"
-                
-                ].map((benefit, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="flex items-center space-x-4"
-                  >
-                    <CheckCircle className="h-6 w-6 text-cyber-green flex-shrink-0" />
-                    <span className="text-lg text-gray-300 font-tech">{benefit}</span>
-                  </motion.div>
-                ))}
-              </div>
+              {[
+                "Criação de sistemas SaaS personalizados para qualquer segmento de negócio (barbearia, academia, empresas e muito mais)",
+                "Desenvolvimento de chatbots inteligentes para WhatsApp, Instagram, sites e sistemas de cobrança",
+                "Implementação de soluções blockchain e desenvolvimento de contratos inteligentes sob medida",
+                "Orçamentos personalizados para qualquer tipo de automação, software ou solução digital extra",
+                "Equipe especializada capaz de entregar projetos sob medida de alta complexidade, do zero ao avançado",
+                "Consultoria e suporte para projetos de inovação digital conforme a necessidade do cliente"
+              ].map((benefit, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="flex items-center space-x-4"
+                >
+                  <CheckCircle className="h-6 w-6 text-cyber-green flex-shrink-0" />
+                  <span className="text-lg text-gray-300 font-tech">{benefit}</span>
+                </motion.div>
+              ))}
+            </div>
 
-              <Link href="https://zanvexis-store.vercel.app/produtos" className="cyber-button inline-flex items-center space-x-3 text-lg px-8 py-4">
-                <span>Ver Produtos da Loja</span>
+
+              <Link href="/personalizadas" className="cyber-button inline-flex items-center space-x-3 text-lg px-8 py-4">
+                <span>faça seu pedido </span>
                 <TrendingUp className="h-5 w-5" />
               </Link>
             </motion.div>
@@ -457,8 +463,7 @@ export default function Home() {
               className="space-y-8"
             >
               <h2 className="text-4xl lg:text-5xl font-cyber font-bold text-white">
-                Tecnologia
-                do Futuro <span className="text-cyber-purple">ZVX Token</span>
+                Em breve <span className="text-cyber-purple">ZVX Token</span>
 
               </h2>
               
@@ -721,7 +726,7 @@ export default function Home() {
       )}
 
       <ZanvexisChatbot />
-      <StoreFloatingButton />
+      
     </div>
   )
 }

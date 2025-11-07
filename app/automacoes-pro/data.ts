@@ -55,6 +55,492 @@ export const slugify = (value: string): string => {
 }
 
 const automationsRaw = [
+{
+  id: 2,
+  name: "Painel de Ativos Financeiros",
+  description: "Gerencie seus investimentos em tempo real! Adicione ativos financeiros por código, valide com IA e acompanhe seu portfólio com análises visuais poderosas.",
+  category: "Financeiro",
+  icon: TrendingUp, // ou DollarSign, BarChart3
+  rating: 4.8,
+  users: "1.8k",
+  duration: "4 min",
+  difficulty: "Fácil" as const,
+  tags: ["IA", "Financeiro", "Investimentos", "Dashboard", "Validação"],
+  price: "Premium" as const,
+  videoUrl: "/videos/PAINEL-ATIVOS.mp4",
+  automationUrl: "https://dashbords-ativos.vercel.app/", // ajuste para URL real hospedada
+  thumbnail: "/image/painel-ativos-financeiros.png",
+  isPremiumExternal: true,
+},
+{
+  id: 4,
+  name: "Calculadora de Valuation Simplificada",
+  description: "Calcule o preço justo de ações com precisão! Analise FCL, taxas de crescimento e desconto, aplique margem de segurança e visualize resultados em dashboard interativo com IA.",
+  category: "Financeiro",
+  icon: Calculator, // ou DollarSign, TrendingUp
+  rating: 4.9,
+  users: "1.5k",
+  duration: "5 min",
+  difficulty: "Médio" as const,
+  tags: ["Valuation", "Investimentos", "Análise", "Dashboard", "Financeiro"],
+  price: "Premium" as const,
+  videoUrl: "/videos/VALUATION-CALC.mp4",
+  automationUrl: "https://calc-valuation.vercel.app/", // ajuste URL real
+  thumbnail: "/image/calculadora-valuation.png",
+  isPremiumExternal: true,
+},
+{
+  id: 6,
+  name: "Zanvexis Portfolio Tracker",
+  description: "Acompanhe seu portfólio de ações em tempo real! Adicione ativos manualmente, visualize lucros/prejuízos, analise preços atualizados automaticamente via IA e organize sua carteira com tabelas interativas.",
+  category: "Financeiro",
+  icon: TrendingUp, // ou Wallet, PieChart
+  rating: 4.9,
+  users: "3.1k",
+  duration: "6 min",
+  difficulty: "Fácil" as const,
+  tags: ["Portfólio", "Ações", "Investimentos", "IA", "Tempo Real", "Dashboard"],
+  price: "Premium" as const,
+  videoUrl: "/videos/PORTFOLIO-TRACKER.mp4",
+  automationUrl: "https://acoes-portifolio.vercel.app/", // ajuste URL real
+  thumbnail: "/image/portfolio-tracker.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 7,
+  name: "Calculadora de Lucro Zanvexis",
+  description: "Calcule seus lucros com precisão! Insira preços, custos de produto, envio, taxas da plataforma e marketing. Visualize margem de lucro e lucro bruto em tempo real com interface intuitiva.",
+  category: "Financeiro",
+  icon: DollarSign, // ou Calculator, TrendingUp
+  rating: 4.7,
+  users: "2.8k",
+  duration: "3 min",
+  difficulty: "Fácil" as const,
+  tags: ["Lucro", "Vendas", "E-commerce", "Margem", "Cálculo"],
+  price: "Premium" as const,
+  videoUrl: "/videos/CALC-LUCRO.mp4",
+  automationUrl: "https://calc-lucro-vendas.vercel.app/", // ajuste URL real
+  thumbnail: "/image/calculadora-lucro.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 8,
+  name: "Central do Comprador Zanvexis",
+  description: "Organize seus fornecedores em um só lugar! Cadastre, pesquise, edite e gerencie informações de contato, produtos e empresas com interface intuitiva e busca rápida.",
+  category: "Gestão",
+  icon: ShoppingCart, // ou Users, Package
+  rating: 4.8,
+  users: "1.9k",
+  duration: "5 min",
+  difficulty: "Fácil" as const,
+  tags: ["Fornecedores", "Gestão", "Compras", "Organização", "Cadastro"],
+  price: "Premium" as const,
+  videoUrl: "/videos/CENTRAL-COMPRADOR.mp4",
+  automationUrl: "https://vendas-organizar.vercel.app/", // ajuste URL real
+  thumbnail: "/image/central-comprador.png",
+  isPremiumExternal: true,
+},
+
+
+
+{
+  id: 5,
+  name: "Visão de Investimento Zanvexis",
+  description: "Projete seu futuro financeiro! Simule investimentos com aportes mensais, visualize gráficos interativos de crescimento e calcule juros compostos ao longo de até 40 anos.",
+  category: "Financeiro",
+  icon: TrendingUp, // ou TrendingUp, PiggyBank
+  rating: 4.8,
+  users: "2.2k",
+  duration: "4 min",
+  difficulty: "Fácil" as const,
+  tags: ["Investimentos", "Simulação", "Juros Compostos", "Planejamento", "Dashboard"],
+  price: "Premium" as const,
+  videoUrl: "/videos/VISAO-INVESTIMENTO.mp4",
+  automationUrl: "https://projecao-investimento.vercel.app/", // ajuste URL real
+  thumbnail: "/image/visao-investimento.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 9,
+  name: "Zanvexis Data Wrangler",
+  description: "Limpe e organize seus dados CSV com facilidade! Remova duplicatas, padronize textos, preencha valores vazios, localize e substitua dados com histórico completo de ações.",
+  category: "Análise",
+  icon: Database, // ou FileSpreadsheet, Filter
+  rating: 4.9,
+  users: "2.5k",
+  duration: "6 min",
+  difficulty: "Médio" as const,
+  tags: ["Dados", "CSV", "Limpeza", "Análise", "Padronização"],
+  price: "Premium" as const,
+  videoUrl: "/videos/DATA-WRANGLER.mp4",
+  automationUrl: "https://limpador-dados.vercel.app/", // ajuste URL real
+  thumbnail: "/image/data-wrangler.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 10,
+  name: "Gerador de Dados Simulados Zanvexis",
+  description: "Crie conjuntos de dados sintéticos personalizados com IA! Defina esquemas, configure tipos de dados, visualize resultados e exporte em CSV ou JSON com sugestões inteligentes.",
+  category: "Análise",
+  icon: Database, // ou Database, Layers
+  rating: 4.8,
+  users: "2.0k",
+  duration: "7 min",
+  difficulty: "Médio" as const,
+  tags: ["Dados", "IA", "Mock Data", "CSV", "JSON", "Geração"],
+  price: "Premium" as const,
+  videoUrl: "/videos/GERADOR-DADOS.mp4",
+  automationUrl: "https://gerador-de-dados-sinteticos.vercel.app/", // ajuste URL real
+  thumbnail: "/image/gerador-dados-simulados.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 11,
+  name: "Zanvexis Chart Builder",
+  description: "Transforme dados em gráficos visuais em segundos! Faça upload de CSV via drag-and-drop, selecione colunas, escolha entre gráficos de barra, linha ou pizza e visualize instantaneamente.",
+  category: "Análise",
+  icon: BarChart3, // ou PieChart, LineChart
+  rating: 4.9,
+  users: "3.2k",
+  duration: "5 min",
+  difficulty: "Fácil" as const,
+  tags: ["Gráficos", "Visualização", "CSV", "Dashboard", "Análise"],
+  price: "Premium" as const,
+  videoUrl: "/videos/CHART-BUILDER.mp4",
+  automationUrl: "https://graficos-altomaticos.vercel.app/", // ajuste URL real
+  thumbnail: "/image/chart-builder.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 12,
+  name: "Visualizador de Correlação",
+  description: "Descubra relações entre variáveis! Faça upload de CSV, selecione duas colunas, calcule coeficientes de correlação e visualize gráficos de dispersão com interpretação automática.",
+  category: "Análise",
+  icon: BarChart3, // ou TrendingUp, ScatterChart
+  rating: 4.8,
+  users: "1.7k",
+  duration: "5 min",
+  difficulty: "Médio" as const,
+  tags: ["Correlação", "Estatística", "CSV", "Gráfico", "Análise"],
+  price: "Premium" as const,
+  videoUrl: "/videos/CORRELACAO.mp4",
+  automationUrl: "https://correlacao-colulas.vercel.app/", // ajuste URL real
+  thumbnail: "/image/visualizador-correlacao.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 13,
+  name: "Segmentador de Dados Zanvexis",
+  description: "Agrupe e analise dados com IA! Faça upload via drag-and-drop, selecione colunas para agrupamento e cálculo (soma, média, contagem), visualize em gráficos e receba insights inteligentes.",
+  category: "Análise",
+  icon: BarChart3, // ou Filter, BarChart2
+  rating: 4.9,
+  users: "2.4k",
+  duration: "6 min",
+  difficulty: "Médio" as const,
+  tags: ["IA", "Segmentação", "Análise", "Agrupamento", "Dashboard"],
+  price: "Premium" as const,
+  videoUrl: "/videos/SEGMENTADOR-DADOS.mp4",
+  automationUrl: "https://segmentador-dados.vercel.app/", // ajuste URL real
+  thumbnail: "/image/segmentador-dados.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 14,
+  name: "Analisador de Regressão",
+  description: "Análise estatística avançada em segundos! Faça upload de CSV, calcule regressão linear, visualize gráficos de dispersão com linha de regressão, preveja valores e interprete R² automaticamente.",
+  category: "Análise",
+  icon: TrendingUp, // ou LineChart, Activity
+  rating: 4.8,
+  users: "1.6k",
+  duration: "7 min",
+  difficulty: "Avançado" as const,
+  tags: ["Regressão", "Estatística", "Previsão", "R²", "Análise"],
+  price: "Premium" as const,
+  videoUrl: "/videos/ANALISADOR-REGRESSAO.mp4",
+  automationUrl: "https://analisador-regrass-o.vercel.app/", // ajuste URL real
+  thumbnail: "/image/analisador-regressao.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 15,
+  name: "Analisador de Frequência de Palavras Zanvexis",
+  description: "Analise textos em profundidade! Faça upload de arquivos, selecione colunas de texto, visualize nuvens de palavras interativas e descubra os 20 termos mais frequentes com tabelas detalhadas.",
+  category: "Análise",
+  icon: FileText, // ou MessageSquare, Type
+  rating: 4.7,
+  users: "2.1k",
+  duration: "5 min",
+  difficulty: "Fácil" as const,
+  tags: ["Texto", "Frequência", "Nuvem de Palavras", "Análise", "Linguagem"],
+  price: "Premium" as const,
+  videoUrl: "/videos/ANALISADOR-PALAVRAS.mp4",
+  automationUrl: "https://analisador-frequ-ncias.vercel.app/", // ajuste URL real
+  thumbnail: "/image/analisador-frequencia-palavras.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 16,
+  name: "Zanvexis CSV Diff",
+  description: "Compare arquivos CSV com precisão! Faça upload de dois arquivos via drag-and-drop, selecione coluna-chave e visualize diferenças, linhas modificadas, adicionadas e removidas em tabelas detalhadas.",
+  category: "Análise",
+  icon: FileText, // ou FileCheck, FileDiff
+  rating: 4.8,
+  users: "1.9k",
+  duration: "6 min",
+  difficulty: "Médio" as const,
+  tags: ["CSV", "Comparação", "Diff", "Análise", "Auditoria"],
+  price: "Premium" as const,
+  videoUrl: "/videos/CSV-DIFF.mp4",
+  automationUrl: "https://comparador-arquivos.vercel.app/", // ajuste URL real
+  thumbnail: "/image/csv-diff.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 17,
+  name: "Painel de Controle Automotivo Zanvexis",
+  description: "Crie dashboards automáticos em segundos! Faça upload de CSV e gere painéis completos com KPIs, gráficos inteligentes e visualizações personalizadas. Baixe o resultado pronto para usar.",
+  category: "Análise",
+  icon: FileText, // ou LayoutDashboard, Grid
+  rating: 4.9,
+  users: "3.5k",
+  duration: "5 min",
+  difficulty: "Fácil" as const,
+  tags: ["Dashboard", "KPI", "Automação", "CSV", "Visualização"],
+  price: "Premium" as const,
+  videoUrl: "/videos/AUTO-DASHBOARD.mp4",
+  automationUrl: "https://criador-de-dashbord.vercel.app/", // ajuste URL real
+  thumbnail: "/image/painel-controle-automatico.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 18,
+  name: "Zanvexis Checklist",
+  description: "Crie e gerencie listas de verificação de expedição com facilidade! Adicione, edite, marque como concluído, exporte em CSV/PDF e personalize suas checklist de acordo com sua rotina.",
+  category: "Produtividade",
+  icon: FileText, // ou ListChecks, Clipboard
+  rating: 4.9,
+  users: "2.6k",
+  duration: "4 min",
+  difficulty: "Fácil" as const,
+  tags: ["Checklist", "Expedição", "Organização", "CSV", "PDF"],
+  price: "Premium" as const,
+  videoUrl: "/videos/CHECKLIST.mp4",
+  automationUrl: "https://log-stica-checklist-de-expedi-o.vercel.app/", // ajuste URL real
+  thumbnail: "/image/zanvexis-checklist.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 19,
+  name: "Controle de Estoque Local",
+  description: "Gerencie seu inventário com facilidade! Controle produtos, quantidades, valores e movimentações em tempo real com painel intuitivo e armazenamento local seguro.",
+  category: "Gestão",
+  icon: FileText, // ou Boxes, Warehouse
+  rating: 4.8,
+  users: "3.0k",
+  duration: "5 min",
+  difficulty: "Fácil" as const,
+  tags: ["Estoque", "Inventário", "Gestão", "Logística", "Controle"],
+  price: "Premium" as const,
+  videoUrl: "/videos/ESTOQUE-LOCAL.mp4",
+  automationUrl: "https://estoque-local.vercel.app/", // ajuste URL real
+  thumbnail: "/image/controle-estoque-local.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 20,
+  name: "Gerador de Holerite Digital",
+  description: "Crie e personalize holerites profissionais em segundos! Insira dados, gere comprovantes seguros e faça o download direto do navegador, com total praticidade.",
+  category: "RH",
+  icon: FileText, // ou Receipt, ClipboardCheck
+  rating: 4.9,
+  users: "3.3k",
+  duration: "4 min",
+  difficulty: "Fácil" as const,
+  tags: ["Holerite", "RH", "Comprovante", "Digital", "Segurança"],
+  price: "Premium" as const,
+  videoUrl: "/videos/HOLERITE-DIGITAL.mp4",
+  automationUrl: "https://gerador-de-holerite-digital.vercel.app/", // ajuste URL real
+  thumbnail: "/image/gerador-holerite-digital.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 21,
+  name: "Zanvexis Ponto Online",
+  description: "Registre pontos dos colaboradores de forma digital! Cadastre nome, matrícula, departamento e assinatura opcional. Gere históricos automáticos com praticidade e segurança.",
+  category: "RH",
+  icon: TrendingUp, // ou Fingerprint, CalendarCheck
+  rating: 4.8,
+  users: "2.4k",
+  duration: "3 min",
+  difficulty: "Fácil" as const,
+  tags: ["Ponto", "RH", "Registro", "Digital", "Histórico"],
+  price: "Premium" as const,
+  videoUrl: "/videos/PONTO-ONLINE.mp4",
+  automationUrl: "https://registro-ponto-mu.vercel.app/", // ajuste URL real
+  thumbnail: "/image/ponto-online.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 22,
+  name: "Zanvexis Calculadora",
+  description: "Calcule férias, horas extras e gere relatórios rapidamente! Obtenha estimativas precisas de valores proporcionais, extras e exporte resultados de forma simples e intuitiva.",
+  category: "RH",
+  icon: Calculator, // ou FileText, ReportChart
+  rating: 4.8,
+  users: "3.1k",
+  duration: "4 min",
+  difficulty: "Fácil" as const,
+  tags: ["RH", "Férias", "Horas Extras", "Cálculo", "Relatório"],
+  price: "Premium" as const,
+  videoUrl: "/videos/CALCULADORA.mp4",
+  automationUrl: "https://calcular-f-rias-clt.vercel.app/", // ajuste URL real
+  thumbnail: "/image/zanvexis-calculadora.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 23,
+  name: "Zanvexis Gestor de OS",
+  description: "Gerencie ordens de serviço com agilidade! Crie, filtre, acompanhe status em tempo real e gere relatórios em PDF/CSV. Armazenamento seguro e gestão completa no navegador.",
+  category: "Gestão",
+  icon: TrendingUp, // ou ClipboardList, ListChecks
+  rating: 4.9,
+  users: "2.7k",
+  duration: "5 min",
+  difficulty: "Fácil" as const,
+  tags: ["OS", "Ordem de Serviço", "Gestão", "Relatório", "Produtividade"],
+  price: "Premium" as const,
+  videoUrl: "/videos/GESTOR-OS.mp4",
+  automationUrl: "https://gestor-de-ordens-de-servi-o.vercel.app/", // ajuste URL real
+  thumbnail: "/image/gestor-os.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 24,
+  name: "Zanvexis Cronômetro de Produção",
+  description: "Meça e acompanhe os tempos da produção! Inicie cronômetros por categoria (Usinagem, Montagem, Acabamento, Inspeção), registre históricos e visualize tudo em um painel dedicado.",
+  category: "Gestão",
+  icon: TrendingUp, // ou Clock, Stopwatch
+  rating: 4.8,
+  users: "2.2k",
+  duration: "3 min",
+  difficulty: "Fácil" as const,
+  tags: ["Produção", "Tempo", "Cronômetro", "Histórico", "Gestão"],
+  price: "Premium" as const,
+  videoUrl: "/videos/CRONOMETRO-PRODUCAO.mp4",
+  automationUrl: "https://cron-metro-de-produ-o.vercel.app/", // ajuste URL real
+  thumbnail: "/image/cronometro-producao.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 25,
+  name: "Relatório Diário de Produção Zanvexis",
+  description: "Registre e acompanhe a produção diária em segundos! Calcule eficiência, armazene histórico e gere relatórios automáticos de maneira fácil e rápida para sua equipe.",
+  category: "Gestão",
+  icon: TrendingUp, // ou ClipboardList, FileText
+  rating: 4.8,
+  users: "2.9k",
+  duration: "4 min",
+  difficulty: "Fácil" as const,
+  tags: ["Produção", "Relatório", "Eficiência", "Diário", "Gestão"],
+  price: "Premium" as const,
+  videoUrl: "/videos/RELATORIO-DIARIO.mp4",
+  automationUrl: "https://relat-rio-di-rio-de-produ-o.vercel.app/", // ajuste URL real
+  thumbnail: "/image/relatorio-diario-producao.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 26,
+  name: "Zanvexis Calculadora de Materiais e Medidas",
+  description: "Calcule área, volume, converta unidades e estime materiais com precisão! Ferramentas para engenharia: metros, kg, litros, concreto, aço e madeira, tudo num painel prático com histórico de cálculos.",
+  category: "Engenharia",
+  icon: TrendingUp, // ou Calculator, Package
+  rating: 4.9,
+  users: "2.5k",
+  duration: "5 min",
+  difficulty: "Fácil" as const,
+  tags: ["Engenharia", "Materiais", "Área", "Volume", "Conversão", "Cálculo"],
+  price: "Premium" as const,
+  videoUrl: "/videos/CALCULADORA-MATERIAIS.mp4",
+  automationUrl: "https://calculadorade-materiais.vercel.app/", // ajuste URL real
+  thumbnail: "/image/calculadora-materiais.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 27,
+  name: "Gerenciador de Especificações Técnicas Zanvexis",
+  description: "Organize e acesse toda sua documentação técnica facilmente! Faça upload, categorize especs por materiais, equipamentos, normas e procedimentos, e filtre por categorias no painel intuitivo.",
+  category: "Engenharia",
+  icon: TrendingUp, // ou Layers, ClipboardText
+  rating: 4.7,
+  users: "1.8k",
+  duration: "4 min",
+  difficulty: "Fácil" as const,
+  tags: ["Especificações", "Documentação", "Engenharia", "Normas", "Procedimentos"],
+  price: "Premium" as const,
+  videoUrl: "/videos/GERENCIADOR-ESPECS.mp4",
+  automationUrl: "https://gerenciadorde-arquivos-t-cnicas.vercel.app/", // ajuste URL real
+  thumbnail: "/image/gerenciador-especificacoes.png",
+  isPremiumExternal: true,
+},
+
+{
+  id: 28,
+  name: "Agenda Compartilhada de Zanvexis",
+  description: "Gerencie tarefas em equipe com uma agenda compartilhada! Crie, filtre por status e prioridade, importe/exporte em JSON, CSV e PDF, e compartilhe tarefas facilmente em um painel colaborativo.",
+  category: "Produtividade",
+  icon: TrendingUp, // ou Users, ListTodo
+  rating: 4.9,
+  users: "3.8k",
+  duration: "5 min",
+  difficulty: "Fácil" as const,
+  tags: ["Agenda", "Tarefas", "Compartilhada", "Equipe", "Produtividade"],
+  price: "Premium" as const,
+  videoUrl: "/videos/AGENDA-COMPARTILHADA.mp4",
+  automationUrl: "https://agenda-compartilhada.vercel.app/", // ajuste URL real
+  thumbnail: "/image/agenda-compartilhada.png",
+  isPremiumExternal: true,
+},
+
+
+{
+  id: 3,
+  name: "IA Hub Zanvexis",
+  description: "Organize todas as suas ferramentas de IA em um só lugar! Categorize por tipo (código, texto, imagem), adicione URLs e descrições personalizadas para acessar rapidamente.",
+  category: "Produtividade",
+  icon: TrendingUp, // ou Sparkles, Zap, Cpu
+  rating: 4.9,
+  users: "2.1k",
+  duration: "3 min",
+  difficulty: "Fácil" as const,
+  tags: ["IA", "Organização", "Produtividade", "Ferramentas", "Hub"],
+  price: "Premium" as const,
+  videoUrl: "/videos/IA-HUB.mp4",
+  automationUrl: "https://ia-hub-zanvexis.vercel.app/", // ajuste para URL hospedada real
+  thumbnail: "/image/ia-hub-zanvexis.png",
+  isPremiumExternal: true,
+},
   {
     id: 1,
     name: "Analytics Pro",
