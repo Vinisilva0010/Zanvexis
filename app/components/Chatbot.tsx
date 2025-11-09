@@ -45,63 +45,64 @@ const ZanvexisChatbot = () => {
 
   // Base de conhecimento da Zanvexis
   const knowledgeBase: KnowledgeBase = {
-    empresa: {
-      keywords: ['empresa', 'zanvexis', 'sobre', 'quem', 'história', 'fundação'],
-      response: `A Zanvexis é uma empresa inovadora especializada em automações e sistemas inteligentes. Oferecemos soluções em IA, automação de processos e ferramentas que transformam a produtividade empresarial. Nossa missão é democratizar a tecnologia e torná-la acessível para todos os tipos de negócios.`
-    },
-    automacoes_gratis: {
-      keywords: ['automações gratuitas', 'grátis', 'free', 'gratuito', 'sem custo', 'automação gratis'],
-      response: `Temos várias automações 100% gratuitas! Incluem ferramentas de produtividade, organizadores, calculadoras e muito mais. Todas podem ser usadas sem cadastro ou limitações. Acesse nossa seção "Automações" no menu principal para explorar todas as opções disponíveis.`
-    },
-    automacoes_premium: {
-      keywords: ['premium', 'pago', 'automações pro', 'avançado', 'pro'],
-      response: `Nossas automações premium incluem recursos avançados como IA, integrações com APIs, relatórios detalhados e funcionamento offline. Por apenas R$ 50/mês você tem acesso ilimitado a todas as 12+ automações premium, incluindo CRM, Analytics Pro, WhatsApp Bot e muito mais.`
-    },
-    planos: {
-      keywords: ['plano', 'preço', 'valor', 'custo', 'assinatura', 'mensalidade', 'pagamento'],
-      response: `Oferecemos dois tipos de acesso:\n\n📱 **Gratuito**: Automações básicas, sem limitações\n💎 **Premium (R$ 50/mês)**:\n- Todas as automações premium\n- Recursos com IA avançada\n- Integrações externas\n- Suporte prioritário\n- Funcionamento offline\n- Relatórios detalhados\n\nO plano premium tem 7 dias de teste gratuito!`
-    },
-    setup: {
-      keywords: ['setup', 'personalizar', 'organizar', 'fluxo', 'sequência'],
-      response: `O Setup é uma funcionalidade incrível onde você pode organizar suas automações favoritas em um fluxo personalizado! Adicione quantas automações quiser, organize na ordem desejada e execute todas de uma vez. É perfeito para criar rotinas produtivas. Acesse o menu "Setup" para começar.`
-    },
-    suporte: {
-      keywords: ['suporte', 'ajuda', 'problema', 'erro', 'bug', 'não funciona', 'dúvida técnica'],
-      response: `Nosso suporte está sempre disponível! Para problemas técnicos:\n\n🔧 **Usuários gratuitos**: Suporte via chat e email\n⚡ **Usuários premium**: Suporte prioritário 24/7\n\nEntre em contato pelo menu "Contato" ou email suporte@zanvexis.com. Descreva o problema detalhadamente para que possamos ajudar rapidamente.`
-    },
-    como_usar: {
-      keywords: ['como usar', 'tutorial', 'começar', 'iniciar', 'primeira vez', 'passo a passo'],
-      response: `É muito simples usar a Zanvexis:\n\n1️⃣ **Explore**: Navegue pelas automações gratuitas e premium\n2️⃣ **Teste**: Use as automações gratuitas sem cadastro\n3️⃣ **Cadastre-se**: Para usar automações premium\n4️⃣ **Organize**: Crie seu setup personalizado\n5️⃣ **Execute**: Use individualmente ou em lote\n\nCada automação tem instruções específicas na tela!`
-    },
-    seguranca: {
-      keywords: ['segurança', 'dados', 'privacidade', 'proteção', 'seguro', 'criptografia'],
-      response: `A segurança é nossa prioridade! Utilizamos:\n\n🔐 Criptografia de nível militar\n🛡️ Proteção de dados enterprise\n🔒 Não compartilhamos informações pessoais\n💾 Backups seguros automáticos\n🌐 Conexões HTTPS seguras\n\nSeus dados ficam protegidos e você tem controle total sobre eles.`
-    },
-    contato: {
-      keywords: ['contato', 'falar', 'vendas', 'comercial', 'telefone', 'whatsapp'],
-      response: `Entre em contato conosco:\n\n📧 **Email**: contato@zanvexis.com\n💬 **WhatsApp**: (disponível no site)\n🌐 **Site**: Seção "Contato"\n💼 **Vendas**: Para soluções personalizadas\n📞 **Suporte**: Atendimento especializado\n\nEstamos sempre prontos para ajudar!`
-    },
-    api: {
-      keywords: ['api', 'integração', 'conectar', 'webhook', 'desenvolvimento'],
-      response: `Para usuários premium, oferecemos:\n\n🔌 **API Keys** para integrações\n🔗 **Webhooks** para automações\n⚙️ **Conectores** com principais plataformas\n📊 **Endpoints** para dados em tempo real\n\nEntre em contato para documentação técnica detalhada e exemplos de implementação.`
-    },
-    loja: {
-      keywords: ['loja', 'produtos', 'comprar', 'desconto', 'oferta'],
-      response: `Nossa loja oferece produtos de tecnologia com descontos exclusivos! Encontre equipamentos, softwares e acessórios selecionados especialmente para aumentar sua produtividade. Acesse o menu "Loja" para ver as ofertas atuais.`
-    },
-    token: {
-      keywords: ['token', 'zvx', 'moeda', 'crypto', 'criptomoeda'],
-      response: `O ZVX Token é nossa criptomoeda em desenvolvimento! Será usado para:\n\n💰 Pagamentos na plataforma\n🎁 Recompensas por uso\n🔥 Descontos especiais\n📈 Sistema de fidelidade\n\nAinda estamos desenvolvendo, mas você já pode acompanhar o progresso no menu "ZVX Token".`
-    },
-    crm: {
-      keywords: ['crm', 'clientes', 'vendas', 'leads', 'contatos'],
-      response: `Nosso CRM Inteligente é uma das automações premium mais populares! Inclui:\n\n👥 Gestão completa de contatos\n📧 Automação de follow-up\n📊 Pipeline de vendas visual\n💬 Integração com WhatsApp\n📈 Relatórios de conversão\n\nPerfeito para organizar e aumentar suas vendas!`
-    },
-    analytics: {
-      keywords: ['analytics', 'análise', 'dados', 'relatórios', 'excel'],
-      response: `O Analytics Pro transforma planilhas Excel em análises poderosas! Recursos:\n\n📊 Visualizações modernas\n🤖 Insights automáticos com IA\n📈 Gráficos interativos\n💾 Multiple formatos de export\n📋 Relatórios profissionais\n\nIdeal para quem trabalha com dados e precisa de insights rápidos!`
-    }
-  };
+  empresa: {
+    keywords: ['empresa', 'zanvexis', 'sobre', 'quem', 'história', 'fundação'],
+    response: `A Zanvexis é referência nacional em automações web, aplicativos SaaS e sistemas inteligentes para empresas de todos os portes. Democratizamos o acesso à tecnologia avançada, trazendo soluções que facilitam o dia a dia e aumentam a produtividade. Nosso foco é transformar automação em algo simples e acessível para todos.`
+  },
+  automacoes_gratis: {
+    keywords: ['automações gratuitas', 'grátis', 'free', 'gratuito', 'sem custo', 'automação gratis'],
+    response: `Oferecemos diversas automações e apps gratuitos na plataforma: calculadoras, ferramentas de produtividade, organizadores, registros e mais. É só acessar a seção "Automações" do menu e começar a usar, sem pagar nada!`
+  },
+  automacoes_premium: {
+    keywords: ['premium', 'pago', 'automações pro', 'avançado', 'pro'],
+    response: `Nossas automações premium incluem recursos avançados: IA integrada, relatórios completos, exportação profissional (PDF/CSV), integrações externas, funcionamento offline e suporte prioritário. O acesso premium desbloqueia todas as ferramentas avançadas por R$ 50/mês, com trial grátis de 7 dias e direito a pedir 1 automação personalizada por mês!`
+  },
+  planos: {
+    keywords: ['plano', 'preço', 'valor', 'custo', 'assinatura', 'mensalidade', 'pagamento'],
+    response: `Temos dois tipos de acesso:\n\n• Gratuito: Apps básicos disponíveis para todos\n• Premium (US$ 10/mês): Todas as automações avançadas + personalização + suporte prioritário. 7 dias de teste grátis!`
+  },
+  setup: {
+    keywords: ['setup', 'personalizar', 'organizar', 'fluxo', 'sequência'],
+    response: `O Setup permite montar seu próprio painel, organizando suas automações favoritas em um só lugar. Arraste, ordene e execute tudo do seu jeito, criando um fluxo produtivo sob medida para seu dia a dia!`
+  },
+  suporte: {
+    keywords: ['suporte', 'ajuda', 'problema', 'erro', 'bug', 'não funciona', 'dúvida técnica'],
+    response: `Atendimento garantido para todos os clientes!\n\n• Gratuito: suporte via chat e email\n• Premium: suporte 24h, prioridade máxima.\n\nProblemas e dúvidas podem ser enviados no menu "Contato" ou no email suporte@zanvexis.com.`
+  },
+  como_usar: {
+    keywords: ['como usar', 'tutorial', 'começar', 'iniciar', 'primeira vez', 'passo a passo'],
+    response: `É simples!\n\n1. Escolha a automação que deseja.\n2. Utilize grátis ou faça o upgrade para Premium.\n3. Siga o vídeo explicativo de cada app.\n4. Personalize seu Setup.\n5. Automação em poucos cliques!`
+  },
+  seguranca: {
+    keywords: ['segurança', 'dados', 'privacidade', 'proteção', 'seguro', 'criptografia'],
+    response: `Usamos criptografia de nível militar, proteção de dados enterprise, conexões seguras (HTTPS) e backups automáticos. Garantimos a sua privacidade e transparência.`
+  },
+  contato: {
+    keywords: ['contato', 'falar', 'vendas', 'comercial', 'telefone', 'whatsapp'],
+    response: `Entre em contato pelo email contato@zanvexis.com, WhatsApp (no menu do site), ou pelo chat. Oferecemos atendimento personalizado e consultoria para negócios!`
+  },
+  api: {
+    keywords: ['api', 'integração', 'conectar', 'webhook', 'desenvolvimento'],
+    response: `Acesso a APIs e integrações avançadas está disponível para assinantes Premium. Fornecemos documentação, suporte técnico e exemplos para suas automações conversarem com outros sistemas.`
+  },
+  token: {
+    keywords: ['token', 'zvx', 'moeda', 'crypto', 'criptomoeda'],
+    response: `O ZVX Token é nossa criptomoeda em desenvolvimento, projetada para pagamentos na plataforma, recompensas, descontos e sistema de fidelidade. Em breve mais novidades!`
+  },
+  crm: {
+    keywords: ['crm', 'clientes', 'vendas', 'leads', 'contatos'],
+    response: `Nosso CRM Inteligente organiza seus leads e clientes, acompanha vendas, exporta relatórios e faz automação de follow-ups. Ferramenta ideal para acelerar seu processo comercial!`
+  },
+  analytics: {
+    keywords: ['analytics', 'análise', 'dados', 'relatórios', 'excel'],
+    response: `O Analytics Pro transforma suas planilhas em dashboards automatizados de análise, insights e exportação. Acesse dados rápidos e inteligentes, prontos para decisão!`
+  },
+  projetos_personalizados: {
+    keywords: ['projeto personalizado', 'software sob medida', 'consultoria', 'serviço exclusivo', 'saas', 'chatbot', 'blockchain', 'contrato inteligente', 'solução específica'],
+    response: `A Zanvexis desenvolve software e automações sob medida: SaaS para qualquer segmento, chatbots inteligentes para WhatsApp e redes sociais, integrações avançadas, sistemas blockchain e contratos inteligentes. Solicite um orçamento personalizado para impulsionar a transformação digital da sua empresa!`
+  }
+};
+
 
   const findBestResponse = (userMessage: string): string | null => {
     const message = userMessage.toLowerCase().trim();

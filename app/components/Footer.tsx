@@ -1,5 +1,5 @@
 'use client'
-
+import { MessageCircle, Youtube } from 'lucide-react';
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { 
@@ -13,45 +13,62 @@ import {
   Instagram,
   ArrowUp
 } from 'lucide-react'
+import { useState } from "react";
+
+// Social links definidos certinho:
+const socialLinks = [
+  { href: 'https://wa.me/5511991952333', icon: MessageCircle, label: 'WhatsApp' }, // Use o número real da empresa
+  { href: 'https://www.youtube.com/@zanvexis', icon: Youtube, label: 'YouTube' },
+  { href: 'https://twitter.com/zanvexis', icon: Twitter, label: 'Twitter' },
+  { href: 'https://linkedin.com/company/zanvexis', icon: Linkedin, label: 'LinkedIn' },
+  { href: 'https://instagram.com/zanvexis', icon: Instagram, label: 'Instagram' },
+]
+
+const footerLinks = {
+  Plataforma: [
+    { href: '/automacoes', label: 'Automações' },
+    { href: '/planos', label: 'Planos' },
+    { href: '/personalizadas', label: 'Personalizadas' },
+    { href: '/dashboard', label: 'Dashboard' },
+  ],
+  Empresa: [
+    { href: '/contato', label: 'Contato' },
+    { href: '/documentacao', label: 'Documentação' },
+    { href: '/blog', label: 'Blog' },
+  ],
+  Legal: [
+    { href: '/privacidade', label: 'Privacidade' },
+    { href: '/termos', label: 'Termos de Uso' },
+    { href: '/cookies', label: 'Cookies' },
+    { href: '/licencas', label: 'Licenças' },
+  ],
+}
 
 const Footer = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const footerLinks = {
-    Plataforma: [
-      { href: '/automacoes', label: 'Automações' },
-      { href: '/planos', label: 'Planos' },
-      { href: '/personalizadas', label: 'Personalizadas' },
-      { href: '/dashboard', label: 'Dashboard' },
-    ],
-    Empresa: [
-      { href: '/sobre', label: 'Sobre Nós' },
-      { href: '/contato', label: 'Contato' },
-      { href: '/carreiras', label: 'Carreiras' },
-      { href: '/blog', label: 'Blog' },
-    ],
-    Suporte: [
-      { href: '/ajuda', label: 'Central de Ajuda' },
-      { href: '/documentacao', label: 'Documentação' },
-      { href: '/api', label: 'API' },
-      { href: '/status', label: 'Status' },
-    ],
-    Legal: [
-      { href: '/privacidade', label: 'Privacidade' },
-      { href: '/termos', label: 'Termos de Uso' },
-      { href: '/cookies', label: 'Cookies' },
-      { href: '/licencas', label: 'Licenças' },
-    ],
-  }
+  // Newsletter state/logic
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  const socialLinks = [
-    { href: 'https://github.com/zanvexis', icon: Github, label: 'GitHub' },
-    { href: 'https://twitter.com/zanvexis', icon: Twitter, label: 'Twitter' },
-    { href: 'https://linkedin.com/company/zanvexis', icon: Linkedin, label: 'LinkedIn' },
-    { href: 'https://instagram.com/zanvexis', icon: Instagram, label: 'Instagram' },
-  ]
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("loading");
+    try {
+      const resp = await fetch("https://formspree.io/f/xblpnnnz", {
+        // TROQUE "SEUNEWSLETTERID" pelo seu endpoint do Formspree!
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      setStatus(resp.ok ? "success" : "error");
+      if (resp.ok) setEmail("");
+    } catch {
+      setStatus("error");
+    }
+  };
 
   return (
     <footer className="relative bg-dark-bg border-t border-cyber-blue/30">
@@ -65,6 +82,7 @@ const Footer = () => {
         {/* Main Footer Content */}
         <div className="py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
+
             {/* Brand Section */}
             <div className="lg:col-span-2">
               <motion.div
@@ -98,14 +116,14 @@ const Footer = () => {
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3 text-gray-400">
                     <Mail className="h-5 w-5 text-cyber-blue" />
-                    <a href="mailto:contato@zanvexis.com" className="hover:text-cyber-blue transition-colors">
-                      contato@zanvexis.com
+                    <a href="mailto:zanvexistech@gmail.com" className="hover:text-cyber-blue transition-colors">
+                      zanvexistech@gmail.com
                     </a>
                   </div>
                   <div className="flex items-center space-x-3 text-gray-400">
                     <Phone className="h-5 w-5 text-cyber-blue" />
-                    <a href="tel:+5511999999999" className="hover:text-cyber-blue transition-colors">
-                      +55 (11) 99999-9999
+                    <a href="tel:+5511991952333" className="hover:text-cyber-blue transition-colors">
+                      +55 (11) 99195-2333
                     </a>
                   </div>
                   <div className="flex items-center space-x-3 text-gray-400">
@@ -160,16 +178,21 @@ const Footer = () => {
             <p className="text-gray-400">
               Receba atualizações sobre novas automações, features e o futuro da tecnologia.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
               <input
                 type="email"
                 placeholder="Seu melhor email"
                 className="cyber-input flex-1"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                required
               />
-              <button className="cyber-button px-6 py-3 whitespace-nowrap">
-                Inscrever
+              <button className="cyber-button px-6 py-3 whitespace-nowrap" disabled={status === "loading"}>
+                {status === "loading" ? "Enviando..." : "Inscrever"}
               </button>
-            </div>
+            </form>
+            {status === "success" && <p className="text-green-500 text-sm">Inscrição realizada com sucesso! ✔️</p>}
+            {status === "error" && <p className="text-red-500 text-sm">Erro ao inscrever. Tente novamente.</p>}
           </div>
         </motion.div>
 
@@ -219,4 +242,4 @@ const Footer = () => {
   )
 }
 
-export default Footer
+export default Footer;

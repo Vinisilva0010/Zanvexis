@@ -1,6 +1,12 @@
 'use client'
 
 import { useState } from 'react'
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination } from 'swiper/modules';
+import { Bot, Globe, ShoppingBag, Building2, Lock, LayoutDashboard,  } from 'lucide-react';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 import { motion } from 'framer-motion'
 import { 
   Send, 
@@ -77,28 +83,59 @@ export default function PersonalizadasPage() {
     }
   ]
 
-  const benefits = [
-    {
-      icon: Zap,
-      title: "100% Personalizada",
-      description: "Automação desenvolvida especificamente para suas necessidades únicas."
-    },
-    {
-      icon: Clock,
-      title: "Entrega Rápida",
-      description: "Projetos entregues em até 4 semanas, com acompanhamento diário."
-    },
-    {
-      icon: Users,
-      title: "Equipe Dedicada",
-      description: "Time de especialistas exclusivo para seu projeto."
-    },
-    {
-      icon: Star,
-      title: "Suporte Vitalício",
-      description: "Manutenção e evolução contínua da sua automação."
-    }
-  ]
+ 
+
+const customCards = [
+  {
+    icon: Bot,
+    image: '/image/bg-agents.png',
+    title: "Agents Inteligentes",
+    description: "Potencialize processos com agentes virtuais que entendem seu negócio, automatizam tarefas, integram sistemas e aumentam resultados. Ideal para atendimento, vendas e operações com IA de última geração.",
+    link: "/agents",
+    button: "Explorar Agents"
+  },
+  {
+    icon: LayoutDashboard,
+    image: '/image/bg-saas.png',
+    title: "Plataformas SaaS",
+    description: "Construção de sistemas SaaS completos e escaláveis sob medida! Para academias, marketplaces, startups. Tecnologia robusta pronta para crescer com sua empresa.",
+    link: "/saas",
+    button: "Ver SaaS"
+  },
+  {
+    icon: Building2,
+    image: '/image/bg-empresas.png',
+    title: "Empresa Online",
+    description: "Transforme sua ideia em uma empresa digital: estrutura, site, automações, CRM e identidade. Agilidade e suporte total na jornada digital.",
+    link: "/empresa-online",
+    button: "Abrir Empresa Online"
+  },
+  {
+    icon: ShoppingBag,
+    image: '/image/bg-loja.png',
+    title: "Lojas Online",
+    description: "Tenha uma loja virtual personalizada, pronta para vender em qualquer nicho, com pagamentos, estoque e automação de atendimento!",
+    link: "/loja-online",
+    button: "Ver Loja Online"
+  },
+  {
+    icon: Lock,
+    image: '/image/bg-blockchain.png',
+    title: "Blockchain & Contratos Inteligentes",
+    description: "Desenvolvemos soluções blockchain, smart contracts auditáveis, tokens e integração segura. Inove com Web3 para seu negócio.",
+    link: "/blockchain",
+    button: "Web3 & Contratos"
+  },
+  {
+    icon: LayoutDashboard,
+    image: '/image/bg-apps.png',
+    title: "Apps Avançados",
+    description: "Aplicativos multiplataforma com UX otimizada e integração completa. Apps sob medida para escalar negócios de verdade.",
+    link: "/apps-avancados",
+    button: "Ver Apps"
+  }
+];
+
 
   const successStories = [
     {
@@ -235,38 +272,54 @@ export default function PersonalizadasPage() {
         </motion.div>
 
         {/* Benefits */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"
+        <Swiper
+  spaceBetween={30}
+  slidesPerView={1}
+  navigation
+  pagination={{ clickable: true }}
+  modules={[Navigation, Pagination]}
+  breakpoints={{
+    640: { slidesPerView: 1 },
+    900: { slidesPerView: 2 },
+    1280: { slidesPerView: 3 },
+  }}
+  className="my-16"
+>
+  {customCards.map((card, index) => {
+    const Icon = card.icon;
+    return (
+      <SwiperSlide key={index}>
+        <div
+          className="relative rounded-2xl overflow-hidden h-[470px] flex flex-col justify-between shadow-2xl cyber-card"
+          style={{
+            backgroundImage: `url(${card.image})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center"
+          }}
         >
-          {benefits.map((benefit, index) => {
-            const Icon = benefit.icon
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.1 + index * 0.05 }}
-                className="cyber-card text-center hover:scale-105 transition-transform duration-300"
-              >
-                <div className="flex justify-center mb-4">
-                  <div className="p-3 bg-cyber-purple/20 rounded-xl">
-                    <Icon className="h-8 w-8 text-cyber-purple" />
-                  </div>
-                </div>
-                <h3 className="text-lg font-tech font-semibold text-white mb-2">
-                  {benefit.title}
-                </h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  {benefit.description}
-                </p>
-              </motion.div>
-            )
-          })}
-        </motion.div>
-
+          <div className="absolute inset-0 bg-dark-bg/70" />
+          <div className="relative z-10 px-8 pt-8 flex flex-col gap-4 flex-1">
+            <div className="flex items-center justify-center mb-2">
+              <div className="p-5 bg-cyber-purple/30 rounded-full">
+                <Icon className="h-11 w-11 text-cyber-purple drop-shadow-lg" />
+              </div>
+            </div>
+            <h3 className="text-2xl font-tech font-bold text-white">{card.title}</h3>
+            <p className="text-gray-200 text-base leading-relaxed">{card.description}</p>
+          </div>
+          <div className="relative z-10 px-8 pb-8 flex justify-end">
+            <a href={card.link}>
+              <button className="bg-cyber-blue text-white px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-cyber-purple transition-all duration-300">
+                {card.button}
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            </a>
+          </div>
+        </div>
+      </SwiperSlide>
+    );
+  })}
+</Swiper>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Form Section */}
           <motion.div

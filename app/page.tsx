@@ -84,30 +84,38 @@ export default function Home() {
   ]
 
   const handleSuggestionSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!suggestion.trim() || !email.trim()) return
+  e.preventDefault();
+  if (!suggestion.trim() || !email.trim()) return;
 
-    setIsSubmitting(true)
-    setSubmitStatus('')
+  setIsSubmitting(true);
+  setSubmitStatus('');
 
-    try {
-      // Aqui você pode integrar com sua API para salvar as sugestões
-      // Por enquanto, vou simular o envio
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      
-      setSubmitStatus('success')
-      setSuggestion('')
-      setEmail('')
-      
+  try {
+    const response = await fetch('https://formspree.io/f/xblpnnnz', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email,      // O campo de e-mail vai assim
+        message: suggestion // O campo de texto/ideia: tem que ser 'message'!
+      }),
+    });
+
+    if (response.ok) {
+      setSubmitStatus('success');
+      setSuggestion('');
+      setEmail('');
       setTimeout(() => {
-        setSubmitStatus('')
-      }, 5000)
-    } catch (error) {
-      setSubmitStatus('error')
-    } finally {
-      setIsSubmitting(false)
+        setSubmitStatus('');
+      }, 5000);
+    } else {
+      setSubmitStatus('error');
     }
+  } catch (error) {
+    setSubmitStatus('error');
+  } finally {
+    setIsSubmitting(false);
   }
+};
 
   {/*################################################################# */}
 
@@ -425,7 +433,7 @@ export default function Home() {
                   className="aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-xl flex items-center justify-center group cursor-pointer w-full relative overflow-hidden"
                 >
                   <img 
-                    src="/image/imageLoja.png" // <- SUBSTITUA pelo caminho da sua imagem
+                    src="/image/persolnalizada.png" // <- SUBSTITUA pelo caminho da sua imagem
                     alt="Demo da Zanvexis - Loja"
                     className="w-full h-full object-cover rounded-xl"
                   />
@@ -440,10 +448,10 @@ export default function Home() {
                 
                 <div className="text-center space-y-3">
                   <h3 className="text-2xl font-tech font-bold text-white">
-                    Veja a Loja Zanvexis
+                    Veja algumas opções de produtos para seu negócio
                   </h3>
                   <p className="text-gray-400">
-                    Conheça nossa loja com os melhores produtos e descontos exclusivos.
+                    Conheça diversas opções de produtos para seu negócio.
                   </p>
                 </div>
               </div>
@@ -583,7 +591,7 @@ export default function Home() {
 
                 <div>
                   <label htmlFor="suggestion" className="block text-sm font-tech font-semibold text-cyber-blue mb-2">
-                    Sua Sugestão de Automação/Agente *
+                    Sua Sugestão de Automação, Agente, App, Saas,  Etc... *
                   </label>
                   <textarea
                     id="suggestion"
