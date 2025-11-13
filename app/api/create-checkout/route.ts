@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { stripe } from '@/lib/stripe-server'
 
+
 export async function POST(req: NextRequest) {
   console.log('🚀 API create-checkout chamada')
   
@@ -19,12 +20,14 @@ export async function POST(req: NextRequest) {
       }, { status: 500 })
     }
 
+
     // Tentativa mais robusta de obter dados do usuário
     let userId: string | null = null
     let userEmail: string | null = null
     
     try {
-      const authResult = auth()
+      // ✅ CORRIGIDO: adicionar await
+      const authResult = await auth()
       userId = authResult.userId
       console.log('👤 UserId from auth():', userId)
       
@@ -58,10 +61,12 @@ export async function POST(req: NextRequest) {
     
     console.log('💰 Dados recebidos:', { priceId, planName, userEmail })
 
+
     if (!priceId) {
       console.error('❌ Price ID não fornecido')
       return NextResponse.json({ error: 'Price ID é obrigatório' }, { status: 400 })
     }
+
 
     console.log('💳 Criando sessão do Stripe...')
     
@@ -69,34 +74,39 @@ export async function POST(req: NextRequest) {
     let stripeCustomer = null
     
     try {
-      // Primeiro, tentar encontrar customer existente por email
-      const existingCustomers = await stripe.customers.list({
-        email: userEmail,
-        limit: 1
-      })
-      
-      if (existingCustomers.data.length > 0) {
-        stripeCustomer = existingCustomers.data[0]
-        console.log('👤 Customer existente encontrado:', stripeCustomer.id)
-      } else {
-        // Criar novo customer
-        stripeCustomer = await stripe.customers.create({
+      // ✅ CORRIGIDO: verificar se userEmail existe antes de usar
+      if (userEmail) {
+        // Primeiro, tentar encontrar customer existente por email
+        const existingCustomers = await stripe.customers.list({
           email: userEmail,
-          metadata: {
-            userId: userId,
-            planName: planName,
-            source: 'zanvexis_platform'
-          }
+          limit: 1
         })
-        console.log('👤 Novo customer criado:', stripeCustomer.id)
+        
+        if (existingCustomers.data.length > 0) {
+          stripeCustomer = existingCustomers.data[0]
+          console.log('👤 Customer existente encontrado:', stripeCustomer.id)
+        } else {
+          // Criar novo customer
+          stripeCustomer = await stripe.customers.create({
+            email: userEmail,
+            metadata: {
+              userId: userId,
+              planName: planName,
+              source: 'zanvexis_platform'
+            }
+          })
+          console.log('👤 Novo customer criado:', stripeCustomer.id)
+        }
       }
     } catch (customerError) {
       console.log('⚠️ Erro ao gerenciar customer, continuando sem:', customerError)
     }
 
+
+    // ✅ CORRIGIDO: adicionar verificação de tipos para customer e userEmail
     const session = await stripe.checkout.sessions.create({
-      customer: stripeCustomer?.id,
-      customer_email: stripeCustomer ? undefined : userEmail, // Use customer_email apenas se não tiver customer
+      ...(stripeCustomer?.id && { customer: stripeCustomer.id }),
+      ...(userEmail && !stripeCustomer && { customer_email: userEmail }),
       line_items: [
         {
           price: priceId,
@@ -104,19 +114,25 @@ export async function POST(req: NextRequest) {
         },
       ],
       mode: 'subscription',
-      currency: 'brl',
+
+      subscription_data: {
+        trial_period_days: 7,
+      },
+
+
       success_url: `${req.headers.get('origin')}/checkout-success?session_id={CHECKOUT_SESSION_ID}&customer_id=${stripeCustomer?.id || 'none'}&subscription_id={SUBSCRIPTION_ID}`,
       cancel_url: `${req.headers.get('origin')}/planos?canceled=true`,
       metadata: {
         userId: userId,
-        planName: planName,
-        userEmail: userEmail,
+        planName: planName || 'Professional',
+        userEmail: userEmail || '',
         source: 'zanvexis_checkout',
         timestamp: new Date().toISOString()
       },
       billing_address_collection: 'required',
       allow_promotion_codes: true
     })
+
 
     console.log('✅ Sessão criada com sucesso:', session.id)
     return NextResponse.json({ sessionId: session.id })
@@ -139,5 +155,3 @@ export async function POST(req: NextRequest) {
     )
   }
 }
-
-

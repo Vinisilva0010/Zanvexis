@@ -233,28 +233,85 @@ function CheckoutSuccessContent() {
             </div>
             
             <h1 className="text-2xl font-bold text-green-800 mb-4">
-              Plano Premium Ativado!
+              🎉 Assinatura Confirmada!
             </h1>
             
             <p className="text-gray-600 mb-6">
-              Parabéns! Seu plano Premium foi ativado com sucesso.<br/>
-              Redirecionando para as automações...
+              Parabéns! Seu plano Professional foi ativado com sucesso.
             </p>
             
-            <div className="bg-green-50 rounded-lg p-4 mb-6">
-              <p className="text-sm text-green-700">
+            <div className="bg-green-50 rounded-lg p-4 mb-4">
+              <p className="text-sm text-green-700 font-semibold mb-2">
                 ✅ Pagamento processado<br/>
                 ✅ Acesso Premium liberado<br/>
                 ✅ Automações disponíveis
               </p>
             </div>
+
+            {/* Informações sobre período de teste */}
+            <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-5 mb-4">
+              <div className="flex items-start mb-3">
+                <svg className="w-6 h-6 text-blue-600 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div className="text-left">
+                  <h3 className="font-bold text-blue-900 mb-2">⏰ Período de Teste de 7 Dias</h3>
+                  <p className="text-sm text-blue-800 mb-2">
+                    Você ganhou <strong>7 dias de teste grátis</strong>! Aproveite todos os recursos premium sem custo.
+                  </p>
+                  <p className="text-sm text-blue-800 font-semibold">
+                    ⚠️ Após 7 dias, a cobrança será realizada automaticamente se você não cancelar.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Informações de cancelamento */}
+            <div className="bg-yellow-50 border-2 border-yellow-200 rounded-lg p-4 mb-6">
+              <h3 className="font-bold text-yellow-900 mb-2 text-sm">💡 Precisa Cancelar?</h3>
+              <p className="text-xs text-yellow-800 mb-3">
+                Você pode cancelar a qualquer momento durante o período de teste sem nenhum custo.
+              </p>
+              <div className="space-y-2 text-xs text-yellow-800">
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                  </svg>
+                  <span><strong>Email:</strong> zanvexistech@gmail.com</span>
+                </div>
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                  </svg>
+                  <span><strong>WhatsApp:</strong> Entre em contato pela página de contatos</span>
+                </div>
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                  </svg>
+                  <span><strong>Página de Contatos:</strong> <a href="/contato" className="underline font-semibold">Clique aqui</a></span>
+                </div>
+              </div>
+              <p className="text-xs text-yellow-900 font-semibold mt-3">
+                ✨ Cancelamos no mesmo momento quando você entrar em contato!
+              </p>
+            </div>
             
-            <button
-              onClick={() => router.push('/automacoes-pro')}
-              className="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors w-full"
-            >
-              Acessar Automações Premium
-            </button>
+            <div className="space-y-3">
+              <button
+                onClick={() => router.push('/automacoes-pro')}
+                className="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors w-full"
+              >
+                Acessar Automações Premium
+              </button>
+              
+              <button
+                onClick={() => router.push('/cancelar-assinatura')}
+                className="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-semibold hover:bg-gray-300 transition-colors w-full text-sm"
+              >
+                Cancelar Assinatura
+              </button>
+            </div>
           </>
         ) : (
           // Estado de erro

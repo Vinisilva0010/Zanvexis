@@ -37,7 +37,7 @@ const Header = () => {
     { href: '/personalizadas', label: 'Personalizadas' },
     { href: '/token', label: 'ZVX Token' },
     { href: '/contato', label: 'Contato' },
-    { href: 'https://zanvexis-store.vercel.app/', label: 'Loja', external: true },
+    { href: '', label: '', external: true },
   ]
 
   return (

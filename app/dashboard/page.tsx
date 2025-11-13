@@ -20,7 +20,9 @@ import {
   CheckCircle,
   AlertTriangle,
   Download,
-  Loader
+  Loader,
+  CreditCard,
+  X
 } from 'lucide-react'
 
 export default function DashboardPage() {
@@ -342,6 +344,37 @@ export default function DashboardPage() {
                     </motion.button>
                   )
                 })}
+              </div>
+            </div>
+
+            {/* Subscription Management */}
+            <div className="cyber-card">
+              <h2 className="text-xl font-tech font-bold text-white mb-6">
+                Assinatura
+              </h2>
+              
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 bg-dark-surface/50 rounded-lg border border-cyber-blue/30">
+                  <div className="flex items-center space-x-3">
+                    <CreditCard className="h-5 w-5 text-cyber-blue" />
+                    <div>
+                      <div className="text-sm font-tech text-white">
+                        Plano Professional
+                      </div>
+                      <div className="text-xs text-gray-400">
+                        Ativo
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <button
+                  onClick={() => router.push('/cancelar-assinatura')}
+                  className="w-full p-3 bg-red-500/20 hover:bg-red-500/30 border border-red-500/50 rounded-lg text-red-400 font-tech font-semibold transition-all duration-300 flex items-center justify-center space-x-2"
+                >
+                  <X className="h-4 w-4" />
+                  <span>Gerenciar Assinatura</span>
+                </button>
               </div>
             </div>
 

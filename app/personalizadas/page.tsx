@@ -128,7 +128,7 @@ const customCards = [
   },
   {
     icon: LayoutDashboard,
-    image: '/image/bg-apps.png',
+    image: '/image/bg-apps-avancados.png',
     title: "Apps Avançados",
     description: "Aplicativos multiplataforma com UX otimizada e integração completa. Apps sob medida para escalar negócios de verdade.",
     link: "/apps-avancados",
@@ -172,22 +172,38 @@ const customCards = [
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+  e.preventDefault()
+  setIsSubmitting(true)
 
-    // TODO: Integrate with backend API
-    try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000))
-      
-      console.log('Form submitted:', formData)
+  try {
+    // Cria FormData a partir do seu estado
+    const formDataToSend = new FormData();
+    Object.entries(formData).forEach(([key, value]) => {
+      formDataToSend.append(key, value);
+    });
+
+    const response = await fetch('https://formspree.io/f/xblpnnnz', {
+      method: 'POST',
+      body: formDataToSend,
+      headers: {
+        Accept: 'application/json'
+      }
+    });
+
+    if (response.ok) {
       setSubmitted(true)
-    } catch (error) {
-      console.error('Error submitting form:', error)
-    } finally {
-      setIsSubmitting(false)
+    } else {
+      console.error('Error submitting to Formspree');
+      alert('Erro ao enviar formulário. Tente novamente.')
     }
+  } catch (error) {
+    console.error('Error submitting form:', error)
+    alert('Erro ao enviar formulário. Tente novamente.')
+  } finally {
+    setIsSubmitting(false)
   }
+}
+
 
   if (submitted) {
     return (
@@ -436,7 +452,7 @@ const customCards = [
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-tech font-medium text-gray-300 mb-2">
-                      Volume de Dados
+                      Volume de Dados (opcional)
                     </label>
                     <select
                       name="volumeDados"
@@ -480,6 +496,9 @@ const customCards = [
                     className="cyber-input w-full"
                   >
                     <option value="">Selecione uma faixa</option>
+                    <option value="1-1k">R$ 100 - R$ 1.000</option>
+                    <option value="1k-5k">R$ 1.000 - R$ 5.000</option>
+                    
                     <option value="5k-15k">R$ 5.000 - R$ 15.000</option>
                     <option value="15k-30k">R$ 15.000 - R$ 30.000</option>
                     <option value="30k-50k">R$ 30.000 - R$ 50.000</option>
@@ -587,18 +606,24 @@ const customCards = [
             </div>
 
             {/* Contact Option */}
-            <div className="cyber-card bg-gradient-to-r from-cyber-purple/10 to-cyber-blue/10">
-              <h3 className="text-lg font-tech font-bold text-white mb-4">
-                Precisa falar antes?
-              </h3>
-              <p className="text-gray-400 text-sm mb-4">
-                Nossa equipe está disponível para uma conversa inicial sem compromisso.
-              </p>
-              <button className="cyber-button w-full py-3">
+           <div className="cyber-card bg-gradient-to-r from-cyber-purple/10 to-cyber-blue/10">
+            <h3 className="text-lg font-tech font-bold text-white mb-4">
+              Precisa falar antes?
+            </h3>
+            <p className="text-gray-400 text-sm mb-4">
+              Nossa equipe está disponível para uma conversa inicial sem compromisso.
+            </p>
+            <a
+              href="https://wa.me/5511991952333?text=Olá,%20quero%20agendar%20uma%20conversa%20sobre%20automação%20com%20a%20Zanvexis"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <button className="cyber-button w-full py-3 flex items-center justify-center">
                 <MessageSquare className="h-4 w-4 mr-2" />
                 Agendar Conversa
               </button>
-            </div>
+            </a>
+          </div>
           </motion.div>
         </div>
 

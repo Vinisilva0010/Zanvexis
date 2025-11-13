@@ -35,59 +35,34 @@ export default function ContatoPage() {
     {
       icon: Mail,
       title: "Email Comercial",
-      value: "comercial@zanvexis.com",
+      value: "zanvexistech@gmail.com",
       description: "Para parcerias e oportunidades de negócio",
       color: "text-cyber-blue"
     },
     {
       icon: MessageSquare,
       title: "Suporte Técnico",
-      value: "suporte@zanvexis.com", 
+      value: "zanvexistech@gmail.com", 
       description: "Ajuda com automações e problemas técnicos",
       color: "text-cyber-green"
     },
     {
       icon: Users,
       title: "Recursos Humanos",
-      value: "rh@zanvexis.com",
+      value: "zanvexistech@gmail.com",
       description: "Carreiras e oportunidades de trabalho",
       color: "text-cyber-purple"
     },
     {
       icon: HeartHandshake,
       title: "Relações Públicas",
-      value: "imprensa@zanvexis.com",
+      value: "zanvexistech@gmail.com",
       description: "Mídia, imprensa e comunicação",
       color: "text-cyber-pink"
     }
   ]
 
-  const offices = [
-    {
-      city: "São Paulo",
-      country: "Brasil",
-      address: "Av. Paulista, 1000 - Bela Vista",
-      phone: "+55 (11) 99999-9999",
-      hours: "09:00 - 18:00 (UTC-3)",
-      isPrimary: true
-    },
-    {
-      city: "Londres",
-      country: "Reino Unido", 
-      address: "123 Tech Street, London EC1",
-      phone: "+44 20 7000 0000",
-      hours: "09:00 - 17:00 (GMT)",
-      isPrimary: false
-    },
-    {
-      city: "San Francisco",
-      country: "Estados Unidos",
-      address: "456 Innovation Ave, SF CA",
-      phone: "+1 (415) 000-0000", 
-      hours: "09:00 - 17:00 (PST)",
-      isPrimary: false
-    }
-  ]
+
 
   const socialLinks = [
     { platform: "LinkedIn", handle: "/company/zanvexis", followers: "50k+" },
@@ -123,22 +98,32 @@ export default function ContatoPage() {
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+  e.preventDefault();
+  setIsSubmitting(true);
 
-    // TODO: Integrate with backend API
-    try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000))
-      
-      console.log('Contact form submitted:', formData)
-      setSubmitted(true)
-    } catch (error) {
-      console.error('Error submitting form:', error)
-    } finally {
-      setIsSubmitting(false)
+  // Monta dados do formulário para Formspree
+  const formDataToSend = new FormData();
+  Object.entries(formData).forEach(([key, value]) => {
+    formDataToSend.append(key, value);
+  });
+
+  try {
+    const response = await fetch("https://formspree.io/f/xblpnnnz", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: formDataToSend
+    });
+    if (response.ok) {
+      setSubmitted(true);
+    } else {
+      alert("Erro ao enviar mensagem. Tente novamente!");
     }
+  } catch (error) {
+    alert("Erro ao enviar mensagem. Tente novamente!");
+  } finally {
+    setIsSubmitting(false);
   }
+};
 
   if (submitted) {
     return (
@@ -381,121 +366,14 @@ export default function ContatoPage() {
             </div>
 
             {/* Quick Actions */}
-            <div className="cyber-card">
-              <h3 className="text-xl font-tech font-bold text-white mb-6">
-                Ações <span className="text-cyber-purple">Rápidas</span>
-              </h3>
+            
               
-              <div className="space-y-4">
-                <button className="w-full p-4 bg-gradient-to-r from-cyber-blue/20 to-cyber-purple/20 border border-cyber-blue/30 rounded-lg hover:border-cyber-blue/60 transition-all duration-300 text-left group">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <Calendar className="h-5 w-5 text-cyber-blue" />
-                      <span className="font-tech font-semibold text-white group-hover:text-cyber-blue transition-colors">
-                        Agendar Demo
-                      </span>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-gray-400 group-hover:text-cyber-blue transition-colors" />
-                  </div>
-                  <p className="text-sm text-gray-400 mt-2 ml-8">
-                    Demonstração personalizada em 30 minutos
-                  </p>
-                </button>
-
-                <button className="w-full p-4 bg-gradient-to-r from-cyber-green/20 to-cyber-blue/20 border border-cyber-green/30 rounded-lg hover:border-cyber-green/60 transition-all duration-300 text-left group">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <MessageSquare className="h-5 w-5 text-cyber-green" />
-                      <span className="font-tech font-semibold text-white group-hover:text-cyber-green transition-colors">
-                        Chat ao Vivo
-                      </span>
-                    </div>
-                    <div className="w-2 h-2 bg-cyber-green rounded-full animate-pulse" />
-                  </div>
-                  <p className="text-sm text-gray-400 mt-2 ml-8">
-                    Suporte online disponível agora
-                  </p>
-                </button>
-
-                <button className="w-full p-4 bg-gradient-to-r from-cyber-purple/20 to-cyber-pink/20 border border-cyber-purple/30 rounded-lg hover:border-cyber-purple/60 transition-all duration-300 text-left group">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <Phone className="h-5 w-5 text-cyber-purple" />
-                      <span className="font-tech font-semibold text-white group-hover:text-cyber-purple transition-colors">
-                        Consultoria Express
-                      </span>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-gray-400 group-hover:text-cyber-purple transition-colors" />
-                  </div>
-                  <p className="text-sm text-gray-400 mt-2 ml-8">
-                    Análise gratuita do seu processo
-                  </p>
-                </button>
-              </div>
-            </div>
+              
           </motion.div>
         </div>
 
         {/* Offices */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="mb-20"
-        >
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-cyber font-bold text-white mb-4">
-              Nossos <span className="text-cyber-blue">Escritórios</span>
-            </h2>
-            <p className="text-gray-400 font-tech">
-              Presença global para atender você onde estiver
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {offices.map((office, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 + index * 0.1 }}
-                className={`cyber-card ${office.isPrimary ? 'ring-2 ring-cyber-blue' : ''} hover:scale-105 transition-transform duration-300`}
-              >
-                {office.isPrimary && (
-                  <div className="flex items-center justify-center mb-4">
-                    <span className="px-3 py-1 bg-cyber-blue/20 text-cyber-blue text-sm font-tech font-bold rounded-full">
-                      Sede Principal
-                    </span>
-                  </div>
-                )}
-                
-                <div className="text-center space-y-4">
-                  <div>
-                    <h3 className="text-xl font-tech font-bold text-white">
-                      {office.city}
-                    </h3>
-                    <p className="text-gray-400 text-sm">{office.country}</p>
-                  </div>
-                  
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <MapPin className="h-4 w-4 text-cyber-blue" />
-                      <span className="text-gray-300 text-sm">{office.address}</span>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <Phone className="h-4 w-4 text-cyber-green" />
-                      <span className="text-gray-300 text-sm">{office.phone}</span>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <Clock className="h-4 w-4 text-cyber-purple" />
-                      <span className="text-gray-300 text-sm">{office.hours}</span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+        
 
         {/* Social & Community */}
         <motion.div

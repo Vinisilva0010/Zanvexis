@@ -19,6 +19,13 @@ export const checkUserPlan = (user) => {
 
   // Verificações múltiplas para determinar se é premium (em ordem de prioridade):
   
+  // 0. Verificar se foi cancelado (prioridade máxima)
+  if (user?.publicMetadata?.subscriptionStatus === 'canceled' || 
+      user?.privateMetadata?.subscriptionStatus === 'canceled') {
+    console.log('❌ Usuario cancelado - acesso negado');
+    return 'free';
+  }
+  
   // 1. Verificar publicMetadata (principal)
   if (user?.publicMetadata?.plan === 'premium' || user?.publicMetadata?.subscription === 'premium') {
     console.log('✅ Usuario Premium (publicMetadata.plan/subscription)');

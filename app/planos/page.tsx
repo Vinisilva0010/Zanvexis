@@ -35,6 +35,7 @@ export default function PlanosPage() {
     source: string
   } | null>(null)
   const [highlightPremium, setHighlightPremium] = useState(false)
+  const professionalPriceId = process.env.NEXT_PUBLIC_STRIPE_PRICE_PROFESSIONAL_ID
   const router = useRouter()
 
   useEffect(() => {
@@ -202,17 +203,23 @@ export default function PlanosPage() {
                 </div>
                 {!plan.soon &&
                   (plan.name === 'Professional' ? (
-                    <CheckoutButton
-                      priceId="price_1S3JlJRvEr5tJJH26wmX0nuy"
-                      planName="Professional"
-                      onSuccess={() => handlePaymentSuccess("Professional")}
-                      className="w-full py-4 px-6 rounded-lg font-tech font-bold transition-all duration-300 cyber-button-glow"
-                    >
-                      <span className="flex items-center justify-center space-x-2">
-                        <span>Assinar Professional</span>
-                        <ArrowRight className="h-5 w-5" />
-                      </span>
-                    </CheckoutButton>
+                    professionalPriceId ? (
+                      <CheckoutButton
+                        priceId={professionalPriceId}
+                        planName="Professional"
+                        onSuccess={() => handlePaymentSuccess("Professional")}
+                        className="w-full py-4 px-6 rounded-lg font-tech font-bold transition-all duration-300 cyber-button-glow"
+                      >
+                        <span className="flex items-center justify-center space-x-2">
+                          <span>Assinar Professional</span>
+                          <ArrowRight className="h-5 w-5" />
+                        </span>
+                      </CheckoutButton>
+                    ) : (
+                      <div className="w-full py-4 px-6 rounded-lg font-tech font-bold border border-cyber-pink/40 text-cyber-pink bg-cyber-pink/5 text-center">
+                        Configuração Stripe indisponível. Contate o suporte.
+                      </div>
+                    )
                   ) : (
                     <button
                       onClick={() => router.push('/cadastro')}
