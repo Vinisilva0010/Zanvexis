@@ -32,12 +32,12 @@ export default function Home() {
   // Configurações dos vídeos
   const videos = {
     demo: {
-      id: 'zno4_8D70p8',
+      id: '-Dnyvog2t-8',
       title: 'Demonstração Zanvexis',
       description: 'Veja como nossas automações podem revolucionar seu negócio em apenas alguns minutos.'
     },
     automations: {
-      id: 'P6Zut3wt1J4', // Substitua pelo ID do seu vídeo
+      id: '-Dnyvog2t-8', // Substitua pelo ID do seu vídeo
       title: 'Zanvexis em Ação',
       description: 'Demonstração completa de 5 minutos mostrando o poder das nossas automações.'
     },
