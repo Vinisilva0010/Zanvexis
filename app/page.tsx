@@ -42,9 +42,9 @@ export default function Home() {
       description: 'Demonstração completa em minutos mostrando o poder das nossas automações.'
     },
     store: {
-      id: 'VIDEO_ID_LOJA', // Substitua pelo ID do seu vídeo
-      title: 'Loja Zanvexis',
-      description: 'Conheça nossa loja com os melhores produtos e descontos exclusivos.'
+      id: 'uSmOBB9hRvk', // Substitua pelo ID do seu vídeo
+      title: ' Zanvexis',
+      description: 'veja algumas opções '
     },
     token: {
       id: 'VIDEO_ID_TOKEN', // Substitua pelo ID do seu vídeo
@@ -368,7 +368,7 @@ export default function Home() {
                     Veja a Zanvexis em Ação
                   </h3>
                   <p className="text-gray-400">
-                    Demonstração completa de 5 minutos mostrando o poder das nossas automações.
+                    Demonstração completa em minutos mostrando o poder das nossas automações.
                   </p>
                 </div>
               </div>
@@ -434,7 +434,7 @@ export default function Home() {
                 >
                   <img 
                     src="/image/persolnalizada.png" // <- SUBSTITUA pelo caminho da sua imagem
-                    alt="Demo da Zanvexis - Loja"
+                    alt="Demo da Zanvexis - personalizadas"
                     className="w-full h-full object-cover rounded-xl"
                   />
                   

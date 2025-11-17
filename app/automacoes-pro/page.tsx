@@ -313,25 +313,15 @@ const handleAddToSetup = (automation: Automation) => {
           </p>
           
           {/* Video Container */}
-          <div className="aspect-video bg-gradient-to-br from-cyber-purple/20 to-cyber-blue/20 rounded-lg overflow-hidden relative">
-            <video
-              className="w-full h-full object-cover"
-              controls
-              poster="/image/video-thumbnail-premium.jpg" // Adicione uma imagem de capa se tiver
-              src="/videos/automacoes-premium-demo.mp4" // Substitua pelo caminho do seu vídeo
-            >
-              Seu navegador não suporta o elemento de vídeo.
-            </video>
-            
-            {/* Fallback caso não tenha vídeo ainda */}
-            <div className="absolute inset-0 flex items-center justify-center bg-dark-surface/50">
-              <div className="text-center">
-                <div className="text-6xl mb-4">🎬</div>
-                <p className="text-gray-400 font-tech">
-                  Demo das automações premium em breve
-                </p>
-              </div>
-            </div>
+          <div className="aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-lg overflow-hidden relative">
+            <iframe
+              className="w-full h-full"
+              src="https://www.youtube.com/embed/_Vwsryu0oIg?si=20a3onhM7oyYODOa"
+              title="Zanvexis Premium Apps Tutorial"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
           </div>
         </div>
       </div>
