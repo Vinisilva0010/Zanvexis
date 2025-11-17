@@ -37,9 +37,9 @@ export default function Home() {
       description: 'Veja como nossas automações podem revolucionar seu negócio em apenas alguns minutos.'
     },
     automations: {
-      id: '-Dnyvog2t-8', // Substitua pelo ID do seu vídeo
+      id: '5-5-BUdEN64', // Substitua pelo ID do seu vídeo
       title: 'Zanvexis em Ação',
-      description: 'Demonstração completa de 5 minutos mostrando o poder das nossas automações.'
+      description: 'Demonstração completa em minutos mostrando o poder das nossas automações.'
     },
     store: {
       id: 'VIDEO_ID_LOJA', // Substitua pelo ID do seu vídeo
