@@ -53,28 +53,7 @@ export default function Home() {
     }
   }
 
-  const features = [
-    {
-      icon: Brain,
-      title: "IA Avançada",
-      description: "Algoritmos de última geração que aprendem e se adaptam às suas necessidades."
-    },
-    {
-      icon: Shield,
-      title: "Segurança Premium",
-      description: "Proteção de dados enterprise com criptografia de nível militar."
-    },
-    {
-      icon: Rocket,
-      title: "Performance Extrema",
-      description: "Execução ultrarrápida com 99.9% de uptime garantido."
-    },
-    {
-      icon: Users,
-      title: "Suporte 24/7",
-      description: "Equipe especializada disponível a qualquer momento."
-    }
-  ]
+  
 
   const stats = [
     { value: "10M+", label: "Automações Executadas" },
@@ -224,72 +203,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 bg-dark-surface/50 relative overflow-hidden">
-  {/* Background Video */}
-  <div className="absolute inset-0 w-full h-full">
-    <video
-      className="w-full h-full object-cover"
-      autoPlay
-      muted
-      loop
-      playsInline
-      poster="/image/imageHome.png" // Imagem que aparece antes do vídeo carregar
-    >
-      <source src="/videos/videoVo2.mp4" type="video/mp4" />
-      Seu navegador não suporta vídeo HTML5.
-    </video>
-    
-    {/* Overlay escuro para garantir legibilidade do texto */}
-    <div className="absolute inset-0 bg-dark-bg/80 backdrop-blur-sm"></div>
-  </div>
-
-  {/* Conteúdo por cima do vídeo */}
-  <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="max-w-3xl mx-auto text-center mb-16"
-    >
-      <h2 className="text-4xl lg:text-5xl font-cyber font-bold text-white mb-6">
-        Tecnologia <span className="text-cyber-blue">Revolucionária</span>
-      </h2>
-      <p className="text-xl text-gray-400 font-tech leading-relaxed">
-        Construído com as tecnologias mais avançadas do planeta para entregar 
-        resultados que superam todas as expectativas.
-      </p>
-    </motion.div>
-
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-      {features.map((feature, index) => {
-        const Icon = feature.icon
-        return (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1 }}
-            className="cyber-card text-center space-y-4 hover:scale-105 transition-transform duration-300 backdrop-blur-sm bg-dark-bg/60 border-cyber-blue/40"
-          >
-            <div className="flex justify-center">
-              <div className="p-4 bg-cyber-blue/20 rounded-xl">
-                <Icon className="h-8 w-8 text-cyber-blue" />
-              </div>
-            </div>
-            <h3 className="text-xl font-tech font-semibold text-white">
-              {feature.title}
-            </h3>
-            <p className="text-gray-400 leading-relaxed">
-              {feature.description}
-            </p>
-          </motion.div>
-        )
-      })}
-    </div>
-  </div>
-</section>
+      
 
       {/* Benefits Section */}
       <section className="py-20">

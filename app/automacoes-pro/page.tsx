@@ -236,71 +236,7 @@ const handleAddToSetup = (automation: Automation) => {
         integrações exclusivas e recursos premium para empresas que buscam máxima eficiência.
       </p>
       
-      {/* Info Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-8">
-        <div className="bg-dark-surface/50 border border-cyber-blue/30 rounded-lg p-6 text-center">
-          <div className="text-3xl mb-3">🚀</div>
-          <h3 className="text-lg font-tech font-bold text-cyber-blue mb-2">
-            Tecnologia Avançada
-          </h3>
-          <p className="text-gray-400 text-sm">
-            Automações com IA, machine learning e integrações com APIs exclusivas para resultados superiores.
-          </p>
-        </div>
-        
-        <div className="bg-dark-surface/50 border border-cyber-purple/30 rounded-lg p-6 text-center">
-          <div className="text-3xl mb-3">🎯</div>
-          <h3 className="text-lg font-tech font-bold text-cyber-purple mb-2">
-            Resultados Profissionais
-          </h3>
-          <p className="text-gray-400 text-sm">
-            Automações testadas por milhares de empresas, com ROI comprovado e suporte técnico dedicado.
-          </p>
-        </div>
-        
-        <div className="bg-dark-surface/50 border border-cyber-yellow/30 rounded-lg p-6 text-center">
-          <div className="text-3xl mb-3">💎</div>
-          <h3 className="text-lg font-tech font-bold text-cyber-yellow mb-2">
-            Acesso Ilimitado
-          </h3>
-          <p className="text-gray-400 text-sm">
-            Use quantas vezes quiser, sem limites de execução. Plano único de R$ 50/mês para tudo.
-          </p>
-        </div>
-      </div>
       
-      {/* Premium Features */}
-      <div className="bg-gradient-to-r from-cyber-blue/10 to-cyber-purple/10 border border-cyber-blue/30 rounded-lg p-6 max-w-4xl mx-auto mb-8">
-        <h3 className="text-xl font-tech font-bold text-cyber-blue mb-4">
-          Recursos Exclusivos Premium
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
-          <div className="flex items-center space-x-3">
-            <div className="text-cyber-green">✓</div>
-            <span className="text-gray-300 font-tech">APIs e integrações externas</span>
-          </div>
-          <div className="flex items-center space-x-3">
-            <div className="text-cyber-green">✓</div>
-            <span className="text-gray-300 font-tech">Processamento com IA avançada</span>
-          </div>
-          <div className="flex items-center space-x-3">
-            <div className="text-cyber-green">✓</div>
-            <span className="text-gray-300 font-tech">Relatórios e analytics detalhados</span>
-          </div>
-          <div className="flex items-center space-x-3">
-            <div className="text-cyber-green">✓</div>
-            <span className="text-gray-300 font-tech">Funcionalidades offline (PWA)</span>
-          </div>
-          <div className="flex items-center space-x-3">
-            <div className="text-cyber-green">✓</div>
-            <span className="text-gray-300 font-tech">Backup automático na nuvem</span>
-          </div>
-          <div className="flex items-center space-x-3">
-            <div className="text-cyber-green">✓</div>
-            <span className="text-gray-300 font-tech">Suporte prioritário 24/7</span>
-          </div>
-        </div>
-      </div>
 
       {/* Video Section */}
       <div className="max-w-4xl mx-auto mb-8">

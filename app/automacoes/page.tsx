@@ -105,38 +105,7 @@ export default function AutomacoesPage() {
         Sem custos, sem limites - apenas produtividade pura para impulsionar seus resultados.
       </p>
       
-      {/* Info Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-8">
-        <div className="bg-dark-surface/50 border border-cyber-green/30 rounded-lg p-6 text-center">
-          <div className="text-3xl mb-3">🆓</div>
-          <h3 className="text-lg font-tech font-bold text-cyber-green mb-2">
-            100% Gratuitas
-          </h3>
-          <p className="text-gray-400 text-sm">
-            Todas as automações desta seção são completamente gratuitas, sem pegadinhas ou limites ocultos.
-          </p>
-        </div>
-        
-        <div className="bg-dark-surface/50 border border-cyber-blue/30 rounded-lg p-6 text-center">
-          <div className="text-3xl mb-3">⚡</div>
-          <h3 className="text-lg font-tech font-bold text-cyber-blue mb-2">
-            Pronto para Usar
-          </h3>
-          <p className="text-gray-400 text-sm">
-            Clique e execute! Nossas automações estão prontas para funcionar imediatamente em seu navegador.
-          </p>
-        </div>
-        
-        <div className="bg-dark-surface/50 border border-cyber-purple/30 rounded-lg p-6 text-center">
-          <div className="text-3xl mb-3">🔓</div>
-          <h3 className="text-lg font-tech font-bold text-cyber-purple mb-2">
-            Sem Cadastro
-          </h3>
-          <p className="text-gray-400 text-sm">
-            Não precisa fazer login ou cadastro. Acesse e use todas as ferramentas livremente.
-          </p>
-        </div>
-      </div>
+      
       
       {/* Video Section */}
       <div className="max-w-4xl mx-auto mb-8">
