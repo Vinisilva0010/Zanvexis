@@ -203,7 +203,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Character Pitch Video Section - TV Style */}
       <section className="py-20 overflow-hidden">
   <div className="container mx-auto px-4 sm:px-6 lg:px-8">
     <motion.div
@@ -221,17 +220,20 @@ export default function Home() {
           <div className="bg-black rounded-2xl p-6 backdrop-blur-sm">
             {/* TV Screen */}
             <div className="relative w-full bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-xl overflow-hidden aspect-video border border-cyber-blue/30">
-              {/* YouTube Embed Container */}
-              <iframe
-                width="100%"
-                height="100%"
-                src="https://www.youtube.com/embed/QMAZvZNr29Q?si=V8_mnsZaQbbLp74y&autoplay=1&loop=1&playlist=QMAZvZNr29Q&mute=1"
-                title="Meet Your Zanvexis Guide"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="w-full h-full"
-              />
+              {/* Video Container COM SOM */}
+              <video
+                autoPlay
+                loop
+                playsInline
+                className="w-full h-full object-cover"
+                poster="/image/video-poster.jpg"
+              >
+                <source 
+                  src="/videos/zanvexis-guide.mp4"
+                  type="video/mp4"
+                />
+                Seu navegador não suporta o elemento de vídeo.
+              </video>
 
               {/* Overlay Gradient opcional (para melhor legibilidade) */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
