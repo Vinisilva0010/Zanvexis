@@ -203,6 +203,67 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Character Pitch Video Section - TV Style */}
+      <section className="py-20 overflow-hidden">
+  <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8 }}
+      className="max-w-4xl mx-auto"
+    >
+      {/* TV-Style Frame */}
+      <div className="relative">
+        {/* TV Bezel/Frame */}
+        <div className="bg-gradient-to-r from-cyber-blue via-cyber-purple to-cyber-pink p-1 rounded-3xl shadow-2xl shadow-cyber-blue/50">
+          {/* Inner Dark Frame */}
+          <div className="bg-black rounded-2xl p-6 backdrop-blur-sm">
+            {/* TV Screen */}
+            <div className="relative w-full bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-xl overflow-hidden aspect-video border border-cyber-blue/30">
+              {/* YouTube Embed Container */}
+              <iframe
+                width="100%"
+                height="100%"
+                src="https://www.youtube.com/embed/QMAZvZNr29Q?si=V8_mnsZaQbbLp74y&autoplay=1&loop=1&playlist=QMAZvZNr29Q&mute=1"
+                title="Meet Your Zanvexis Guide"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="w-full h-full"
+              />
+
+              {/* Overlay Gradient opcional (para melhor legibilidade) */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+            </div>
+
+            {/* TV Stand/Base (Opcional - cria efeito de TV real) */}
+            <div className="flex justify-center mt-4 space-x-2">
+              <div className="w-20 h-3 bg-gradient-to-r from-cyber-blue/50 to-cyber-purple/50 rounded-full" />
+            </div>
+          </div>
+        </div>
+
+        {/* Glow Effect */}
+        <div className="absolute -inset-4 bg-gradient-to-r from-cyber-blue via-cyber-purple to-cyber-pink rounded-3xl opacity-0 blur-2xl animate-pulse-slow group-hover:opacity-20 transition-all duration-500 pointer-events-none" />
+      </div>
+
+      {/* Title and Description Below Video */}
+      <div className="text-center mt-12 space-y-4">
+        <h2 className="text-3xl lg:text-4xl font-cyber font-bold">
+          <span className="block bg-gradient-to-r from-cyber-blue via-cyber-purple to-cyber-pink bg-clip-text text-transparent">
+            Conheça a Zanvexis
+          </span>
+        </h2>
+        <p className="text-lg text-gray-300 font-tech max-w-2xl mx-auto">
+          Descubra como nossas automações inteligentes podem transformar seu negócio em minutos.
+        </p>
+      </div>
+    </motion.div>
+  </div>
+</section>
+
+
       
 
       {/* Benefits Section */}
