@@ -5,6 +5,9 @@ import {
   Mail,
   Database,
   MessageSquare,
+  Flame,
+  Zap,
+  TrendingUp
 } from 'lucide-react'
 
 export type PriceType = 'Grátis' | 'Premium' | 'Enterprise'
@@ -63,6 +66,102 @@ const automationsRaw = [
       "Download em múltiplos formatos"
     ]
   },
+
+{
+  id: 99, // Use um ID novo
+  name: "SaaS Empire Simulator",
+  description: "Simule o crescimento da sua startup. Ajuste Churn, MRR e Valuation em tempo real com visualização Cyberpunk.",
+  category: "Business",
+  icon: Users, // Importe o icone Rocket do lucide-react
+  rating: 5.0,
+  users: "10k+", // Coloque um número alto pra dar moral
+  duration: "Ilimitado",
+  difficulty: "Fácil",
+  tags: ["Simulador", "Valuation", "SaaS", "Viral"],
+  price: "Grátis", // <--- IMPORTANTE: Assim o seu código libera o clique
+  videoUrl: "/videos/empire-demo.mp4", // Depois você coloca o vídeo que gravou
+  automationUrl: "/automacoes-pro/saas-empire", // O caminho interno que criamos
+  thumbnail: "/image/empire-thumb.png",
+  isPremiumExternal: false, // É interno (feito no seu código), então é false
+  features: ["Cálculo de Valuation", "Projeção de Churn", "Gráficos em Tempo Real"]
+},
+
+{
+  id: 100, 
+  name: "HookMaster AI",
+  description: "Generate viral hooks for TikTok & Twitter using advanced AI psychology. Stop the scroll instantly.",
+  category: "Marketing",
+  icon: Users, // Importe o ícone Zap do lucide-react
+  rating: 4.9,
+  users: "5k+", 
+  duration: "Instant",
+  difficulty: "Fácil",
+  tags: ["AI", "Marketing", "Viral", "Social Media"],
+  price: "Grátis", // Deixe Grátis para servir de isca
+  videoUrl: "", // Grave um depois
+  automationUrl: "/automacoes-pro/hookmaster",
+  thumbnail: "/image/hookmaster-thumb.png", // Crie uma thumb depois
+  isPremiumExternal: false,
+  features: ["AI Generation", "Multi-Platform", "Vibe Control"]
+},
+
+{
+  id: 101, // Use um ID diferente dos outros
+  name: "The Idea Roaster",
+  description: "Get your startup idea brutally roasted by an AI Billionaire Investor. Find the flaws before the market does.",
+  category: "Business",
+  icon: Flame, // Importe o ícone Flame do lucide-react
+  rating: 5.0,
+  users: "Viral", 
+  duration: "2 min",
+  difficulty: "Fácil",
+  tags: ["AI", "Startup", "Validation", "Funny"],
+  price: "Grátis", // Isca Viral
+  videoUrl: "", 
+  automationUrl: "/automacoes-pro/idea-roaster",
+  thumbnail: "/image/roaster-thumb.png", // Crie uma thumb vermelha/fogo depois
+  isPremiumExternal: false,
+  features: ["Brutal Feedback", "Market Analysis", "Constructive Tip"]
+},
+
+{
+  id: 102, // ID Único
+  name: "CyberZen Focus",
+  description: "A digital sanctuary for deep work. Uses algorithmic Brown Noise to silence distractions and improve concentration.",
+  category: "Productivity",
+  icon: Zap, // Use Zap ou Clock ou Headphones se importar
+  rating: 4.9,
+  users: "ADHD Friendly", 
+  duration: "25/5 min",
+  difficulty: "Fácil",
+  tags: ["Focus", "Pomodoro", "Audio", "ADHD"],
+  price: "Grátis", // Isca para quem precisa estudar/trabalhar
+  videoUrl: "", 
+  automationUrl: "/automacoes-pro/cyberzen-focus",
+  thumbnail: "/image/focus-thumb.png", // Crie uma thumb Azul/Preta minimalista
+  isPremiumExternal: false,
+  features: ["Brown Noise Generator", "Breathing UI", "Fullscreen Mode"]
+},
+
+{
+  id: 103, // ID Único
+  name: "WhaleWatch Radar",
+  description: "Track institutional money flow in real-time. See where the crypto whales are moving their millions before the market reacts.",
+  category: "Finance",
+  icon: TrendingUp, // Importe o ícone TrendingUp ou Globe
+  rating: 4.8,
+  users: "Traders", 
+  duration: "Live Feed",
+  difficulty: "Médio",
+  tags: ["Crypto", "Bitcoin", "Data Visualization", "Finance"],
+  price: "Grátis", // Visualmente impressionante, ótima isca
+  videoUrl: "", 
+  automationUrl: "/automacoes-pro/whalewatch",
+  thumbnail: "/image/whale-thumb.png", // Thumb verde/preta de gráficos
+  isPremiumExternal: false,
+  features: ["Real-time Tracking", "Whale Alerts", "Exchange Monitoring"]
+},
+
   {
     id: 2,
     name: "Sistema Inteligente de Controle de Estoque",

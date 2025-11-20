@@ -55,6 +55,7 @@ export const slugify = (value: string): string => {
 }
 
 const automationsRaw = [
+
 {
   id: 2,
   name: "Painel de Ativos Financeiros",
@@ -72,6 +73,10 @@ const automationsRaw = [
   thumbnail: "/image/painel-ativos-financeiros.png",
   isPremiumExternal: true,
 },
+
+
+
+
 {
   id: 4,
   name: "Calculadora de Valuation Simplificada",

@@ -58,126 +58,77 @@ export default function AutomacoesPage() {
  
   const router = useRouter();
 
-// SUBSTITUA APENAS a função handleExecuteAutomation no seu page.tsx:
-
-// SUBSTITUA a função handleExecuteAutomation no seu page.tsx por esta:
+// SUBSTITUA A FUNÇÃO handleExecuteAutomation INTEIRA POR ESTA:
 
 const handleExecuteAutomation = async (automation: Automation) => {
-  console.log('🎯 Executando automação:', automation.name, 'Usuário logado:', isSignedIn)
-  
-  const requiresAuth = automation.price === 'Premium' || automation.price === 'Enterprise'
+  console.log('🎯 Clicou em:', automation.name);
+
+  // 1. Verificação Básica de Login (Frontend)
+  const requiresAuth = automation.price === 'Premium' || automation.price === 'Enterprise';
   
   if (requiresAuth && !isSignedIn) {
-    alert('Faça login para executar automações premium!')
-    router.push('/sign-in')
-    return
+    alert('🔒 Esta ferramenta é exclusiva. Faça login para acessar.');
+    router.push('/sign-in');
+    return;
   }
 
-  // Se é automação Premium
-  if (automation.price === 'Premium') {
+  // 2. Se for uma Automação Externa Premium (Aquelas hospedadas fora)
+  if (automation.isPremiumExternal) {
     try {
-      // Se é automação externa Premium
-      if (automation.isPremiumExternal) {
-        console.log('🔑 Acessando automação externa Premium:', automation.name)
-        
-        // Buscar API Key usando a API cookie (com verificação rigorosa)
-        const apiKeyResponse = await fetch('/api/user/api-key-cookie', {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json'
+      console.log('🔐 Solicitando Token de Acesso Seguro...');
+      
+      // Chama a API que cria o "Passaporte de 60 segundos"
+      // Certifique-se de ter criado o arquivo em: app/api/security/get-token/route.ts
+      const response = await fetch('/api/security/get-token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ appId: automation.id }) // Manda o ID ou Nome do app
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        // Se o backend recusar (ex: usuário não pagou a fatura)
+        if (response.status === 403) {
+          if (confirm('Seu plano não cobre esta automação. Deseja fazer upgrade?')) {
+            router.push('/planos');
           }
-        })
-        
-        console.log('📡 Resposta da API Key:', apiKeyResponse.status)
-        
-        if (!apiKeyResponse.ok) {
-          const errorData = await apiKeyResponse.json()
-          console.log('❌ Erro na API Key:', errorData)
-          
-          if (apiKeyResponse.status === 401) {
-            alert('Faça login para acessar automações Premium!')
-            router.push('/sign-in')
-            return
-          }
-          
-          if (apiKeyResponse.status === 403) {
-            if (confirm('Esta automação é exclusiva para usuários Premium. Deseja fazer upgrade agora?')) {
-              router.push('/planos?upgrade=premium&source=automacao&automation=' + automation.id)
-            }
-            return
-          }
-          
-          // Para outros erros, mostrar detalhes
-          alert(`Erro ao verificar acesso Premium: ${errorData.error || 'Erro desconhecido'}`)
-          return
+          return;
         }
-        
-        const apiKeyData = await apiKeyResponse.json()
-        console.log('✅ Dados da API Key recebidos:', { hasApiKey: apiKeyData.hasApiKey, isPremium: apiKeyData.isPremium })
-        
-        // Se não tem API Key ainda (usuário Premium mas sem key gerada)
-        if (!apiKeyData.hasApiKey || !apiKeyData.apiKey) {
-          if (confirm('Você precisa gerar uma API Key Premium para usar esta automação. Deseja gerar agora?')) {
-            console.log('🔄 Gerando nova API Key...')
-            
-            // Gerar API Key automaticamente
-            const generateResponse = await fetch('/api/user/api-key-cookie', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json'
-              }
-            })
-            
-            if (generateResponse.ok) {
-              const newKeyData = await generateResponse.json()
-              console.log('✅ Nova API Key gerada:', newKeyData.success)
-              
-              if (newKeyData.success && newKeyData.apiKey) {
-                // Usar a nova API Key
-                const url = `${automation.automationUrl}?token=${newKeyData.apiKey}&source=zanvexis&premium=true&user=premium`
-                console.log('🚀 Abrindo automação com nova API Key')
-                window.open(url, '_blank', 'noopener,noreferrer')
-                return
-              } else {
-                alert('Erro ao gerar API Key. Tente novamente.')
-                return
-              }
-            } else {
-              const generateError = await generateResponse.json()
-              console.log('❌ Erro ao gerar API Key:', generateError)
-              alert(`Erro ao gerar API Key: ${generateError.error || 'Erro desconhecido'}`)
-              return
-            }
-          }
-          return
-        }
-        
-        // Tem API Key - abrir automação
-        const url = `${automation.automationUrl}?token=${apiKeyData.apiKey}&source=zanvexis&premium=true&user=${apiKeyData.keyInfo?.created || 'premium'}`
-        console.log('✅ Abrindo automação externa com API Key existente')
-        window.open(url, '_blank', 'noopener,noreferrer')
-        return
+        throw new Error(data.error || 'Erro na validação');
       }
+
+      if (data.token) {
+        // SUCESSO! Temos o token.
+        // Remove a barra final da URL se houver e adiciona o token
+        const baseUrl = automation.automationUrl.replace(/\/$/, "");
+        const secureUrl = `${baseUrl}/?token=${data.token}`;
+        
+        console.log('🚀 Abrindo App Seguro...');
+        window.open(secureUrl, '_blank', 'noopener,noreferrer');
+      } 
+
     } catch (error) {
-      console.error('❌ Erro detalhado ao acessar automação Premium:', error)
-      alert(`Erro técnico: ${error instanceof Error ? error.message : 'Erro desconhecido'}. Verifique o console para mais detalhes.`)
-      return
+      console.error('❌ Erro de Segurança:', error);
+      alert('Não foi possível validar sua assinatura. Tente logar novamente.');
     }
+    return;
   }
 
-  // Lógica original para automações normais/internas
-  const url = automation.automationUrl
+  // 3. Lógica para Automações Internas ou Links Normais
+  // (Mantive sua lógica original aqui para o resto)
+  const url = automation.automationUrl;
   if (url) {
-    const isExternal = /^https?:\/\//i.test(url)
+    const isExternal = /^https?:\/\//i.test(url);
     if (isExternal) {
-      window.open(url, '_blank', 'noopener,noreferrer')
+      window.open(url, '_blank', 'noopener,noreferrer');
     } else {
-      router.push(url)
+      router.push(url);
     }
   } else {
-    alert('Link da automação não configurado. Entre em contato com o suporte.')
+    alert('Em breve! Esta automação está sendo finalizada.');
   }
-}
+};
 
 // Adicione esta função para adicionar ao setup:
 const handleAddToSetup = (automation: Automation) => {

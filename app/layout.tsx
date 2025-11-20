@@ -4,6 +4,8 @@ import { dark } from '@clerk/themes'
 import './globals.css'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import GoogleTranslator from '@/app/components/GoogleTranslator';
+import GoogleTranslateFix from '@/app/components/GoogleTranslateFix';
 
 export const metadata: Metadata = {
   title: 'Zanvexis | Desenvolvimento Web, Apps e Automação Digital',
@@ -73,9 +75,11 @@ export default function RootLayout({
         <body className="min-h-screen flex flex-col">
           <Header />
           <main className="flex-1">
+          <GoogleTranslateFix />
             {children}
           </main>
           <Footer />
+          <GoogleTranslator />
         </body>
       </html>
     </ClerkProvider>
