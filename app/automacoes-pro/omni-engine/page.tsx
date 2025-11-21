@@ -1,15 +1,64 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Copy, Loader2, Twitter, Linkedin, Video, Mail, Sparkles, Layers } from 'lucide-react';
+import { Copy, Loader2, Twitter, Linkedin, Video, Mail, Sparkles, Layers, Lock } from 'lucide-react';
+// 1. Importamos os Hooks do Clerk e Navegação
+import { useUser } from '@clerk/nextjs';
+import { useRouter } from 'next/navigation';
 
 export default function OmniEnginePage() {
+  // 2. Hooks de Segurança
+  const { isLoaded, isSignedIn, user } = useUser();
+  const router = useRouter();
+  const [isAuthorized, setIsAuthorized] = useState(false);
+
+  // Estados da Aplicação
   const [input, setInput] = useState('');
   const [tone, setTone] = useState('Professional');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<'twitter' | 'linkedin' | 'tiktok' | 'email'>('twitter');
+
+  // --- LÓGICA DO GUARDA-COSTAS ---
+  useEffect(() => {
+    if (isLoaded) {
+      if (!isSignedIn) {
+        // Se não estiver logado, manda pro login
+        router.push('/sign-in');
+      } else {
+        // Se estiver logado, verifica se é ADMIN ou PREMIUM
+        // (Aqui estou usando seu e-mail para garantir acesso total)
+        const email = user?.primaryEmailAddress?.emailAddress;
+        const isAdmin = email === 'vns.pontual77@gmail.com';
+        
+        // TODO: Aqui você pode adicionar a lógica "user.publicMetadata.isPremium" se tiver configurado
+        // Por enquanto, vamos liberar para Admin e bloquear o resto (ou liberar para todos logados, você decide)
+        
+        if (isAdmin) {
+          setIsAuthorized(true);
+        } else {
+          // Se for usuário comum tentando acessar link direto:
+          // Opção A: Bloquear (Descomente a linha abaixo para bloquear quem não é você)
+          // router.push('/planos'); 
+          
+          // Opção B: Liberar por enquanto (já que é logado)
+          setIsAuthorized(true); 
+        }
+      }
+    }
+  }, [isLoaded, isSignedIn, user, router]);
+
+  // Se ainda está carregando a segurança, mostra tela preta
+  if (!isLoaded || !isAuthorized) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <Loader2 className="w-10 h-10 text-indigo-600 animate-spin" />
+      </div>
+    );
+  }
+
+  // --- AQUI COMEÇA O APP (SÓ CHEGA AQUI SE PASSAR PELO GUARDA) ---
 
   const handleGenerate = async () => {
     if (!input) return;
@@ -32,10 +81,9 @@ export default function OmniEnginePage() {
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
-    alert('Copied to clipboard!');
+    alert('Copiado!');
   };
 
-  // Renderização do Conteúdo baseado na Aba
   const renderContent = () => {
     if (!result) return null;
 
@@ -107,7 +155,7 @@ export default function OmniEnginePage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
-          {/* INPUT (Esquerda - 4 colunas) */}
+          {/* INPUT (Esquerda) */}
           <div className="lg:col-span-4 space-y-6">
             <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl">
               <label className="block text-xs font-mono text-indigo-400 mb-3 uppercase font-bold">
@@ -148,41 +196,15 @@ export default function OmniEnginePage() {
             </div>
           </div>
 
-          {/* OUTPUT (Direita - 8 colunas) */}
+          {/* OUTPUT (Direita) */}
           <div className="lg:col-span-8">
-            {/* Tabs de Navegação */}
             <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
-              <TabButton 
-                active={activeTab === 'twitter'} 
-                onClick={() => setActiveTab('twitter')} 
-                icon={<Twitter className="w-4 h-4" />} 
-                label="Thread" 
-                color="border-blue-500"
-              />
-              <TabButton 
-                active={activeTab === 'linkedin'} 
-                onClick={() => setActiveTab('linkedin')} 
-                icon={<Linkedin className="w-4 h-4" />} 
-                label="LinkedIn" 
-                color="border-blue-700"
-              />
-              <TabButton 
-                active={activeTab === 'tiktok'} 
-                onClick={() => setActiveTab('tiktok')} 
-                icon={<Video className="w-4 h-4" />} 
-                label="TikTok Script" 
-                color="border-pink-500"
-              />
-              <TabButton 
-                active={activeTab === 'email'} 
-                onClick={() => setActiveTab('email')} 
-                icon={<Mail className="w-4 h-4" />} 
-                label="Newsletter" 
-                color="border-yellow-500"
-              />
+              <TabButton active={activeTab === 'twitter'} onClick={() => setActiveTab('twitter')} icon={<Twitter className="w-4 h-4" />} label="Thread" color="border-blue-500" />
+              <TabButton active={activeTab === 'linkedin'} onClick={() => setActiveTab('linkedin')} icon={<Linkedin className="w-4 h-4" />} label="LinkedIn" color="border-blue-700" />
+              <TabButton active={activeTab === 'tiktok'} onClick={() => setActiveTab('tiktok')} icon={<Video className="w-4 h-4" />} label="TikTok Script" color="border-pink-500" />
+              <TabButton active={activeTab === 'email'} onClick={() => setActiveTab('email')} icon={<Mail className="w-4 h-4" />} label="Newsletter" color="border-yellow-500" />
             </div>
 
-            {/* Área de Conteúdo */}
             <div className="min-h-[400px]">
               {!result && !loading && (
                 <div className="h-full border-2 border-dashed border-gray-800 rounded-xl flex flex-col items-center justify-center text-gray-600 p-12">
@@ -218,7 +240,6 @@ export default function OmniEnginePage() {
   );
 }
 
-// Componente de Botão da Aba
 function TabButton({ active, onClick, icon, label, color }: any) {
   return (
     <button

@@ -20,6 +20,10 @@ import {
   Shield,
   Lightbulb,
   FolderKanban,
+  Target,
+  GraduationCap,
+  Activity,
+  Briefcase,
   Layers
 } from 'lucide-react'
 
@@ -58,6 +62,82 @@ export const slugify = (value: string): string => {
 const automationsRaw = [
 
   {
+    id: 203, // Série 200 (Premium)
+    name: "Ironclad Contract AI",
+    description: "Generate bulletproof freelance contracts and NDAs in seconds. Save thousands on legal fees.",
+    category: "Business",
+    icon: FileText, // Importe FileText do lucide-react
+    rating: 5.0,
+    users: "Premium Only", 
+    duration: "Instant",
+    difficulty: "Fácil",
+    tags: ["Legal", "Contracts", "Freelance", "Business"],
+    price: "Premium",
+    videoUrl: "", 
+    automationUrl: "/automacoes-pro/contract-generator",
+    thumbnail: "/image/contract-thumb.png", // Crie thumb branca/cinza elegante
+    isPremiumExternal: false, 
+    features: ["Service Agreements", "Instant PDF Ready", "Legal Protection"]
+  },
+
+  {
+    id: 204, 
+    name: "Digital Course Architect",
+    description: "Launch your online course fast. Generates high-converting curriculum, lesson plans, and titles instantly.",
+    category: "Business",
+    icon: GraduationCap, // Importe GraduationCap do lucide-react
+    rating: 5.0,
+    users: "Premium Only", 
+    duration: "Instant",
+    difficulty: "Avançado",
+    tags: ["Education", "Passive Income", "Course Creator", "AI"],
+    price: "Premium",
+    videoUrl: "", 
+    automationUrl: "/automacoes-pro/course-architect",
+    thumbnail: "/image/course-thumb.png", // Crie uma thumb roxa
+    isPremiumExternal: false, 
+    features: ["Full Curriculum", "Sales Titles", "Bonus Ideas"]
+  },
+
+  {
+    id: 205, 
+    name: "News Sentiment Oracle",
+    description: "Predict market moves before they happen. AI analyzes news and tweets to detect Bullish or Bearish sentiment instantly.",
+    category: "Finance",
+    icon: Activity, // Importe Activity do lucide-react
+    rating: 4.9,
+    users: "Premium Only", 
+    duration: "Instant",
+    difficulty: "Médio",
+    tags: ["Crypto", "Stocks", "Trading", "AI Analysis"],
+    price: "Premium",
+    videoUrl: "", 
+    automationUrl: "/automacoes-pro/sentiment-oracle",
+    thumbnail: "/image/oracle-thumb.png", // Crie thumb estilo gráfico/radar
+    isPremiumExternal: false, 
+    features: ["Sentiment Score", "Impact Analysis", "Trend Prediction"]
+  },
+
+  {
+    id: 206, 
+    name: "Resume Fixer AI",
+    description: "Get hired faster. Brutal resume feedback + instant rewrites to beat the ATS bots and impress recruiters.",
+    category: "Career",
+    icon: Briefcase, // Importe Briefcase do lucide-react
+    rating: 4.9,
+    users: "Premium Only", 
+    duration: "Instant",
+    difficulty: "Fácil",
+    tags: ["Job Search", "Resume", "Career", "AI"],
+    price: "Premium",
+    videoUrl: "", 
+    automationUrl: "/automacoes-pro/resume-fixer",
+    thumbnail: "/image/resume-thumb.png",
+    isPremiumExternal: false, 
+    features: ["ATS Optimization", "Brutal Feedback", "Instant Rewrite"]
+  },
+
+  {
   id: 201, // ID da série 200 (Premium)
   name: "Omni-Content Engine",
   description: "Turn 1 idea into 4 weeks of content. Generates Twitter Threads, LinkedIn Posts, TikTok Scripts, and Newsletters instantly.",
@@ -74,6 +154,25 @@ const automationsRaw = [
   thumbnail: "/image/omni-thumb.png",
   isPremiumExternal: false, // É interno
   features: ["4-in-1 Generation", "Tone Control", "Platform Optimization"]
+},
+
+{
+  id: 202, // Série 200 (Premium)
+  name: "Cold Outreach Sniper",
+  description: "Generate high-converting sales emails instantly. Stop guessing what to write and start booking meetings.",
+  category: "Sales",
+  icon: Target, // Importe Target do lucide-react
+  rating: 5.0,
+  users: "Premium Only", 
+  duration: "Instant",
+  difficulty: "Médio",
+  tags: ["Sales", "Email", "B2B", "AI"],
+  price: "Premium",
+  videoUrl: "", 
+  automationUrl: "/automacoes-pro/cold-sniper",
+  thumbnail: "/image/sniper-thumb.png",
+  isPremiumExternal: false, 
+  features: ["3 Strategies", "Subject Line AI", "Persuasion Logic"]
 },
 
 
