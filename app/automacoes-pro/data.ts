@@ -19,7 +19,8 @@ import {
   Calendar,
   Shield,
   Lightbulb,
-  FolderKanban
+  FolderKanban,
+  Layers
 } from 'lucide-react'
 
 export type PriceType = 'Grátis' | 'Premium' | 'Enterprise'
@@ -55,6 +56,26 @@ export const slugify = (value: string): string => {
 }
 
 const automationsRaw = [
+
+  {
+  id: 201, // ID da série 200 (Premium)
+  name: "Omni-Content Engine",
+  description: "Turn 1 idea into 4 weeks of content. Generates Twitter Threads, LinkedIn Posts, TikTok Scripts, and Newsletters instantly.",
+  category: "Marketing",
+  icon: Layers, // Importe Layers do lucide-react
+  rating: 5.0,
+  users: "Premium Only", 
+  duration: "Multi-Agent",
+  difficulty: "Avançado",
+  tags: ["AI", "Content", "Productivity", "Business"],
+  price: "Premium", // <--- AQUI É PAGO
+  videoUrl: "", 
+  automationUrl: "/automacoes-pro/omni-engine",
+  thumbnail: "/image/omni-thumb.png",
+  isPremiumExternal: false, // É interno
+  features: ["4-in-1 Generation", "Tone Control", "Platform Optimization"]
+},
+
 
 {
   id: 2,
