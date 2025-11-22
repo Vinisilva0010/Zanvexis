@@ -109,61 +109,76 @@
   }
 }
 
-/* --- TRADUTOR FINAL (FORÇA BRUTA) --- */
+/* --- TRADUTOR ZANVEXIS: VERSÃO FINAL (GLASS & CLEAN) --- */
 
-.skiptranslate > iframe { display: none !important; }
+/* 1. BLOQUEADOR DE LIXO DO GOOGLE (Essencial) */
+/* Esconde barra superior, popups de sugestão, tooltips e logo */
+.skiptranslate > iframe, 
+.goog-te-banner-frame, 
+.goog-te-balloon-frame, 
+#goog-gt-tt, 
+.goog-te-gadget-icon { 
+  display: none !important; 
+}
+
+/* Garante que o site não desça por causa da barra do Google */
 body { top: 0px !important; }
 
-/* O CONTAINER */
+/* 2. CONTAINER PRINCIPAL (Onde fica o botão e o X) */
+/* Não mexa aqui, o posicionamento é feito no React agora */
+
+/* 3. ESTILO DO BOTÃO DO GOOGLE (A Pílula) */
 #google_translate_element .goog-te-gadget-simple {
-  background-color: #000000 !important; /* Preto Sólido */
-  border: 1px solid #06b6d4 !important; /* Borda Neon */
-  border-radius: 8px !important; /* Borda mais quadrada, estilo botão */
-  padding: 10px 15px !important;
+  background-color: rgba(10, 10, 15, 0.6) !important; /* Fundo Escuro Translúcido */
+  backdrop-filter: blur(12px) !important; /* Efeito de Vidro Fosco */
+  -webkit-backdrop-filter: blur(12px) !important;
   
+  border: 1px solid rgba(6, 182, 212, 0.5) !important; /* Borda Ciano Neon */
+  border-radius: 12px !important; /* Cantos arredondados suaves */
+  
+  padding: 8px 12px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  gap: 8px !important;
   
-  /* Garante tamanho mínimo para não sumir */
-  min-width: 100px !important;
   min-height: 40px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important; /* Sombra para destacar */
+  transition: all 0.3s ease;
 }
 
-/* O SEGREDO: O SELETOR UNIVERSAL (*) */
-/* Isso diz: "Qualquer coisa dentro desse botão FICA BRANCA" */
+/* 4. FORÇA O TEXTO A SER BRANCO E BONITO */
 #google_translate_element .goog-te-gadget-simple * {
   color: #ffffff !important;
-  font-family: 'Rajdhani', sans-serif !important;
-  font-weight: 700 !important;
+  font-family: 'Rajdhani', sans-serif !important; /* Sua fonte */
+  font-weight: 600 !important;
   font-size: 14px !important;
   text-transform: uppercase !important;
   text-decoration: none !important;
-  background-color: transparent !important; /* Remove fundos estranhos */
+  background: transparent !important;
   border: none !important;
 }
 
-/* Esconde ícones e barras do Google */
-.goog-te-gadget-icon,
-.goog-te-menu-value span:nth-child(2),
-.goog-te-menu-value span:nth-child(3) {
+/* 5. LIMPEZA INTERNA (Remove barras | e ícones extras) */
+#google_translate_element .goog-te-menu-value span:nth-child(2),
+#google_translate_element .goog-te-menu-value span:nth-child(3) {
   display: none !important;
 }
 
-/* Garante que a seta apareça (pintando ela de Ciano) */
+/* 6. A SETINHA (Personalizada) */
 #google_translate_element .goog-te-menu-value span:last-child {
   display: inline-block !important;
-  color: #06b6d4 !important; 
-  margin-left: 8px !important;
-  transform: scale(1.2); /* Aumenta a setinha */
+  color: #06b6d4 !important; /* Ciano */
+  margin-left: 6px !important;
+  transform: scale(0.9);
 }
 
-/* Hover */
+/* Efeito ao passar o mouse */
 #google_translate_element .goog-te-gadget-simple:hover {
-  box-shadow: 0 0 15px rgba(6, 182, 212, 0.5) !important;
-  border-color: #fff !important;
+  background-color: rgba(6, 182, 212, 0.15) !important;
+  border-color: #06b6d4 !important;
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.3) !important;
 }
-
 @keyframes glitch {
   0%, 100% { transform: translate(0); }
   20% { transform: translate(-2px, 2px); }

@@ -64,7 +64,7 @@ export default function ColdSniperPage() {
       <div className="max-w-6xl mx-auto">
         
         {/* Header Tático */}
-        <header className="mb-12 border-b border-green-900/30 pb-6 flex items-center gap-4">
+        <header className="mb-10 border-b border-green-900/30 pb-6 flex items-center gap-4">
           <div className="bg-green-900/20 p-3 rounded-lg border border-green-500/20">
             <Crosshair className="w-8 h-8 text-green-500" />
           </div>
