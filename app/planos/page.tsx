@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import CheckoutButton from '@/app/components/CheckoutButton'
 import { 
   Check, 
   Crown, 
@@ -203,23 +202,15 @@ export default function PlanosPage() {
                 </div>
                 {!plan.soon &&
                   (plan.name === 'Professional' ? (
-                    professionalPriceId ? (
-                      <CheckoutButton
-                        priceId={professionalPriceId}
-                        planName="Professional"
-                        onSuccess={() => handlePaymentSuccess("Professional")}
-                        className="w-full py-4 px-6 rounded-lg font-tech font-bold transition-all duration-300 cyber-button-glow"
-                      >
-                        <span className="flex items-center justify-center space-x-2">
-                          <span>Assinar Professional</span>
-                          <ArrowRight className="h-5 w-5" />
-                        </span>
-                      </CheckoutButton>
-                    ) : (
-                      <div className="w-full py-4 px-6 rounded-lg font-tech font-bold border border-cyber-pink/40 text-cyber-pink bg-cyber-pink/5 text-center">
-                        Configuração Stripe indisponível. Contate o suporte.
-                      </div>
-                    )
+                    <a
+                      href="https://buy.stripe.com/28E00l5AC44JbPFgHEasg00"
+                      target="_self"
+                      rel="noopener noreferrer"
+                      className="w-full py-4 px-6 rounded-lg font-tech font-bold transition-all duration-300 cyber-button-glow flex items-center justify-center space-x-2"
+                    >
+                      <span>Assinar Professional</span>
+                      <ArrowRight className="h-5 w-5" />
+                    </a>
                   ) : (
                     <button
                       onClick={() => router.push('/cadastro')}

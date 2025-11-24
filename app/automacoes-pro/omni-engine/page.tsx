@@ -135,7 +135,7 @@ export default function OmniEnginePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white p-6 pb-32 font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-[#080808] text-white p-12 pb-32 font-sans selection:bg-indigo-500 selection:text-white">
       <div className="max-w-5xl mx-auto">
         
         {/* Header */}

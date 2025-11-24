@@ -65,7 +65,7 @@ export default function WhaleWatchPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white p-4 font-mono selection:bg-green-500 selection:text-black pb-32">
+    <div className="min-h-screen bg-[#050505] text-white p-11 font-mono selection:bg-green-500 selection:text-black pb-32">
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
