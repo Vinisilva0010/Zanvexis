@@ -1,10 +1,11 @@
 'use client'
 import ZanvexisChatbot from '@/app/components/Chatbot'
+import FibonacciLoader from '@/app/components/FibonacciLoader';
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { 
   ArrowRight, 
   Zap, 
@@ -23,11 +24,25 @@ import {
 } from 'lucide-react'
 
 export default function Home() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [showContent, setShowContent] = useState(false);
   const [suggestion, setSuggestion] = useState('')
   const [email, setEmail] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState('')
   const [activeVideoModal, setActiveVideoModal] = useState<string | null>(null)
+
+  useEffect(() => {
+    // Define o tempo que o efeito 3D fica na tela (3500ms = 3.5 segundos)
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+      // Aguarda o fade-out terminar para mostrar o conteúdo real
+      setTimeout(() => setShowContent(true), 500); 
+    }, 3500);
+
+    return () => clearTimeout(timer);
+  }, []);
+  
 
   // Configurações dos vídeos
   const videos = {
@@ -99,7 +114,18 @@ export default function Home() {
   {/*################################################################# */}
 
   return (
-    <div className="min-h-screen">
+    // 1. MUDANÇA AQUI: Adicionei relative e bg-black na div principal
+    <div className="min-h-screen relative bg-black">
+
+      {/* 2. NOVO BLOCO: O Carregamento 3D */}
+      <div className={`fixed inset-0 z-[100] transition-opacity duration-1000 ease-in-out ${isLoading ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
+        { (!showContent) && <FibonacciLoader /> }
+      </div>
+
+      {/* 3. NOVO BLOCO: Abertura da div que esconde o site */}
+      <div className={`transition-opacity duration-1000 delay-500 ${isLoading ? 'opacity-0 h-0 overflow-hidden' : 'opacity-100'}`}>
+
+      {/* --- DAQUI PARA BAIXO É O SEU CÓDIGO ORIGINAL (NÃO MUDEI NADA) --- */}
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 overflow-hidden">
         {/* Background Effects */}
@@ -707,7 +733,7 @@ export default function Home() {
           />
         </div>
       )}
-
+        </div>
       <ZanvexisChatbot />
       
     </div>

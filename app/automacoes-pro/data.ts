@@ -24,7 +24,10 @@ import {
   GraduationCap,
   Activity,
   Briefcase,
-  Layers
+  Layers,
+  Search,
+  BarChart4,
+  Coins
 } from 'lucide-react'
 
 export type PriceType = 'Grátis' | 'Premium' | 'Enterprise'
@@ -62,7 +65,7 @@ export const slugify = (value: string): string => {
 const automationsRaw = [
 
   {
-    id: 203, // Série 200 (Premium)
+    id: 1, // Série 200 (Premium)
     name: "Ironclad Contract AI",
     description: "Generate bulletproof freelance contracts and NDAs in seconds. Save thousands on legal fees.",
     category: "Business",
@@ -81,7 +84,7 @@ const automationsRaw = [
   },
 
   {
-    id: 204, 
+    id: 2, 
     name: "Digital Course Architect",
     description: "Launch your online course fast. Generates high-converting curriculum, lesson plans, and titles instantly.",
     category: "Business",
@@ -100,7 +103,7 @@ const automationsRaw = [
   },
 
   {
-    id: 205, 
+    id: 3, 
     name: "News Sentiment Oracle",
     description: "Predict market moves before they happen. AI analyzes news and tweets to detect Bullish or Bearish sentiment instantly.",
     category: "Finance",
@@ -119,7 +122,7 @@ const automationsRaw = [
   },
 
   {
-    id: 206, 
+    id: 4, 
     name: "Resume Fixer AI",
     description: "Get hired faster. Brutal resume feedback + instant rewrites to beat the ATS bots and impress recruiters.",
     category: "Career",
@@ -138,7 +141,7 @@ const automationsRaw = [
   },
 
   {
-  id: 201, // ID da série 200 (Premium)
+  id: 5, // ID da série 200 (Premium)
   name: "Omni-Content Engine",
   description: "Turn 1 idea into 4 weeks of content. Generates Twitter Threads, LinkedIn Posts, TikTok Scripts, and Newsletters instantly.",
   category: "Marketing",
@@ -157,7 +160,7 @@ const automationsRaw = [
 },
 
 {
-  id: 202, // Série 200 (Premium)
+  id: 6, // Série 200 (Premium)
   name: "Cold Outreach Sniper",
   description: "Generate high-converting sales emails instantly. Stop guessing what to write and start booking meetings.",
   category: "Sales",
@@ -176,8 +179,101 @@ const automationsRaw = [
 },
 
 
+
 {
-  id: 2,
+  id:8,
+  name: "SEO Content Scanner",
+  description: "Reverse engineer any text to find the most valuable keywords. Instant density analysis for SEO optimization.",
+  category: "Marketing",
+  icon: Search, // ou BarChart
+  rating: 4.8,
+  users: "Premium Only",
+  duration: "Instant",
+  difficulty: "Easy",
+  tags: ["Marketing", "SEO", "Content", "Analytics"],
+  price: "Premium",
+  videoUrl: "",
+  automationUrl: "/automacoes-pro/seo-scanner",
+  thumbnail: "/image/seo-thumb.png", // Imagem genérica se tiver
+  isPremiumExternal: false,
+  features: ["Keyword Density", "Competitor Analysis", "Stop-word Filter"]
+},
+{
+  id: 9,
+  name: "LTV/CAC Growth Calculator",
+  description: "The most important metric for any startup. Visualize your break-even point and unit economics health instantly.",
+  category: "Business",
+  icon: Calculator, // Importar Calculator do lucide-react
+  rating: 5.0,
+  users: "Premium Only",
+  duration: "Real-time",
+  difficulty: "Intermediate",
+  tags: ["Startup", "Finance", "Growth", "Metrics"],
+  price: "Premium",
+  videoUrl: "",
+  automationUrl: "/automacoes-pro/ltv-calculator",
+  thumbnail: "/image/ltv-thumb.png",
+  isPremiumExternal: false,
+  features: ["LTV Calculation", "Break-even Chart", "Health Check"]
+},
+
+{
+  id: 40,
+  name: "80/20 Pareto Optimizer",
+  description: "The ultimate efficiency tool. Automatically calculate the Pareto Principle to find the top 20% of products or tasks driving revenue.",
+  category: "Business",
+  icon: BarChart4, // Importar BarChart4 do lucide-react
+  rating: 4.9,
+  users: "Premium Only",
+  duration: "Instant",
+  difficulty: "Easy",
+  tags: ["Productivity", "Management", "Analytics"],
+  price: "Premium",
+  videoUrl: "",
+  automationUrl: "/automacoes-pro/pareto-analyzer",
+  thumbnail: "/image/pareto-thumb.png",
+  isPremiumExternal: false,
+  features: ["Composed Chart", "Efficiency Ranking", "Auto-Calculation"]
+},
+{
+  id: 41,
+  name: "Capital Growth AI",
+  description: "Visualize the 'Hockey Stick' growth of your company's treasury using our advanced compound interest engine.",
+  category: "Finance",
+  icon: Coins, // Importar Coins do lucide-react
+  rating: 5.0,
+  users: "Premium Only",
+  duration: "Real-time",
+  difficulty: "Easy",
+  tags: ["Finance", "Investment", "Planning"],
+  price: "Premium",
+  videoUrl: "",
+  automationUrl: "/automacoes-pro/growth-simulator",
+  thumbnail: "/image/growth-thumb.png",
+  isPremiumExternal: false,
+  features: ["Exponential Chart", "Wealth Forecasting", "Treasury Mgmt"]
+},
+{
+  id: 7, // Use um ID novo
+  name: "Revenue Predictor AI",
+  description: "Forecast your company's future revenue using Linear Regression machine learning models based on your historical data.",
+  category: "Business",
+  icon: TrendingUp, // Importe TrendingUp do lucide-react
+  rating: 5.0,
+  users: "Premium Only",
+  duration: "Real-time",
+  difficulty: "Easy",
+  tags: ["Finance", "Projections", "AI", "Business"],
+  price: "Premium",
+  videoUrl: "",
+  automationUrl: "/automacoes-pro/revenue-predictor", 
+  thumbnail: "/image/revenue-thumb.png", 
+  isPremiumExternal: false,
+  features: ["Linear Regression", "Visual Projections", "Instant Calculation"]
+},
+
+{
+  id: 10,
   name: "Painel de Ativos Financeiros",
   description: "Gerencie seus investimentos em tempo real! Adicione ativos financeiros por código, valide com IA e acompanhe seu portfólio com análises visuais poderosas.",
   category: "Financeiro",
@@ -198,7 +294,7 @@ const automationsRaw = [
 
 
 {
-  id: 4,
+  id: 11,
   name: "Calculadora de Valuation Simplificada",
   description: "Calcule o preço justo de ações com precisão! Analise FCL, taxas de crescimento e desconto, aplique margem de segurança e visualize resultados em dashboard interativo com IA.",
   category: "Financeiro",
@@ -215,7 +311,7 @@ const automationsRaw = [
   isPremiumExternal: true,
 },
 {
-  id: 6,
+  id: 12,
   name: "Zanvexis Portfolio Tracker",
   description: "Acompanhe seu portfólio de ações em tempo real! Adicione ativos manualmente, visualize lucros/prejuízos, analise preços atualizados automaticamente via IA e organize sua carteira com tabelas interativas.",
   category: "Financeiro",
@@ -233,7 +329,7 @@ const automationsRaw = [
 },
 
 {
-  id: 7,
+  id: 13,
   name: "Calculadora de Lucro Zanvexis",
   description: "Calcule seus lucros com precisão! Insira preços, custos de produto, envio, taxas da plataforma e marketing. Visualize margem de lucro e lucro bruto em tempo real com interface intuitiva.",
   category: "Financeiro",
@@ -251,7 +347,7 @@ const automationsRaw = [
 },
 
 {
-  id: 8,
+  id: 14,
   name: "Central do Comprador Zanvexis",
   description: "Organize seus fornecedores em um só lugar! Cadastre, pesquise, edite e gerencie informações de contato, produtos e empresas com interface intuitiva e busca rápida.",
   category: "Gestão",
@@ -271,7 +367,7 @@ const automationsRaw = [
 
 
 {
-  id: 5,
+  id: 15,
   name: "Visão de Investimento Zanvexis",
   description: "Projete seu futuro financeiro! Simule investimentos com aportes mensais, visualize gráficos interativos de crescimento e calcule juros compostos ao longo de até 40 anos.",
   category: "Financeiro",
@@ -289,7 +385,7 @@ const automationsRaw = [
 },
 
 {
-  id: 9,
+  id: 16,
   name: "Zanvexis Data Wrangler",
   description: "Limpe e organize seus dados CSV com facilidade! Remova duplicatas, padronize textos, preencha valores vazios, localize e substitua dados com histórico completo de ações.",
   category: "Análise",
@@ -307,7 +403,7 @@ const automationsRaw = [
 },
 
 {
-  id: 10,
+  id: 17,
   name: "Gerador de Dados Simulados Zanvexis",
   description: "Crie conjuntos de dados sintéticos personalizados com IA! Defina esquemas, configure tipos de dados, visualize resultados e exporte em CSV ou JSON com sugestões inteligentes.",
   category: "Análise",
@@ -325,7 +421,7 @@ const automationsRaw = [
 },
 
 {
-  id: 11,
+  id: 18,
   name: "Zanvexis Chart Builder",
   description: "Transforme dados em gráficos visuais em segundos! Faça upload de CSV via drag-and-drop, selecione colunas, escolha entre gráficos de barra, linha ou pizza e visualize instantaneamente.",
   category: "Análise",
@@ -343,7 +439,7 @@ const automationsRaw = [
 },
 
 {
-  id: 12,
+  id: 19,
   name: "Visualizador de Correlação",
   description: "Descubra relações entre variáveis! Faça upload de CSV, selecione duas colunas, calcule coeficientes de correlação e visualize gráficos de dispersão com interpretação automática.",
   category: "Análise",
@@ -361,7 +457,7 @@ const automationsRaw = [
 },
 
 {
-  id: 13,
+  id: 20,
   name: "Segmentador de Dados Zanvexis",
   description: "Agrupe e analise dados com IA! Faça upload via drag-and-drop, selecione colunas para agrupamento e cálculo (soma, média, contagem), visualize em gráficos e receba insights inteligentes.",
   category: "Análise",
@@ -379,7 +475,7 @@ const automationsRaw = [
 },
 
 {
-  id: 14,
+  id: 21,
   name: "Analisador de Regressão",
   description: "Análise estatística avançada em segundos! Faça upload de CSV, calcule regressão linear, visualize gráficos de dispersão com linha de regressão, preveja valores e interprete R² automaticamente.",
   category: "Análise",
@@ -397,7 +493,7 @@ const automationsRaw = [
 },
 
 {
-  id: 15,
+  id: 22,
   name: "Analisador de Frequência de Palavras Zanvexis",
   description: "Analise textos em profundidade! Faça upload de arquivos, selecione colunas de texto, visualize nuvens de palavras interativas e descubra os 20 termos mais frequentes com tabelas detalhadas.",
   category: "Análise",
@@ -415,7 +511,7 @@ const automationsRaw = [
 },
 
 {
-  id: 16,
+  id: 23,
   name: "Zanvexis CSV Diff",
   description: "Compare arquivos CSV com precisão! Faça upload de dois arquivos via drag-and-drop, selecione coluna-chave e visualize diferenças, linhas modificadas, adicionadas e removidas em tabelas detalhadas.",
   category: "Análise",
@@ -433,7 +529,7 @@ const automationsRaw = [
 },
 
 {
-  id: 17,
+  id: 24,
   name: "Painel de Controle Automotivo Zanvexis",
   description: "Crie dashboards automáticos em segundos! Faça upload de CSV e gere painéis completos com KPIs, gráficos inteligentes e visualizações personalizadas. Baixe o resultado pronto para usar.",
   category: "Análise",
@@ -451,7 +547,7 @@ const automationsRaw = [
 },
 
 {
-  id: 18,
+  id: 25,
   name: "Zanvexis Checklist",
   description: "Crie e gerencie listas de verificação de expedição com facilidade! Adicione, edite, marque como concluído, exporte em CSV/PDF e personalize suas checklist de acordo com sua rotina.",
   category: "Produtividade",
@@ -469,7 +565,7 @@ const automationsRaw = [
 },
 
 {
-  id: 19,
+  id: 26,
   name: "Controle de Estoque Local",
   description: "Gerencie seu inventário com facilidade! Controle produtos, quantidades, valores e movimentações em tempo real com painel intuitivo e armazenamento local seguro.",
   category: "Gestão",
@@ -487,7 +583,7 @@ const automationsRaw = [
 },
 
 {
-  id: 20,
+  id: 27,
   name: "Gerador de Holerite Digital",
   description: "Crie e personalize holerites profissionais em segundos! Insira dados, gere comprovantes seguros e faça o download direto do navegador, com total praticidade.",
   category: "RH",
@@ -505,7 +601,7 @@ const automationsRaw = [
 },
 
 {
-  id: 21,
+  id: 28,
   name: "Zanvexis Ponto Online",
   description: "Registre pontos dos colaboradores de forma digital! Cadastre nome, matrícula, departamento e assinatura opcional. Gere históricos automáticos com praticidade e segurança.",
   category: "RH",
@@ -523,7 +619,7 @@ const automationsRaw = [
 },
 
 {
-  id: 22,
+  id: 29,
   name: "Zanvexis Calculadora",
   description: "Calcule férias, horas extras e gere relatórios rapidamente! Obtenha estimativas precisas de valores proporcionais, extras e exporte resultados de forma simples e intuitiva.",
   category: "RH",
@@ -541,7 +637,7 @@ const automationsRaw = [
 },
 
 {
-  id: 23,
+  id: 30,
   name: "Zanvexis Gestor de OS",
   description: "Gerencie ordens de serviço com agilidade! Crie, filtre, acompanhe status em tempo real e gere relatórios em PDF/CSV. Armazenamento seguro e gestão completa no navegador.",
   category: "Gestão",
@@ -559,7 +655,7 @@ const automationsRaw = [
 },
 
 {
-  id: 24,
+  id: 31,
   name: "Zanvexis Cronômetro de Produção",
   description: "Meça e acompanhe os tempos da produção! Inicie cronômetros por categoria (Usinagem, Montagem, Acabamento, Inspeção), registre históricos e visualize tudo em um painel dedicado.",
   category: "Gestão",
@@ -577,7 +673,7 @@ const automationsRaw = [
 },
 
 {
-  id: 25,
+  id: 32,
   name: "Relatório Diário de Produção Zanvexis",
   description: "Registre e acompanhe a produção diária em segundos! Calcule eficiência, armazene histórico e gere relatórios automáticos de maneira fácil e rápida para sua equipe.",
   category: "Gestão",
@@ -595,7 +691,7 @@ const automationsRaw = [
 },
 
 {
-  id: 26,
+  id: 33,
   name: "Zanvexis Calculadora de Materiais e Medidas",
   description: "Calcule área, volume, converta unidades e estime materiais com precisão! Ferramentas para engenharia: metros, kg, litros, concreto, aço e madeira, tudo num painel prático com histórico de cálculos.",
   category: "Engenharia",
@@ -613,7 +709,7 @@ const automationsRaw = [
 },
 
 {
-  id: 27,
+  id: 34,
   name: "Gerenciador de Especificações Técnicas Zanvexis",
   description: "Organize e acesse toda sua documentação técnica facilmente! Faça upload, categorize especs por materiais, equipamentos, normas e procedimentos, e filtre por categorias no painel intuitivo.",
   category: "Engenharia",
@@ -631,7 +727,7 @@ const automationsRaw = [
 },
 
 {
-  id: 28,
+  id: 35,
   name: "Agenda Compartilhada de Zanvexis",
   description: "Gerencie tarefas em equipe com uma agenda compartilhada! Crie, filtre por status e prioridade, importe/exporte em JSON, CSV e PDF, e compartilhe tarefas facilmente em um painel colaborativo.",
   category: "Produtividade",
@@ -650,7 +746,7 @@ const automationsRaw = [
 
 
 {
-  id: 3,
+  id: 36,
   name: "IA Hub Zanvexis",
   description: "Organize todas as suas ferramentas de IA em um só lugar! Categorize por tipo (código, texto, imagem), adicione URLs e descrições personalizadas para acessar rapidamente.",
   category: "Produtividade",
@@ -667,7 +763,7 @@ const automationsRaw = [
   isPremiumExternal: true,
 },
   {
-    id: 1,
+    id: 37,
     name: "Analytics Pro",
     description: "Transforme suas planilhas Excel em análises poderosas com visualizações modernas e insights automáticos.",
     category: "Análise",
@@ -691,7 +787,7 @@ const automationsRaw = [
     ]
   },
  {
-    id: 12,
+    id: 38,
     name: "Organizador de Projetos Pro",
     description: "Gerencie projetos complexos com quadros Kanban, timeline inteligente e colaboração em tempo real com sua equipe.",
     category: "Gestão",
@@ -707,21 +803,12 @@ const automationsRaw = [
     thumbnail: "/image/autorganiza.png",
     isPremiumExternal: true,
     features: [
-      "📋 Quadros Kanban personalizáveis",
-      "📅 Timeline inteligente de projetos",
-      "👥 Colaboração em tempo real",
-      "📊 Relatórios de progresso automáticos",
-      "⏰ Gestão avançada de prazos",
-      "🎯 Definição e tracking de metas",
-      "🔔 Notificações inteligentes",
-      "📈 Analytics de produtividade da equipe",
-      "🌓 Modo escuro incluído",
-      "💾 Backup automático de dados"
+     
     ]
   }, 
 
    {
-    id: 11,
+    id: 39,
     name: "Anotador de Ideias Pro",
     description: "Capture, organize e desenvolva suas ideias criativas com sistema inteligente de categorização e lembretes automáticos.",
     category: "Produtividade",
@@ -737,14 +824,7 @@ const automationsRaw = [
     thumbnail: "/image/image6.png",
     isPremiumExternal: true,
     features: [
-      "💡 Captura rápida de ideias",
-      "🏷️ Categorização automática inteligente",
-      "🔔 Lembretes para desenvolver ideias",
-      "🔍 Busca avançada por palavras-chave",
-      "📊 Dashboard de produtividade criativa",
-      "💾 Backup automático na nuvem",
-      "🎨 Interface minimalista e intuitiva",
-      "📱 Sincronização entre dispositivos"
+      
     ]
   },
 
