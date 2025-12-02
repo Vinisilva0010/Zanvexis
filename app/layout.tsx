@@ -10,8 +10,8 @@ import GoogleTranslateFix from '@/app/components/GoogleTranslateFix';
 export const metadata: Metadata = {
   title: 'Zanvexis | Desenvolvimento Web, Apps e Automação Digital',
   description: 'A Zanvexis cria apps, automações e soluções digitais para empresas e empreendedores. Transforme suas ideias em produtos com tecnologia de ponta!',
-  keywords: ['zanvexis', 'desenvolvimento web', 'apps', 'automação', 'PWA', 'soluções digitais', 'inteligência artificial', 'tecnologia', 'Vinicius Pontual'],
-  authors: [{ name: 'Vinicius Pontual' }],
+  keywords: ['zanvexis', 'desenvolvimento web', 'apps', 'automação', 'PWA', 'soluções digitais', 'inteligência artificial', 'tecnologia'],
+  authors: [{ name: 'zanvexis' }],
   openGraph: {
     title: 'Zanvexis | Desenvolvimento Web, Apps e Automação Digital',
     description: 'Empresa focada em criar apps e automações para negócios digitais.',

@@ -267,7 +267,7 @@ const automationsRaw = [
   price: "Premium",
   videoUrl: "",
   automationUrl: "/automacoes-pro/revenue-predictor", 
-  thumbnail: "/image/revenue-thumb.png", 
+  thumbnail: "/image/revenue-thumb1.png", 
   isPremiumExternal: false,
   features: ["Linear Regression", "Visual Projections", "Instant Calculation"]
 },
