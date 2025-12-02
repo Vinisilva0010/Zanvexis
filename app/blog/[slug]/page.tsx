@@ -3,14 +3,13 @@ import path from 'path';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
-import { getPostData } from '@/src/lib/blog'; // Ajuste o import
-import { LtvCalculator } from '@/src/components/tools/LtvCalculator'; // Importe suas ferramentas AQUI
+import { getPostData } from '@/src/lib/blog';
+import { LtvCalculator } from '@/src/components/tools/LtvCalculator';
 import { RevenuePredictor } from '@/src/components/tools/RevenuePredictor';
 import { SeoAnalyzer } from '@/src/components/tools/SeoAnalyzer';
 import { GrowthSimulator } from '@/src/components/tools/GrowthSimulator';
 import { ParetoAnalyzer } from '@/src/components/tools/ParetoAnalyzer';
 
-// 1. Mapeie os componentes que você quer usar nos posts
 const components = {
   LtvCalculator,
   RevenuePredictor,

@@ -208,8 +208,8 @@ export default function PlanosPage() {
                       rel="noopener noreferrer"
                       className="w-full py-4 px-6 rounded-lg font-tech font-bold transition-all duration-300 cyber-button-glow flex items-center justify-center space-x-2"
                     >
-                      <span>Assinar Professional</span>
-                      <ArrowRight className="h-5 w-5" />
+                        <span>Assinar Professional</span>
+                        <ArrowRight className="h-5 w-5" />
                     </a>
                   ) : (
                     <button
