@@ -2,21 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
-import { MDXRemote } from 'next-mdx-remote/rsc';
 import { getPostData } from '@/src/lib/blog';
-import { LtvCalculator } from '@/src/components/tools/LtvCalculator';
-import { RevenuePredictor } from '@/src/components/tools/RevenuePredictor';
-import { SeoAnalyzer } from '@/src/components/tools/SeoAnalyzer';
-import { GrowthSimulator } from '@/src/components/tools/GrowthSimulator';
-import { ParetoAnalyzer } from '@/src/components/tools/ParetoAnalyzer';
-
-const components = {
-  LtvCalculator,
-  RevenuePredictor,
-  SeoAnalyzer,
-  GrowthSimulator,
-  ParetoAnalyzer,
-};
+import MDXContent from './MDXContent';
 
 export async function generateStaticParams() {
   const postsDirectory = path.join(process.cwd(), 'content/posts');
@@ -27,8 +14,8 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function Post({ params }: { params: { slug: string } }) {
-  const postData = getPostData(params.slug);
+export default async function Post({ params }: { params: { slug: string } }) {
+  const postData = await getPostData(params.slug);
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -51,7 +38,7 @@ export default function Post({ params }: { params: { slug: string } }) {
 
         {/* Conteúdo do Post com MDX */}
         <article className="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-a:text-cyan-400 prose-strong:text-white">
-          <MDXRemote source={postData.content} components={components} />
+          <MDXContent serializedContent={postData.serializedContent} />
         </article>
       </div>
     </div>

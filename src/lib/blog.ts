@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { serialize } from 'next-mdx-remote/serialize';
 
 const postsDirectory = path.join(process.cwd(), 'content/posts');
 
@@ -40,14 +41,20 @@ export function getSortedPostsData() {
 }
 
 // 2. Aplicamos a tipagem no retorno dessa função também
-export function getPostData(id: string): PostData {
+export async function getPostData(id: string): Promise<PostData & { serializedContent: any }> {
   const fullPath = path.join(postsDirectory, `${id}.mdx`);
   const fileContents = fs.readFileSync(fullPath, 'utf8');
   const matterResult = matter(fileContents);
 
+  // Serializa o conteúdo MDX para uso com Client Components
+  const serializedContent = await serialize(matterResult.content, {
+    parseFrontmatter: false,
+  });
+
   return {
     id,
     content: matterResult.content,
+    serializedContent,
     ...(matterResult.data as { title: string; date: string; description: string; image: string; author: string }),
   };
 }
