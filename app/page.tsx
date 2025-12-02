@@ -1,9 +1,10 @@
 'use client'
 import ZanvexisChatbot from '@/app/components/Chatbot'
 import FibonacciLoader from '@/app/components/FibonacciLoader';
-
+import Link from 'next/link';
+import { BookOpen } from 'lucide-react';
 import { motion } from 'framer-motion'
-import Link from 'next/link'
+
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { 
@@ -204,7 +205,18 @@ export default function Home() {
                 </div>
               </button>
               {/* --- FIM DO BOTÃO TIPO CARD COM IMAGEM --- */}
-
+              <Link 
+  href="/blog"
+  className="group relative inline-flex items-center gap-3 px-8 py-4 bg-gray-900 border border-cyan-500/30 rounded-full overflow-hidden transition-all hover:border-cyan-400 hover:shadow-[0_0_30px_-5px_rgba(34,211,238,0.4)]"
+>
+  {/* Efeito de fundo ao passar o mouse */}
+  <div className="absolute inset-0 bg-cyan-500/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+  
+  <BookOpen className="w-5 h-5 text-cyan-400 group-hover:text-white transition-colors relative z-10" />
+  <span className="font-bold text-white relative z-10">
+    Acessar Blog & Insights
+  </span>
+</Link>
             </motion.div>
 
             {/* Stats */}
@@ -284,10 +296,28 @@ export default function Home() {
         <p className="text-lg text-gray-300 font-tech max-w-2xl mx-auto">
           Descubra como nossas automações inteligentes podem transformar seu negócio em minutos.
         </p>
+        <Link 
+  href="/blog"
+  className="group relative inline-flex items-center gap-3 px-8 py-4 bg-gray-900 border border-cyan-900/50 rounded-full overflow-hidden transition-all hover:border-cyan-400 hover:shadow-[0_0_30px_-5px_rgba(34,211,238,0.4)]"
+>
+  {/* Efeito de fundo ao passar o mouse */}
+  <div className="absolute inset-0 bg-cyan-500/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+  
+  <BookOpen className="w-5 h-5 text-cyan-400 group-hover:text-white transition-colors relative z-50" />
+  <span className="font-bold text-white relative z-50">
+    Acessar Blog & Insights
+  </span>
+</Link>
       </div>
+      
     </motion.div>
+    
   </div>
+
+  
 </section>
+
+
 
 
       
