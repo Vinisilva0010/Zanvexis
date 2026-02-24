@@ -1,10 +1,15 @@
 "use client";
 
-import { RevenuePredictor } from '@/src/components/tools/RevenuePredictor'; // Ajuste o caminho se necessário
+import dynamic from 'next/dynamic';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
-// O erro estava aqui: Faltava o "export default function"
+// Blindagem SSR
+const RevenuePredictor = dynamic(
+  () => import('@/src/components/tools/RevenuePredictor').then(mod => mod.RevenuePredictor),
+  { ssr: false }
+);
+
 export default function RevenuePredictorPage() {
   return (
     <div className="min-h-screen bg-black p-6 md:p-12">
@@ -17,7 +22,7 @@ export default function RevenuePredictorPage() {
           Revenue <span className="text-cyan-400">Predictor AI</span>
         </h1>
         <p className="text-gray-400">
-          Use our linear regression algorithm to forecast your company s growth based on recent performance.
+          Use our linear regression algorithm to forecast your company's growth based on recent performance.
         </p>
       </div>
 

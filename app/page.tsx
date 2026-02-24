@@ -83,8 +83,8 @@ export default function Home() {
   }
 
   const stats = [
-    { value: "10M+", label: "Automações" },
-    { value: "50K+", label: "Empresas" },
+    { value: "30+", label: "Automações" },
+    { value: "50+", label: "Empresas" },
     { value: "99.9%", label: "Uptime" },
     { value: "24/7", label: "Suporte" }
   ]
@@ -283,6 +283,45 @@ export default function Home() {
                  <div className="absolute top-4 left-4 bg-red-500 text-white font-black border-4 border-black px-4 py-2 transform -rotate-12 text-xl">PLAY</div>
               </button>
             </div>
+          </div>
+        </section>
+
+        {/* --- BLOG SECTION (Hacker/Chaos) --- */}
+        <section className="py-24 border-b-8 border-black relative overflow-hidden">
+          {/* Fundo de Imagem Brutal */}
+          <div className="absolute inset-0 z-0">
+            <img 
+              src="/image/blog-bg.png" 
+              alt="Zanvexis Blog" 
+              className="w-full h-full object-cover" 
+            />
+            {/* Filtro roxo escuro para dar um clima cyberpunk e leitura ao texto */}
+            <div className="absolute inset-0 bg-purple-900/60 mix-blend-multiply"></div>
+            <div className="absolute inset-0 bg-black/70"></div>
+          </div>
+
+          <div className="container mx-auto px-4 relative z-10 flex flex-col items-center text-center">
+            {/* Título Brutalista */}
+            <div className="bg-yellow-400 border-4 sm:border-8 border-black p-4 sm:p-6 shadow-[8px_8px_0px_#000] transform -rotate-2 mb-8">
+              <h2 className={`text-5xl sm:text-7xl text-black ${titleFont.className}`}>
+                CONHECIMENTO É <span className="text-white drop-shadow-[4px_4px_0px_#000]">PODER</span>
+              </h2>
+            </div>
+            
+            {/* Descrição */}
+            <p className={`text-2xl sm:text-3xl text-white max-w-3xl mb-12 bg-black/60 p-4 border-l-8 border-cyan-400 ${handFont.className}`}>
+              Artigos brutos sobre automação, IA, Web3 e os bastidores do código. 
+              Leia se tiver coragem de sair da Matrix.
+            </p>
+
+            {/* Botão Gigante */}
+            <Link 
+              href="/blog" 
+              className={`inline-flex items-center gap-4 px-8 sm:px-12 py-4 sm:py-6 bg-cyan-400 hover:bg-cyan-300 active:bg-cyan-500 text-black border-4 sm:border-8 border-black shadow-[10px_10px_0px_#000] hover:translate-y-1 hover:shadow-[6px_6px_0px_#000] active:translate-y-3 active:shadow-none transition-all text-2xl sm:text-4xl ${titleFont.className} transform rotate-1`}
+            >
+              <BookOpen size={40} className="stroke-[3]" />
+              ACESSAR O BLOG
+            </Link>
           </div>
         </section>
 

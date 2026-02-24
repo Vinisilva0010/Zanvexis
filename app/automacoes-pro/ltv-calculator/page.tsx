@@ -1,8 +1,14 @@
 "use client";
 
-import { LtvCalculator } from '@/src/components/tools/LtvCalculator';
+import dynamic from 'next/dynamic';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+
+// Blindagem SSR
+const LtvCalculator = dynamic(
+  () => import('@/src/components/tools/LtvCalculator').then(mod => mod.LtvCalculator),
+  { ssr: false }
+);
 
 export default function LtvCalculatorPage() {
   return (

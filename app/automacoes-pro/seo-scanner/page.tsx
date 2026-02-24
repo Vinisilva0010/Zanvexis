@@ -1,9 +1,14 @@
 "use client";
 
-// Tente este import primeiro. Se der erro, veja a nota abaixo.
-import { SeoAnalyzer } from '@/src/components/tools/SeoAnalyzer'; 
+import dynamic from 'next/dynamic';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+
+// Blindagem SSR
+const SeoAnalyzer = dynamic(
+  () => import('@/src/components/tools/SeoAnalyzer').then(mod => mod.SeoAnalyzer),
+  { ssr: false }
+);
 
 export default function SeoScannerPage() {
   return (

@@ -1,8 +1,14 @@
 "use client";
 
-import { ParetoAnalyzer } from '@/src/components/tools/ParetoAnalyzer';
+import dynamic from 'next/dynamic';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+
+// Blindagem SSR
+const ParetoAnalyzer = dynamic(
+  () => import('@/src/components/tools/ParetoAnalyzer').then(mod => mod.ParetoAnalyzer),
+  { ssr: false }
+);
 
 export default function ParetoAnalyzerPage() {
   return (

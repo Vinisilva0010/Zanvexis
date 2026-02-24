@@ -1,8 +1,14 @@
 "use client";
 
-import { GrowthSimulator } from '@/src/components/tools/GrowthSimulator';
+import dynamic from 'next/dynamic';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+
+// Blindagem SSR
+const GrowthSimulator = dynamic(
+  () => import('@/src/components/tools/GrowthSimulator').then(mod => mod.GrowthSimulator),
+  { ssr: false }
+);
 
 export default function GrowthPage() {
   return (
@@ -16,7 +22,7 @@ export default function GrowthPage() {
           Capital <span className="text-yellow-500">Growth AI</span>
         </h1>
         <p className="text-gray-400">
-          Visualize the exponential power of compound interest. Plan your company s long-term treasury strategy.
+          Visualize the exponential power of compound interest. Plan your company's long-term treasury strategy.
         </p>
       </div>
 
