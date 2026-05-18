@@ -1,204 +1,220 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Custom Cyber Styles */
-@layer base {
-  html {
-    font-family: 'Rajdhani', sans-serif;
-  }
+:root {
+  /* Paleta Zanvexis Web3 */
+  --color-base: #000000;
+  --color-identity: #1A1A1A;
+  --color-shock: #FF4500; /* Laranja Ferrugem */
+  --color-support: #E0E0E0;
+  --color-text: #F3F3F3;
+
+  /* Estrutura Física */
+  --border-heavy: 4px solid var(--color-support);
+  --border-medium: 2px solid var(--color-support);
   
-  body {
-    @apply bg-dark-bg text-white;
-    background-image: 
-      radial-gradient(circle at 25% 25%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
-    background-attachment: fixed;
+  /* Sombras Brutalistas */
+  --shadow-hard: 6px 6px 0px var(--color-shock);
+  --shadow-hard-hover: 10px 10px 0px var(--color-shock);
+  --shadow-hard-active: 2px 2px 0px var(--color-shock);
+
+  /* Transições Físicas */
+  --transition-physical: 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+/* Adicione ao final do seu globals.css */
+@keyframes reveal {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+    opacity: 1; /* Esta é a linha que faltou para o texto aparecer */
   }
 }
 
-@layer components {
-  /* Cyber Button */
-  .cyber-button {
-    @apply relative px-8 py-3 bg-transparent border-2 border-cyber-blue text-cyber-blue font-tech font-semibold tracking-wider uppercase transition-all duration-300 hover:bg-cyber-blue hover:text-dark-bg hover:shadow-lg hover:shadow-cyber-blue/50;
-    clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%, 15px 50%);
+.animate-reveal {
+  animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee-left {
+  display: inline-block;
+  animation: marquee-left 30s linear infinite;
+  white-space: nowrap;
+}
+
+.animate-marquee-right {
+  display: inline-block;
+  animation: marquee-right 40s linear infinite;
+  white-space: nowrap;
+}
+
+/* Efeito de Scanner Tático */
+@keyframes scan {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+.scan-line {
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: var(--color-shock);
+  opacity: 0.15;
+  box-shadow: 0 0 40px 10px var(--color-shock);
+  animation: scan 8s linear infinite;
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* Efeito Glitch Brutal para Hover */
+@keyframes glitch-anim {
+  0% { clip-path: inset(10% 0 80% 0); transform: translate(-4px, 4px); }
+  20% { clip-path: inset(80% 0 5% 0); transform: translate(4px, -4px); }
+  40% { clip-path: inset(40% 0 40% 0); transform: translate(4px, 4px); }
+  60% { clip-path: inset(20% 0 60% 0); transform: translate(-4px, -4px); }
+  80% { clip-path: inset(60% 0 20% 0); transform: translate(4px, -4px); }
+  100% { clip-path: inset(10% 0 80% 0); transform: translate(-4px, 4px); }
+}
+
+.hover-glitch:hover {
+  animation: glitch-anim 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+  color: var(--color-shock);
+  text-shadow: none;
+}
+
+/* Flutuação Brutalista (Sem suavidade exagerada) */
+@keyframes float-brutal {
+  0%, 100% { transform: translateY(0) rotate(var(--rotation, 0deg)); }
+  50% { transform: translateY(-8px) rotate(var(--rotation, 0deg)); }
+}
+
+.animate-float-brutal {
+  animation: float-brutal 4s ease-in-out infinite;
+}
+
+/* Efeito de Ruído Físico / CRT Grain */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Pulso Mecânico do Título (Aumenta e diminui rápido) */
+@keyframes pulse-mechanical {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.animate-pulse-mechanical {
+  /* 1.2 segundos deixa o movimento rápido e constante */
+  animation: pulse-mechanical 1.2s cubic-bezier(0.8, 0, 0.2, 1) infinite;
+}
+
+
+/* Efeito de Túnel 3D (O "Z" vindo do infinito) */
+@keyframes infinite-zoom {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
   }
-  
-  .cyber-button-glow {
-    @apply cyber-button;
-    animation: glow 2s ease-in-out infinite alternate;
+  10% {
+    opacity: 0.15; /* Aparece sutilmente lá no fundo */
   }
-  
-  /* Cyber Card */
-  .cyber-card {
-    @apply bg-dark-surface/80 backdrop-blur-sm border border-cyber-blue/30 rounded-lg p-6 transition-all duration-300 hover:border-cyber-blue/60 hover:shadow-lg hover:shadow-cyber-blue/20;
+  70% {
+    opacity: 0.05; /* Vai apagando conforme chega perto */
   }
-  
-  /* Cyber Input */
-  .cyber-input {
-    @apply bg-dark-surface/50 border border-cyber-blue/30 rounded-md px-4 py-3 text-white placeholder-gray-400 focus:border-cyber-blue focus:outline-none focus:ring-1 focus:ring-cyber-blue transition-all duration-300;
-  }
-  
-  /* Cyber Text */
-  .cyber-text {
-    @apply font-cyber text-cyber-blue;
-  }
-  
-  .tech-text {
-    @apply font-tech tracking-wide;
-  }
-  
-  /* Glitch Effect */
-  .glitch {
-    position: relative;
-    color: white;
-    font-size: 4rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    animation: glitch 1s linear infinite;
-  }
-  
-  .glitch:before,
-  .glitch:after {
-    content: attr(data-text);
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-  }
-  
-  .glitch:before {
-    animation: glitch-1 0.5s linear infinite;
-    color: #ff0080;
-    z-index: -1;
-  }
-  
-  .glitch:after {
-    animation: glitch-2 0.5s linear infinite;
-    color: #00f5ff;
-    z-index: -2;
-  }
-  
-  /* Neon Glow */
-  .neon-glow {
-    text-shadow: 
-      0 0 5px currentColor,
-      0 0 10px currentColor,
-      0 0 15px currentColor,
-      0 0 20px currentColor;
-  }
-  
-  /* Scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  
-  ::-webkit-scrollbar-track {
-    background: #0a0a0f;
-  }
-  
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(45deg, #00f5ff, #8b5cf6);
-    border-radius: 4px;
-  }
-  
-  ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(45deg, #8b5cf6, #00f5ff);
+  100% {
+    transform: translate(-50%, -50%) scale(40); /* Fica colossal e engole a tela */
+    opacity: 0;
   }
 }
 
-/* --- TRADUTOR ZANVEXIS: VERSÃO FINAL (GLASS & CLEAN) --- */
-
-/* 1. BLOQUEADOR DE LIXO DO GOOGLE (Essencial) */
-/* Esconde barra superior, popups de sugestão, tooltips e logo */
-.skiptranslate > iframe, 
-.goog-te-banner-frame, 
-.goog-te-balloon-frame, 
-#goog-gt-tt, 
-.goog-te-gadget-icon { 
-  display: none !important; 
+.animate-zoom-void {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* A curva cubic-bezier faz ele começar devagar e acelerar brutalmente no final, como a física real de algo se aproximando */
+  animation: infinite-zoom 8s cubic-bezier(0.7, 0, 0.3, 1) infinite;
 }
 
-/* Garante que o site não desça por causa da barra do Google */
-body { top: 0px !important; }
-
-/* 2. CONTAINER PRINCIPAL (Onde fica o botão e o X) */
-/* Não mexa aqui, o posicionamento é feito no React agora */
-
-/* 3. ESTILO DO BOTÃO DO GOOGLE (A Pílula) */
-#google_translate_element .goog-te-gadget-simple {
-  background-color: rgba(10, 10, 15, 0.6) !important; /* Fundo Escuro Translúcido */
-  backdrop-filter: blur(12px) !important; /* Efeito de Vidro Fosco */
-  -webkit-backdrop-filter: blur(12px) !important;
-  
-  border: 1px solid rgba(6, 182, 212, 0.5) !important; /* Borda Ciano Neon */
-  border-radius: 12px !important; /* Cantos arredondados suaves */
-  
-  padding: 8px 12px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  
-  min-height: 40px !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important; /* Sombra para destacar */
-  transition: all 0.3s ease;
+.zoom-delay {
+  animation-delay: 4s; /* O segundo Z entra na metade do caminho do primeiro */
 }
 
-/* 4. FORÇA O TEXTO A SER BRANCO E BONITO */
-#google_translate_element .goog-te-gadget-simple * {
-  color: #ffffff !important;
-  font-family: 'Rajdhani', sans-serif !important; /* Sua fonte */
-  font-weight: 600 !important;
-  font-size: 14px !important;
-  text-transform: uppercase !important;
-  text-decoration: none !important;
-  background: transparent !important;
-  border: none !important;
+
+/* Esteira Infinita para Títulos de Seção */
+@keyframes marquee-title {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-/* 5. LIMPEZA INTERNA (Remove barras | e ícones extras) */
-#google_translate_element .goog-te-menu-value span:nth-child(2),
-#google_translate_element .goog-te-menu-value span:nth-child(3) {
-  display: none !important;
+.animate-marquee-title {
+  display: flex;
+  width: 200%;
+  animation: marquee-title 20s linear infinite;
 }
 
-/* 6. A SETINHA (Personalizada) */
-#google_translate_element .goog-te-menu-value span:last-child {
-  display: inline-block !important;
-  color: #06b6d4 !important; /* Ciano */
-  margin-left: 6px !important;
-  transform: scale(0.9);
+/* Física do Baralho (Neo-Brutalismo) */
+.card-deck-item {
+  transform: translateX(var(--card-tx)) translateY(var(--card-ty)) rotate(var(--card-rot));
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.2s;
 }
 
-/* Efeito ao passar o mouse */
-#google_translate_element .goog-te-gadget-simple:hover {
-  background-color: rgba(6, 182, 212, 0.15) !important;
-  border-color: #06b6d4 !important;
-  box-shadow: 0 0 25px rgba(6, 182, 212, 0.3) !important;
-}
-@keyframes glitch {
-  0%, 100% { transform: translate(0); }
-  20% { transform: translate(-2px, 2px); }
-  40% { transform: translate(-2px, -2px); }
-  60% { transform: translate(2px, 2px); }
-  80% { transform: translate(2px, -2px); }
+.card-deck-item:hover {
+  /* No hover: mantém o eixo X para não pular pro meio, sobe 80px no Y, zera a rotação e cresce 10% */
+  transform: translateX(var(--card-tx)) translateY(-80px) scale(1.1) rotate(0deg);
+  z-index: 50 !important;
+  border-color: var(--color-shock) !important;
 }
 
-@keyframes glitch-1 {
-  0%, 100% { transform: translate(0); }
-  20% { transform: translate(-2px, 2px); }
-  40% { transform: translate(-2px, -2px); }
-  60% { transform: translate(2px, 2px); }
-  80% { transform: translate(2px, -2px); }
+
+/* Efeito de TV fora do ar (White Noise) agressivo e em toda a tela */
+.tv-static-full-screen {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='6' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  filter: contrast(350%) grayscale(100%);
+  pointer-events: none;
 }
 
-@keyframes glitch-2 {
-  0%, 100% { transform: translate(0); }
-  20% { transform: translate(2px, -2px); }
-  40% { transform: translate(2px, 2px); }
-  60% { transform: translate(-2px, -2px); }
-  80% { transform: translate(-2px, 2px); }
+@keyframes jitter-full {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-8px, 8px); }
+  50% { transform: translate(8px, -8px); }
+  75% { transform: translate(-8px, -8px); }
+  100% { transform: translate(8px, 8px); }
+}
+
+.animate-static-noise-full {
+  animation: jitter-full 0.06s infinite steps(1);
 }
