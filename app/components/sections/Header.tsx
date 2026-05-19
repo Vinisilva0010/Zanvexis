@@ -17,6 +17,7 @@ export default function Header() {
     { name: "HOME", href: "/" },
     { name: "CORE LOGS", href: "/blog" },
     { name: "CONTACT", href: "/contact" },
+    { name: "ABOUT", href: "/about" },
   ];
 
   return (
