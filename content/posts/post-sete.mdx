@@ -1,0 +1,84 @@
+---
+title: "Before you deposit: a practical security checklist for RWA vaults"
+date: "2026-02-20"
+description: "A pragmatic checklist for evaluating the security of RWA yield vaults, from legal structure and custody to oracle risk and smart contract design."
+image: "/images/7.png"
+---
+
+Most RWA vaults pitch the same story: regulated partners, conservative yields, institutional-grade everything. But from a builder’s or allocator’s perspective, the real question is simpler: **what do I need to verify before I let this vault anywhere near serious capital?** A clean audit and a slick dashboard are not enough.
+
+This post outlines a practical, opinionated checklist you can apply to any RWA yield vault – including STRATA – before you treat it as part of a real treasury stack. It is not a formal audit framework, but it covers the minimum questions you cannot skip if you care about downside more than marketing.
+
+## 1. Asset and legal reality
+
+Start with the boring layer: what is the vault actually holding in the real world, and how?
+
+- Is there a clear legal wrapper (SPV, fund, note, etc.) with documented rights for token holders?
+- Do senior and junior tokens map cleanly to real-world priority in cash flows and liquidation?
+- What happens in default? Who makes decisions, and how are proceeds distributed?
+
+If the legal docs and on-chain documentation disagree about who takes losses first or who has claim to what, the vault is already unsafe – no matter how good the smart contract looks.
+
+## 2. Custody, keys, and treasury operations
+
+Next, check who can move assets and under what controls.
+
+- Which entities actually hold the RWA tokens or claims? Licensed custodians, a multi-sig, a single company wallet?
+- How are redemptions executed in practice? Is there a documented playbook for stress scenarios?
+- Are admin keys for moving funds, pausing the protocol, or changing parameters held by a single actor?
+
+You do not want a vault where multi-million exposure depends on one compromised laptop or one opaque operations team. Institutional-grade infrastructure should have clear key separation, multi-party control, and transparent operational flows.
+
+## 3. Oracles and pricing
+
+RWA vaults often hide oracle risk behind “real-world valuation”. In reality, token prices and NAV updates still depend on systems that can fail or be manipulated.
+
+Key questions:
+
+- How is NAV calculated and updated on-chain?
+- Is there a single off-chain source, multiple feeds, or a verifiable on-chain calculation based on observable data?
+- What happens if the oracle stops updating, updates with obviously bad data, or lags during a market event?
+
+A serious RWA vault should define safe failure modes: pause new deposits, cap leverage, or switch to a conservative fallback – not keep operating blindly on stale or corrupt data.
+
+## 4. Strategy and risk parameters
+
+Even if the underlying assets are solid, strategy risk can break a vault.
+
+Look for:
+
+- Clear documentation of what the vault is allowed to hold (asset classes, durations, credit quality).
+- Hard limits on concentration, leverage, and maturity mismatches.
+- A process for updating these parameters that is visible on-chain and in governance records.
+
+If the pitch is “low-risk yield” but the strategy can be changed overnight into something completely different via a single governance proposal or admin transaction, you are not looking at a stable product – you are looking at a moving target.
+
+## 5. Identity, eligibility, and investor protections
+
+For RWA vaults, “any wallet can deposit” is usually a red flag, not a feature.
+
+Basic questions:
+
+- How does the protocol ensure only appropriate investors access specific tranches?
+- Is there a real identity and eligibility layer (KYC, jurisdiction, suitability) or just a checkbox on a frontend?
+- Are these rules enforced on-chain, or can a custom integration bypass the frontend entirely?
+
+In STRATA’s model, this is handled by self-sovereign identity and Authorization PDAs: off-chain checks produce on-chain authorizations with narrow scope and expiry. The important part is not the buzzwords, but that the rules are enforced at the program level, not just in the UI.
+
+## 6. Vault smart contract design
+
+Finally, the part that most DeFi teams focus on first: the vault program itself.
+
+Minimum checks:
+
+- Is the core vault logic immutable or upgradeable? If upgradeable, who controls the upgrade path?
+- Is the tranche waterfall and loss allocation logic transparent and fully specified?
+- Have known dangerous patterns been avoided (unbounded loops, re-entrancy vectors, fragile math, unsafe CPI flows)?
+
+On Solana, this also means understanding how PDAs, token accounts, and CPIs are used. A clean audit helps, but you should still be able to read a high-level description of the vault’s behavior under stress and see that the code matches that description.
+
+## Using this checklist as a builder
+
+If you are building RWA infrastructure, treat this checklist as a design guide, not just a due diligence tool. Every “yes” you can justify with documentation, tests, and code reduces the surface area for catastrophic surprises later.
+
+STRATA’s architecture is intentionally aligned with this layered view: legal and custody handled by specialist partners, risk curation explicit, identity and eligibility enforced via SSI and PDAs, and vault logic designed to be predictable under stress. That does not make the system magically risk-free – nothing in RWA is – but it does make it easier for serious allocators to understand what they are actually buying when they deposit.
