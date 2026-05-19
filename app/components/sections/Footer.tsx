@@ -19,7 +19,7 @@ export default function Footer() {
             [ INFRAESTRUTURA WEB3 & HFT ]
           </p>
           <p className="font-mono text-base text-xs md:text-sm uppercase font-bold">
-            SÃO PAULO, BR // EST. 2024
+            Brasil, BR // EST. 2024
           </p>
         </div>
 
@@ -39,7 +39,7 @@ export default function Footer() {
           
           {/* DISCORD */}
           <Link 
-            href="https://discord.com/" 
+            href="https://discord.com/users/vini0010" 
             target="_blank" 
             className="w-16 h-16 md:w-20 md:h-20 border-[6px] border-base bg-base text-shock flex items-center justify-center hover:bg-transparent hover:text-base hover:-translate-y-2 transition-all shadow-[6px_6px_0px_#000]"
           >
@@ -50,7 +50,7 @@ export default function Footer() {
 
           {/* TELEGRAM */}
           <Link 
-            href="https://t.me/" 
+            href="https://t.me/vinisilva_10" 
             target="_blank" 
             className="w-16 h-16 md:w-20 md:h-20 border-[6px] border-base bg-base text-shock flex items-center justify-center hover:bg-transparent hover:text-base hover:-translate-y-2 transition-all shadow-[6px_6px_0px_#000]"
           >
@@ -61,11 +61,21 @@ export default function Footer() {
 
           {/* EMAIL */}
           <Link 
-            href="mailto:contact@zanvexis.com" 
+            href="mailto:zanvexistech@gmail.com" 
             className="w-16 h-16 md:w-20 md:h-20 border-[6px] border-base bg-base text-shock flex items-center justify-center hover:bg-transparent hover:text-base hover:-translate-y-2 transition-all shadow-[6px_6px_0px_#000]"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 md:w-10 md:h-10">
               <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+          </Link>
+          {/* LINKEDIN */}
+          <Link 
+            href="https://www.linkedin.com/in/vinicius-pontual-dev"
+            target="_blank" 
+            className="w-16 h-16 md:w-20 md:h-20 border-[6px] border-base bg-base text-shock flex items-center justify-center hover:bg-transparent hover:text-base hover:-translate-y-2 transition-all shadow-[6px_6px_0px_#000]"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 md:w-10 md:h-10">
+              <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6 1.12 6 0 4.88 0 3.5 0 2.12 1.12 1 2.5 1 3.88 1 4.98 2.12 4.98 3.5zM0 8h5v15H0V8zm7.5 0h4.8v2.1h.07c.67-1.27 2.3-2.6 4.73-2.6 5.06 0 6 3.33 6 7.66V23H18v-7.2c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.8V23H7.5V8z"/>
             </svg>
           </Link>
 
