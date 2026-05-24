@@ -13,8 +13,9 @@ export default function Header() {
     setIsOpen(false);
   }, [pathname]);
 
-  const navLinks = [
+   const navLinks = [
     { name: "HOME", href: "/" },
+    { name: "SERVICES", href: "/services" },
     { name: "CORE LOGS", href: "/blog" },
     { name: "CONTACT", href: "/contact" },
     { name: "ABOUT", href: "/about" },

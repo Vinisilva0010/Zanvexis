@@ -81,6 +81,41 @@ export default function Footer() {
 
         </div>
       </div>
+            <div className="max-w-7xl mx-auto mt-12 pt-8 border-t-[4px] border-base flex flex-wrap justify-center md:justify-between items-center gap-4">
+        <p className="font-mono text-base text-xs md:text-sm uppercase font-bold text-center md:text-left">
+          © 2026 ZANVEXIS // ALL RIGHTS RESERVED
+        </p>
+
+                <div className="flex flex-wrap justify-center gap-3 md:gap-6">
+          <Link
+            href="/privacy"
+            className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
+          >
+            Privacy
+          </Link>
+
+          <Link
+            href="/terms"
+            className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
+          >
+            Terms
+          </Link>
+
+          <Link
+            href="/about"
+            className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
+          >
+            About
+          </Link>
+
+          <Link
+            href="/contact"
+            className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
+          >
+            Contact
+          </Link>
+        </div>
+      </div>
     </footer>
   );
 }

@@ -40,9 +40,11 @@ export default function ContactTerminal() {
               SECURE
               <br />TERMINAL
             </h1>
-            <p className="font-mono text-support text-sm uppercase leading-relaxed max-w-md mb-12">
-              All communications are treated as highly classified. Use this terminal to request infrastructure deployment, security audits, or custom quantitative engineering.
-            </p>
+           <p className="font-mono text-support text-sm uppercase leading-relaxed max-w-md mb-12">
+            Use this page to request freelance work, technical consulting, custom bots, dApps,
+            backend security improvements, or premium websites. Brief project details help me
+            review the scope and reply with the best next step.
+          </p>
 
             <div className="border-l-[4px] border-shock pl-6 flex flex-col gap-6">
               <div>

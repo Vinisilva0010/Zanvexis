@@ -27,6 +27,41 @@ export default function AboutPage() {
               [ PROTOCOL SPECIFICATIONS & EXECUTION PHILOSOPHY ]
             </p>
           </header>
+                             <section className="mb-16 border-[4px] border-text bg-base p-8 md:p-10 shadow-[8px_8px_0px_#000]">
+            <h2 className="font-title text-3xl md:text-4xl uppercase text-text mb-6">
+              WHO WE ARE
+            </h2>
+
+            <div className="space-y-5">
+              <p className="font-body text-support text-base md:text-lg leading-relaxed">
+                Zanvexis is an independent engineering studio created to offer
+                technical services for companies, founders, and individuals who
+                need high-performance systems, Web3 infrastructure, secure
+                applications, and custom software execution.
+              </p>
+
+              <p className="font-body text-support text-base md:text-lg leading-relaxed">
+                The website works as both a service hub and a technical portfolio.
+                The projects, systems, and articles published here are intended to
+                show real execution capacity, engineering depth, and practical
+                experience across blockchain, automation, security, and full-stack
+                development.
+              </p>
+
+              <p className="font-body text-support text-base md:text-lg leading-relaxed">
+                Zanvexis provides freelance and project-based work in areas such as
+                smart contract development, trading infrastructure, backend
+                systems, Web3 integrations, cybersecurity-oriented architecture,
+                technical research, and modern web development.
+              </p>
+
+              <p className="font-body text-support text-base md:text-lg leading-relaxed">
+                If you want to hire Zanvexis for a project, request a build, or
+                discuss a technical collaboration, you can use the contact page or
+                the public communication links available on this website.
+              </p>
+            </div>
+          </section>
 
           {/* SERVICES SPECIFICATION GRID */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
