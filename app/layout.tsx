@@ -2,7 +2,7 @@ import Header from "./components/sections/Header";
 import type { Metadata } from "next";
 import { Inter, Fira_Code, Anton } from "next/font/google";
 import "./globals.css";
-
+import Script from "next/script";
 const inter = Inter({ 
   subsets: ["latin"],
   variable: "--font-inter",
@@ -59,15 +59,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${firaCode.variable} ${anton.variable} font-body antialiased`}>
-        <Header />
+      <head>
+        <Script
+          id="adsense-script"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1429963021988092"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+      </head>
+      <body className="...">
         {children}
       </body>
     </html>
