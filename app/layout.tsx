@@ -2,7 +2,7 @@ import Header from "./components/sections/Header";
 import type { Metadata } from "next";
 import { Inter, Fira_Code, Anton } from "next/font/google";
 import "./globals.css";
-import Script from "next/script";
+
 const inter = Inter({ 
   subsets: ["latin"],
   variable: "--font-inter",
@@ -63,13 +63,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <Script
-          id="adsense-script"
+        <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1429963021988092"
           crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
+        ></script>
       </head>
       <body className="...">
         {children}
