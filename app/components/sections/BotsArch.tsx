@@ -9,35 +9,35 @@ const BOTS = [
     name: "APEX HFT V8.5", 
     desc: "Hybrid execution engine (Rust/Python) for high-frequency trading in range-bound BingX markets. Features IPC communication, adaptive thresholds, and ASRI systemic risk monitoring with automated halts.", 
     image: "/images/apex.png",
-    github: "https://github.com/seu-repo1"
+    github: "https://github.com/Vinisilva0010"
   },
   { 
     id: "BOT_02", 
     name: "FLASH ARBITRAGE", 
     desc: "Atomic on-chain arbitrage on Solana. Executes borrowing via MarginFi, dual routing (Raydium + Orca), and profit validation within a single transaction using native Anchor smart contracts.", 
     image: "/images/flash1.png",
-    github: "https://github.com/seu-repo2"
+    github: "https://github.com/Vinisilva0010"
   },
   { 
     id: "BOT_03", 
     name: "QUANT ENGINE", 
     desc: "Dual-layer architecture for futures markets. Microsecond data ingestion and anomaly calculation (Volume, Funding Rate, Open Interest) in Rust, orchestrating strict risk management in Python.", 
     image: "/images/quant.png",
-    github: "https://github.com/seu-repo3"
+    github: "https://github.com/Vinisilva0010"
   },
   { 
     id: "BOT_04", 
     name: "ROUTING SIMULATOR", 
     desc: "Rust-based engine for safe arbitrage simulation via Jupiter API. Calculates swap round-trips by deducting total network costs (priority fees) with in-memory logical locks against honeypots.", 
     image: "/images/simulator.png",
-    github: "https://github.com/seu-repo4"
+    github: "https://github.com/Vinisilva0010"
   },
   { 
     id: "BOT_05", 
     name: "ALPHA SCANNER", 
     desc: "High-performance asynchronous crawler in Rust for Polymarket. Scrapes the Gamma API and extracts spread alpha from the order book (CLOB) using Tokio semaphores to prevent rate limits.", 
     image: "/images/scanner.png",
-    github: "https://github.com/seu-repo5"
+    github: "https://github.com/Vinisilva0010"
   }
 ];
 

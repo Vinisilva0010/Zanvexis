@@ -70,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         ></script>
       </head>
       <body className="...">
+        <Header />
         {children}
       </body>
     </html>
