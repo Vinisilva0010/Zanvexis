@@ -46,13 +46,13 @@ export default function Header() {
             </Link>
           ))}
           
-          {/* ACTION BUTTON - Mantenha a "Isca" de plataforma aqui */}
+          {/* ACTION BUTTON - Mantenha a "Isca" de plataforma aqui 
           <Link
             href="/console"
             className="border-[3px] border-text bg-shock text-base px-5 py-2 font-mono text-xs font-black uppercase shadow-[4px_4px_0px_#000] hover:bg-transparent hover:text-text hover:-translate-y-1 active:translate-y-0 active:shadow-none transition-all"
           >
             LAUNCH CONSOLE [›]
-          </Link>
+          </Link> */}
         </div>
 
         {/* MOBILE MENU BUTTON */}
