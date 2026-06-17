@@ -1,7 +1,9 @@
+import Script from "next/script";
 import Header from "./components/sections/Header";
 import type { Metadata } from "next";
 import { Inter, Fira_Code, Anton } from "next/font/google";
 import "./globals.css";
+
 
 const inter = Inter({ 
   subsets: ["latin"],
@@ -9,17 +11,20 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"]
 });
 
+
 const firaCode = Fira_Code({ 
   subsets: ["latin"],
   variable: "--font-fira-code",
   weight: ["400", "500", "700"]
 });
 
+
 const anton = Anton({ 
   subsets: ["latin"],
   variable: "--font-anton",
   weight: ["400"]
 });
+
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.zanvexis.com"),
@@ -59,19 +64,18 @@ export const metadata: Metadata = {
   },
 };
 
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1429963021988092"
-          crossOrigin="anonymous"
-        ></script>
-      </head>
       <body className="...">
         <Header />
         {children}
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1429963021988092"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
