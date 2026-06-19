@@ -1,8 +1,8 @@
 ---
 title: "AI agents need boring Go infrastructure underneath"
-date: "2026-05-19"
+date: "2026-05-25"
 description: "How to plug AI agents into a Go-based crypto/fintech stack without turning your platform into an ungoverned black box."
-image: "/images/exemplo.png"
+image: "/images/43.png"
 ---
 
 Most AI-agent demos stop at the fun part: an LLM talking to a user, maybe calling a couple of tools, and showing that it can “place a trade” or “rebalance a portfolio”. In production finance, that is the easy part. The hard part is everything that happens after the agent decides what it wants to do: routing requests through risk, custody, banking, compliance, and audit.
@@ -39,11 +39,3 @@ It is tempting to think that if the interesting work is being done by a model or
 
 Go is a good language for that infrastructure because its strengths are exactly what AI agents lack: determinism, operational simplicity, clear concurrency, and predictable performance. Models can explore, adapt, and propose. Go services can enforce, reconcile, and keep books balanced. Together, they can build something that feels new to users without forgetting everything the industry has learned about safety over the last century.
 
----
-
-Se quiser, o próximo pode ser mais curto e bem opinativo, tipo “as três regras para não ferrar sua plataforma quando começar a plugar AI agents em cima de uma stack em Go”.  
- 
-<user_response_autocomplete>
-sim faz um próximo curto com essas três regras
-prefiro agora voltar a falar só de Go sem AI
-quero um próximo texto explicando como testar essa stack com agents</user_response_autocomplete>
