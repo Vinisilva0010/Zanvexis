@@ -5,37 +5,36 @@ description: "Why Rust’s type system is not just about syntax, but about encod
 image: "/images/34.png"
 ---
 
-Most languages treat the type system as a basic safety net: strings vs numbers, nullability, maybe some enums for clarity. In Rust, the type system plays a much more strategic role. It is not just about making the compiler happy. It is about encoding the rules of your domain so that whole categories of invalid states can never exist in the first place.[web:493][web:495][web:497]
-
-That shift — from “types describe data” to “types enforce invariants” — is one of the most powerful ways Rust improves correctness. Instead of sprinkling validation checks everywhere and hoping they all stay in sync, you design the model so that invalid combinations of values cannot be constructed or compiled at all.[web:494][web:496][web:502]
+Most languages treat the type system as a basic safety net: strings vs numbers, nullability, maybe some enums for clarity. In Rust, the type system plays a much more strategic role. It is not just about making the compiler happy. It is about encoding the rules of your domain so that whole categories of invalid states can never exist in the first place.
+That shift — from “types describe data” to “types enforce invariants” — is one of the most powerful ways Rust improves correctness. Instead of sprinkling validation checks everywhere and hoping they all stay in sync, you design the model so that invalid combinations of values cannot be constructed or compiled at all.
 
 ## Invalid states become unrepresentable
 
-A classic type-driven design mantra is “make invalid states unrepresentable.” In Rust, that often means replacing loose primitives with more precise types: a `u32` account balance instead of a signed integer, a `NonZeroUsize` instead of `usize`, a `Vec1<T>` wrapper that guarantees at least one element, or newtypes like `UserId` and `OrderId` to prevent mixing identifiers.[web:493][web:495][web:499]
+A classic type-driven design mantra is “make invalid states unrepresentable.” In Rust, that often means replacing loose primitives with more precise types: a `u32` account balance instead of a signed integer, a `NonZeroUsize` instead of `usize`, a `Vec1<T>` wrapper that guarantees at least one element, or newtypes like `UserId` and `OrderId` to prevent mixing identifiers.
 
 Once those types exist, a whole class of checks disappears from the code because the compiler enforces them. You cannot accidentally pass an `OrderId` where a `UserId` is expected if they are distinct types. You cannot construct an empty `Vec1` if its constructor enforces the invariant. The type system stops bugs at the boundary instead of relying on every call site to remember the rules.
 
 ## Constructors and smart constructors guard the model
 
-In a type-driven Rust design, most invariants are enforced at construction time. Instead of letting anyone create a struct with arbitrary field values, you expose constructors or builder functions that validate input and only create values that respect the rules.[web:493][web:397][web:502]
+In a type-driven Rust design, most invariants are enforced at construction time. Instead of letting anyone create a struct with arbitrary field values, you expose constructors or builder functions that validate input and only create values that respect the rules.
 
 For example, an `Email` newtype might only be constructible through `Email::parse`, which validates format and length. A `NonEmptyString` or `PositiveAmount` type can ensure required constraints on creation. Downstream code then gets to assume those invariants always hold — it never has to re-validate, because it cannot hold an invalid value to begin with.
 
 ## Enums and algebraic data types encode structure
 
-Rust’s enums are algebraic data types: each variant can carry data, and the compiler forces exhaustive handling with `match`. That makes it natural to encode complex domain states in types instead of flags and ad-hoc conditionals.[web:497][web:502]
+Rust’s enums are algebraic data types: each variant can carry data, and the compiler forces exhaustive handling with `match`. That makes it natural to encode complex domain states in types instead of flags and ad-hoc conditionals.
 
 For example, an order might be represented as `Order::Draft`, `Order::Submitted`, `Order::Settled`, each with their own associated data. Functions that operate on an `Order` must handle each variant explicitly. The compiler reminds you when a new state is added and you forget to update some logic. Over time, this reduces the chance of “impossible” states sneaking into your system.
 
 ## Type-state patterns enforce valid transitions
 
-For processes with meaningful state transitions — authentication flows, payment lifecycles, configuration loading, protocol handshakes — Rust can model not just the states, but the allowed transitions between them. This is the essence of type-state: the type parameter carries which phase you are in, and only certain methods are available in each.[web:494][web:496][web:501]
+For processes with meaningful state transitions — authentication flows, payment lifecycles, configuration loading, protocol handshakes — Rust can model not just the states, but the allowed transitions between them. This is the essence of type-state: the type parameter carries which phase you are in, and only certain methods are available in each.
 
 That turns runtime checks (“did we call init before use?”) into compile-time guarantees (“you cannot call `use()` on a type that is not `Initialized<T>`”). It does not mean you never write checks, but it moves more of the sequencing logic into the type system, where misuse becomes a compilation error instead of a latent bug.
 
 ## Types become an API design tool, not just a compiler requirement
 
-Thinking this way changes how you design APIs. Instead of asking “what data do I need?”, you ask “what invariants do I want to guarantee?” and then choose types that encode those guarantees.[web:491][web:502][web:497] That might mean:
+Thinking this way changes how you design APIs. Instead of asking “what data do I need?”, you ask “what invariants do I want to guarantee?” and then choose types that encode those guarantees. That might mean:
 
 - Using `Option<T>` only when “no value” is truly allowed.
 - Using `Result<T, E>` whenever something can fail, with meaningful `E`.
@@ -57,5 +56,3 @@ If you need help hardening the off-chain side of your crypto project
 (wallets, backend, domains, or incident response), you can request a
 security-focused engagement through the [Services](/services) page or
 reach out directly via the [Contact](/contact) terminal.
-2. CTA para artigos sobre bots, HFT, arbitragem, scanners
-Use em posts que falam de bots, infra de execução, HFT, scanners, simuladores, etc.

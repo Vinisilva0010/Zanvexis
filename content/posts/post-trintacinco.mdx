@@ -7,17 +7,17 @@ image: "/images/35.png"
 
 One of the most common complaints about Rust is that it can feel verbose. You write more types, more explicit error paths, more match arms, more ownership-aware APIs, and more boundary code than you would in many mainstream languages. That complaint is fair. But it misses something important: Rust is usually verbose in the places where failure would otherwise be expensive.
 
-That is not accidental. Rust was designed around safety, control, and correctness in systems programming, where hidden assumptions about ownership, mutation, aliasing, and failure can become outages, vulnerabilities, or corrupted state.[web:265][web:508] In that context, a bit of extra explicitness is not bureaucratic overhead. It is a way of making costly ambiguity visible while the code is still being written.
+That is not accidental. Rust was designed around safety, control, and correctness in systems programming, where hidden assumptions about ownership, mutation, aliasing, and failure can become outages, vulnerabilities, or corrupted state. In that context, a bit of extra explicitness is not bureaucratic overhead. It is a way of making costly ambiguity visible while the code is still being written.
 
 ## Rust spends syntax to buy clarity
 
 In many languages, the shortest code is not necessarily the clearest code. A function might look elegant because error handling is hidden in exceptions, ownership is invisible, and mutable state is passed around casually. The code is compact, but some of its real behavior lives off-screen.
 
-Rust pushes more of that behavior into the surface area of the program. `Result<T, E>` makes failure visible, ownership signatures make movement of data visible, and enums plus pattern matching make states visible.[web:487][web:512] That can make functions look heavier, but it also makes them more honest. You can often tell more about what a Rust API guarantees just by reading its types.
+Rust pushes more of that behavior into the surface area of the program. `Result<T, E>` makes failure visible, ownership signatures make movement of data visible, and enums plus pattern matching make states visible. That can make functions look heavier, but it also makes them more honest. You can often tell more about what a Rust API guarantees just by reading its types.
 
 ## The language is explicit where systems go wrong
 
-Low-level and infrastructure code tends to fail in very specific ways: resources outlive their purpose, mutable state is shared carelessly, invalid states sneak through boundaries, and errors are ignored until the wrong moment. Rust’s ownership model and affine type system are designed to prevent exactly those classes of mistakes by enforcing discipline at compile time.[web:265]
+Low-level and infrastructure code tends to fail in very specific ways: resources outlive their purpose, mutable state is shared carelessly, invalid states sneak through boundaries, and errors are ignored until the wrong moment. Rust’s ownership model and affine type system are designed to prevent exactly those classes of mistakes by enforcing discipline at compile time.
 
 That is why the explicitness clusters around lifetimes, borrowing, error propagation, and state modeling. Those are the places where hidden shortcuts are often the most dangerous. Rust is not verbose about everything. It is especially verbose about things that tend to become incidents when left implicit.
 
@@ -25,7 +25,7 @@ That is why the explicitness clusters around lifetimes, borrowing, error propaga
 
 What feels like verbosity early on often turns out to be design work that other languages let you postpone. Defining a better error enum, wrapping a primitive in a domain type, or deciding who should own a value can feel slow in the moment. But those decisions force the architecture to become sharper.
 
-Instead of discovering ambiguities during incident response or after the third refactor, you confront them while the compiler is still your collaborator. That is one reason many Rust developers find that the language feels harder at first but calmer later: more complexity is handled as design-time precision instead of runtime chaos.[web:300][web:506]
+Instead of discovering ambiguities during incident response or after the third refactor, you confront them while the compiler is still your collaborator. That is one reason many Rust developers find that the language feels harder at first but calmer later: more complexity is handled as design-time precision instead of runtime chaos.
 
 ## Not all verbosity is equal
 
@@ -35,7 +35,7 @@ But the best Rust style is not “maximal explicitness.” It is targeted explic
 
 ## Error handling is the clearest example
 
-Rust’s error handling is probably the most obvious case. In exception-heavy ecosystems, errors can disappear into invisible control flow. In Rust, fallibility is part of the call chain: a function returns `Result`, and the caller must handle or propagate it.[web:487][web:512] That adds syntax, yes — but it also means failure is not hidden behind a happy-path illusion.
+Rust’s error handling is probably the most obvious case. In exception-heavy ecosystems, errors can disappear into invisible control flow. In Rust, fallibility is part of the call chain: a function returns `Result`, and the caller must handle or propagate it. That adds syntax, yes — but it also means failure is not hidden behind a happy-path illusion.
 
 This is a perfect example of the trade. The code can look slightly more verbose, but the behavior is easier to reason about. For systems where errors affect money, infrastructure, or security, that trade is usually worth it.
 
@@ -51,5 +51,3 @@ If you need help hardening the off-chain side of your crypto project
 (wallets, backend, domains, or incident response), you can request a
 security-focused engagement through the [Services](/services) page or
 reach out directly via the [Contact](/contact) terminal.
-2. CTA para artigos sobre bots, HFT, arbitragem, scanners
-Use em posts que falam de bots, infra de execução, HFT, scanners, simuladores, etc.

@@ -19,11 +19,11 @@ That gap matters because production failures are often about behavior, not synta
 
 In async Rust, a simple line of text is often not enough. The useful unit of understanding is usually a request, a task, or a span of work that crosses multiple async boundaries. That is why structured logs, tracing spans, and metrics matter so much.
 
-The `tracing` ecosystem exists for exactly this reason. It lets teams collect structured event data with context, rather than dumping free-form text into logs.[web:421][web:424] When combined with span propagation and metrics, it becomes much easier to answer questions like: where did time go, which dependency is slow, and which task is failing to complete?
+The `tracing` ecosystem exists for exactly this reason. It lets teams collect structured event data with context, rather than dumping free-form text into logs. When combined with span propagation and metrics, it becomes much easier to answer questions like: where did time go, which dependency is slow, and which task is failing to complete?
 
 ## `tokio-console` changes how async issues are debugged
 
-One of the most useful tools in the Rust async ecosystem is `tokio-console`, which provides a live view of tasks, resources, and scheduling behavior in Tokio-based applications.[web:424][web:430] It is especially helpful when a service feels slow but traditional tools do not make the bottleneck obvious.
+One of the most useful tools in the Rust async ecosystem is `tokio-console`, which provides a live view of tasks, resources, and scheduling behavior in Tokio-based applications. It is especially helpful when a service feels slow but traditional tools do not make the bottleneck obvious.
 
 That kind of tooling matters because async issues are often invisible from the outside. A task may be waking repeatedly without making progress, a resource may be contended, or a future may be stuck in a state that only becomes obvious when you inspect the runtime. Observability makes those patterns visible instead of forcing teams to guess.
 
@@ -52,5 +52,3 @@ If you need help hardening the off-chain side of your crypto project
 (wallets, backend, domains, or incident response), you can request a
 security-focused engagement through the [Services](/services) page or
 reach out directly via the [Contact](/contact) terminal.
-2. CTA para artigos sobre bots, HFT, arbitragem, scanners
-Use em posts que falam de bots, infra de execução, HFT, scanners, simuladores, etc.

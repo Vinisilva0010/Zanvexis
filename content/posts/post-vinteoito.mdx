@@ -13,7 +13,7 @@ Other languages often let you postpone hard questions: who owns this data, when 
 
 In many ecosystems, the exact lifetime of a value is something you only fully understand when it crashes, leaks, or behaves strangely. References can outlive their data, global state can outlive its purpose, and memory can linger long after anyone remembers why it exists.
 
-Rust does not allow that ambiguity. Every value has an owner, and its lifetime is tied to that ownership. Borrows are explicit, and the compiler checks that they cannot outlive what they reference.[web:373][web:376] This feels restrictive when you first arrive from languages that hide these details, but it is honesty about reality: the hardware always cared about lifetimes; Rust just refuses to pretend otherwise.
+Rust does not allow that ambiguity. Every value has an owner, and its lifetime is tied to that ownership. Borrows are explicit, and the compiler checks that they cannot outlive what they reference. This feels restrictive when you first arrive from languages that hide these details, but it is honesty about reality: the hardware always cared about lifetimes; Rust just refuses to pretend otherwise.
 
 ## Honesty about mutable state
 
@@ -25,7 +25,7 @@ Rust forces you to be explicit. Either you have one mutable reference, or multip
 
 Exception-heavy ecosystems make it easy to ignore error paths until something blows up. A call throws in a corner case, bubbles through the stack, and lands in a generic handler that was never meant to understand what went wrong. Invariants live mostly in comments and mental models, not in the code itself.
 
-Rust is more demanding. Recoverable errors are usually expressed as `Result`, and the `?` operator forces you to propagate or handle them explicitly. Non-recoverable states are modeled as panics — and often carry the meaning “an invariant has been violated,” not just “something went wrong.”[web:440] Again, the point is honesty: if your business logic depends on certain conditions always being true, the code should say so.
+Rust is more demanding. Recoverable errors are usually expressed as `Result`, and the `?` operator forces you to propagate or handle them explicitly. Non-recoverable states are modeled as panics — and often carry the meaning “an invariant has been violated,” not just “something went wrong.” Again, the point is honesty: if your business logic depends on certain conditions always being true, the code should say so.
 
 ## Honesty about how much you actually know
 
@@ -53,5 +53,3 @@ If you need help hardening the off-chain side of your crypto project
 (wallets, backend, domains, or incident response), you can request a
 security-focused engagement through the [Services](/services) page or
 reach out directly via the [Contact](/contact) terminal.
-2. CTA para artigos sobre bots, HFT, arbitragem, scanners
-Use em posts que falam de bots, infra de execução, HFT, scanners, simuladores, etc.
