@@ -1,8 +1,8 @@
 ---
 title: "Go market data pipelines fail when teams confuse ingestion with understanding"
-date: "2026-06-07"
+date: "2026-06-12"
 description: "Why market data pipelines in Go need stronger thinking about normalization, freshness, contracts, backpressure, and downstream semantics rather than just faster ingestion."
-image: "/images/52.png"
+image: "/images/55.png"
 ---
 
 A lot of trading systems believe they have a market data pipeline when what they really have is a collection loop. Messages come in from exchanges, symbols are mapped somehow, a few transforms happen, and the data is pushed downstream. At first, that can feel good enough. Feeds are flowing, charts update, signals are computed, and the system appears alive. The trouble starts when teams realize that ingesting data is not the same as understanding it.
