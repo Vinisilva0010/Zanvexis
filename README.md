@@ -1,4 +1,4 @@
-# Zanvexis Funding Rate Radar
+# Zanvexis 
 ## Especificação Técnica Completa — v1.0
 
 ---
