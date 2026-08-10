@@ -4,11 +4,11 @@
 
 :root {
   /* Paleta Zanvexis Web3 */
-  --color-base: #000000;
-  --color-identity: #1A1A1A;
+  --color-base: #fdf9fb;
+  --color-identity: #9286fa;
   --color-shock: #FF4500; /* Laranja Ferrugem */
-  --color-support: #E0E0E0;
-  --color-text: #F3F3F3;
+  --color-support: #0e0d0d;
+  --color-text: #030303;
 
   /* Estrutura Física */
   --border-heavy: 4px solid var(--color-support);
@@ -217,4 +217,188 @@ body {
 
 .animate-static-noise-full {
   animation: jitter-full 0.06s infinite steps(1);
+}
+
+
+
+:root {
+  --color-base: #fdf9fb;
+  --color-identity: #9286fa;
+  --color-shock: #ff4500;
+  --color-text: #16131a;
+  --color-support: #625b68;
+  --color-line: rgba(146, 134, 250, 0.35);
+}
+
+::selection {
+  background: var(--color-shock);
+  color: var(--color-base);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(146, 134, 250, 0.08) 25%,
+      transparent 25%
+    ) 0 0 / 32px 32px,
+    var(--color-base);
+  color: var(--color-text);
+}
+
+a,
+button {
+  transition:
+    color 250ms ease,
+    background-color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
+}
+
+a:hover {
+  color: var(--color-shock);
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-shock);
+  outline-offset: 4px;
+}
+
+input,
+textarea,
+select {
+  border: 2px solid var(--color-identity);
+  background: var(--color-base);
+  color: var(--color-text);
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-shock);
+  box-shadow: 6px 6px 0 var(--color-identity);
+  transform: translate(-2px, -2px);
+}
+
+.zan-card {
+  border: 3px solid var(--color-identity);
+  background: var(--color-base);
+  box-shadow: 8px 8px 0 var(--color-shock);
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.zan-card:hover {
+  border-color: var(--color-shock);
+  background: var(--color-identity);
+  box-shadow: 12px 12px 0 var(--color-shock);
+  transform: translateY(-8px);
+}
+
+.zan-card:hover h1,
+.zan-card:hover h2,
+.zan-card:hover h3,
+.zan-card:hover p,
+.zan-card:hover span {
+  color: var(--color-base);
+}
+
+.zan-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-text);
+  background: var(--color-shock);
+  color: var(--color-text);
+  padding: 0.9rem 1.4rem;
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 5px 5px 0 var(--color-identity);
+}
+
+.zan-button:hover {
+  background: var(--color-identity);
+  color: var(--color-base);
+  box-shadow: 8px 8px 0 var(--color-shock);
+  transform: translate(-3px, -3px);
+}
+
+.zan-section-title {
+  position: relative;
+  width: fit-content;
+  color: var(--color-identity);
+  text-transform: uppercase;
+}
+
+.zan-section-title::after {
+  content: "";
+  display: block;
+  width: 70%;
+  height: 5px;
+  margin-top: 0.6rem;
+  background: var(--color-shock);
+  transition: width 300ms ease;
+}
+
+.zan-section-title:hover::after {
+  width: 100%;
+}
+
+.zan-badge {
+  display: inline-flex;
+  border: 2px solid var(--color-shock);
+  background: var(--color-base);
+  color: var(--color-shock);
+  padding: 0.35rem 0.55rem;
+  font-family: monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+hr {
+  border: 0;
+  border-top: 3px solid var(--color-identity);
+  box-shadow: 5px 5px 0 var(--color-shock);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-base);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--color-base);
+  background: var(--color-identity);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-shock);
 }

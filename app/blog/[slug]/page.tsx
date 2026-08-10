@@ -5,20 +5,25 @@ import Link from "next/link";
 import { Metadata } from "next";
 import Footer from "@/app/components/sections/Footer";
 
-// 1. Geração estática: O Next.js vai criar os HTMLs de todos os posts na hora do build.
 export async function generateStaticParams() {
   const posts = getAllPosts();
+
   return posts.map((post) => ({
     slug: post.slug,
   }));
 }
 
-// 2. SEO e Metadados dinâmicos para links no X, Discord, Telegram e Google
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
   const post = getAllPosts().find((p) => p.slug === params.slug);
-  
+
   if (!post) {
-    return { title: "Log Not Found | Zanvexis" };
+    return {
+      title: "Log Not Found | Zanvexis",
+    };
   }
 
   return {
@@ -29,6 +34,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       description: post.description,
       type: "article",
       publishedTime: post.date,
+      modifiedTime: post.updated || post.date,
       images: post.image ? [post.image] : [],
     },
     twitter: {
@@ -36,24 +42,34 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       title: post.title,
       description: post.description,
       images: post.image ? [post.image] : [],
-    }
+    },
   };
 }
 
-export default function BlogPost({ params }: { params: { slug: string } }) {
-  const post = getAllPosts().find((p) => p.slug === params.slug);
+export default function BlogPost({
+  params,
+}: {
+  params: { slug: string };
+}) {
+  const allPosts = getAllPosts();
+
+  const post = allPosts.find((p) => p.slug === params.slug);
+
+  const relatedPosts = allPosts
+    .filter((p) => p.slug !== params.slug)
+    .slice(0, 3);
 
   if (!post) {
     notFound();
   }
 
-  // 3. JSON-LD para motores de busca e indexação por IA (Perplexity/SearchGPT)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     headline: post.title,
     image: post.image ? [`https://zanvexis.com${post.image}`] : [],
     datePublished: post.date,
+    dateModified: post.updated || post.date,
     author: {
       "@type": "Organization",
       name: "Zanvexis Engineering",
@@ -62,76 +78,200 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-base">
-      {/* Injeção invisível do Script de SEO */}
+    <div className="flex min-h-screen flex-col bg-base">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd),
+        }}
       />
 
-      <main className="flex-grow pt-32 pb-20 px-4 md:px-12 z-20 relative">
-        <article className="max-w-4xl mx-auto">
-          
-          {/* NAVEGAÇÃO DE RETORNO */}
-          <Link 
-            href="/blog"
-            className="group font-mono text-xs font-bold text-support uppercase flex items-center gap-2 mb-12 hover:text-shock transition-colors w-fit"
-          >
-            <span className="text-shock group-hover:-translate-x-1 transition-transform">{"<-"}</span>
-            RETURN TO DIRECTORY
-          </Link>
+      <main className="relative z-20 flex-grow px-4 pb-20 pt-32 md:px-12">
+        <article className="mx-auto max-w-4xl">
+          <div className="mb-12">
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-5 flex flex-wrap items-center gap-2 font-mono text-xs uppercase"
+            >
+              <Link
+                href="/"
+                className="text-support hover:text-shock"
+              >
+                Home
+              </Link>
 
-          {/* CABEÇALHO DO ARTIGO */}
+              <span className="text-shock">/</span>
+
+              <Link
+                href="/blog"
+                className="text-support hover:text-shock"
+              >
+                Blog
+              </Link>
+
+              <span className="text-shock">/</span>
+
+              <span className="max-w-[260px] truncate text-text">
+                {post.title}
+              </span>
+            </nav>
+
+            <Link
+              href="/blog"
+              className="group flex w-fit items-center gap-2 font-mono text-xs font-bold uppercase text-support transition-colors hover:text-shock"
+            >
+              <span className="text-shock transition-transform group-hover:-translate-x-1">
+                {"<-"}
+              </span>
+              Return to directory
+            </Link>
+          </div>
+
           <header className="mb-12 border-b-[8px] border-support pb-12">
-            <div className="flex gap-4 items-center mb-6">
-              <span className="font-mono text-xs md:text-sm text-shock uppercase font-bold border-[2px] border-shock px-2 py-1">
+            <div className="mb-6 flex flex-wrap items-center gap-3">
+              <span className="border-[2px] border-shock px-2 py-1 font-mono text-xs font-bold uppercase text-shock md:text-sm">
                 STATUS: DEPLOYED
               </span>
-              <span className="font-mono text-xs md:text-sm text-support uppercase font-bold">
-                DATE: {post.date}
+
+              <span className="font-mono text-xs font-bold uppercase text-text md:text-sm">
+                AUTHOR: ZANVEXIS ENGINEERING
               </span>
+
+              <span className="font-mono text-xs font-bold uppercase text-text md:text-sm">
+                PUBLISHED: {post.date}
+              </span>
+
+              {post.updated && (
+                <span className="font-mono text-xs font-bold uppercase text-text md:text-sm">
+                  UPDATED: {post.updated}
+                </span>
+              )}
             </div>
 
-            <h1 
-              className="font-title text-4xl md:text-6xl uppercase text-text leading-none mb-6" 
-              style={{ textShadow: '4px 4px 0px var(--color-shock)' }}
+            <h1
+              className="mb-6 font-title text-4xl uppercase leading-none text-text md:text-6xl"
+              style={{
+                textShadow: "4px 4px 0px var(--color-shock)",
+              }}
             >
               {post.title}
             </h1>
-            
-            <p className="font-mono text-support text-base md:text-lg uppercase leading-relaxed max-w-2xl">
+
+            <p className="max-w-2xl font-mono text-base uppercase leading-relaxed text-support md:text-lg">
               {post.description}
             </p>
           </header>
 
-          {/* IMAGEM DE CAPA */}
           {post.image && (
-            <div className="w-full h-auto aspect-video border-[4px] border-text bg-support mb-16 overflow-hidden shadow-[8px_8px_0px_#000]">
-              <img 
-                src={post.image} 
+            <div className="mb-16 aspect-video h-auto w-full overflow-hidden border-[4px] border-text bg-support shadow-[8px_8px_0px_#000]">
+              <img
+                src={post.image}
                 alt={`Cover mapping for ${post.title}`}
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                className="h-full w-full object-cover grayscale transition-all duration-500 hover:grayscale-0"
               />
             </div>
           )}
 
-          {/* CORPO DO TEXTO ESTILIZADO (Estilo brutalista injetado via classes CSS pai) */}
-          <div className="
-            font-body text-text 
-            [&>p]:mb-6 [&>p]:leading-relaxed [&>p]:text-lg [&>p]:text-support
-            [&>h2]:font-title [&>h2]:text-3xl [&>h2]:uppercase [&>h2]:mt-16 [&>h2]:mb-6 [&>h2]:text-text
-            [&>h3]:font-mono [&>h3]:text-xl [&>h3]:uppercase [&>h3]:mt-12 [&>h3]:mb-4 [&>h3]:text-shock
-            [&>ul]:list-square [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-2 [&>ul>li]:text-support
-            [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-2 [&>ol>li]:text-support
-            [&>strong]:text-text [&>strong]:font-bold
-            [&>blockquote]:border-l-[4px] [&>blockquote]:border-shock [&>blockquote]:pl-4 [&>blockquote]:py-2 [&>blockquote]:my-8 [&>blockquote]:bg-support/5 [&>blockquote>p]:text-text [&>blockquote>p]:mb-0
-            [&>pre]:bg-black [&>pre]:border-[4px] [&>pre]:border-support [&>pre]:p-6 [&>pre]:overflow-x-auto [&>pre]:my-8 [&>pre]:shadow-[4px_4px_0px_var(--color-shock)]
-            [&>pre>code]:font-mono [&>pre>code]:text-sm [&>pre>code]:text-white
-            [&>code]:font-mono [&>code]:bg-support/20 [&>code]:text-shock [&>code]:px-1
-          ">
+          <div
+            className="
+              font-body text-text
+              [&>p]:mb-6 [&>p]:text-lg [&>p]:leading-relaxed [&>p]:text-support
+              [&>h2]:mb-6 [&>h2]:mt-16 [&>h2]:font-title [&>h2]:text-3xl [&>h2]:uppercase [&>h2]:text-text
+              [&>h3]:mb-4 [&>h3]:mt-12 [&>h3]:font-mono [&>h3]:text-xl [&>h3]:uppercase [&>h3]:text-shock
+              [&>ul]:mb-6 [&>ul]:list-square [&>ul]:pl-6 [&>ul>li]:mb-2 [&>ul>li]:text-support
+              [&>ol]:mb-6 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol>li]:mb-2 [&>ol>li]:text-support
+              [&>strong]:font-bold [&>strong]:text-text
+              [&>blockquote]:my-8 [&>blockquote]:border-l-[4px] [&>blockquote]:border-shock [&>blockquote]:bg-support/5 [&>blockquote]:py-2 [&>blockquote]:pl-4
+              [&>blockquote>p]:mb-0 [&>blockquote>p]:text-text
+              [&>pre]:my-8 [&>pre]:overflow-x-auto [&>pre]:border-[4px] [&>pre]:border-support [&>pre]:bg-black [&>pre]:p-6 [&>pre]:shadow-[4px_4px_0px_var(--color-shock)]
+              [&>pre>code]:font-mono [&>pre>code]:text-sm [&>pre>code]:text-white
+              [&>code]:bg-support/20 [&>code]:px-1 [&>code]:font-mono [&>code]:text-shock
+            "
+          >
             <MDXRemote source={post.content} />
           </div>
 
+          <section className="mt-10 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+            <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+              Zanvexis Services
+            </div>
+
+            <h2 className="mb-5 font-title text-3xl uppercase leading-tight text-text md:text-5xl">
+              Need help building secure technology?
+            </h2>
+
+            <p className="mb-8 max-w-2xl font-mono text-base leading-relaxed text-text md:text-lg">
+              Explore how Zanvexis helps teams build secure software, blockchain
+              systems, intelligent platforms, and high-performance infrastructure.
+            </p>
+
+            <Link
+              href="/services"
+              className="inline-flex border-[4px] border-black bg-shock px-6 py-4 font-mono text-sm font-bold uppercase tracking-wide text-black transition-all hover:-translate-y-1 hover:bg-identity hover:text-text"
+            >
+              Explore all services →
+            </Link>
+          </section>
+
+          <section className="relative mt-24 border-t-[6px] border-shock pt-10">
+  <div className="mb-8 flex items-end justify-between gap-6">
+    <div>
+      <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-shock">
+        Continue reading
+      </p>
+
+      <h2 className="mt-2 font-display text-3xl font-bold uppercase text-identity md:text-4xl">
+        Related articles
+      </h2>
+    </div>
+
+    <span className="hidden font-mono text-xs font-bold uppercase text-identity md:block">
+      [ 03 SIGNALS ]
+    </span>
+  </div>
+
+  <div className="grid gap-6 md:grid-cols-3">
+    {relatedPosts.map((relatedPost, index) => (
+      <Link
+        key={relatedPost.slug}
+        href={`/blog/${relatedPost.slug}`}
+        className="group relative flex min-h-[300px] flex-col justify-between overflow-hidden border-[3px] border-identity bg-base p-6 shadow-[8px_8px_0px_var(--color-shock)] transition-all duration-300 hover:-translate-y-2 hover:border-shock hover:bg-identity hover:shadow-[12px_12px_0px_var(--color-shock)]"
+      >
+        <div>
+          <div className="mb-8 flex items-center justify-between">
+            <span className="font-mono text-xs font-bold text-shock">
+              0{index + 1}
+            </span>
+
+            <span className="font-mono text-xs uppercase text-identity transition-colors group-hover:text-base">
+              {relatedPost.date}
+            </span>
+          </div>
+
+          <h3 className="font-display text-2xl font-bold uppercase leading-tight text-identity transition-colors group-hover:text-base">
+            {relatedPost.title}
+          </h3>
+
+          <p className="mt-4 line-clamp-3 text-sm leading-6 text-identity/80 transition-colors group-hover:text-base/80">
+            {relatedPost.description}
+          </p>
+        </div>
+
+        <div className="mt-8 flex items-center justify-between border-t-2 border-identity pt-4 transition-colors group-hover:border-base">
+          <span className="font-mono text-xs font-bold uppercase text-shock">
+            Read article
+          </span>
+
+          <span className="text-2xl text-shock transition-transform duration-300 group-hover:translate-x-2">
+            →
+          </span>
+        </div>
+
+        <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rotate-45 border-[6px] border-shock opacity-20 transition-all duration-300 group-hover:scale-150 group-hover:opacity-100" />
+      </Link>
+    ))}
+  </div>
+</section>
         </article>
       </main>
 
