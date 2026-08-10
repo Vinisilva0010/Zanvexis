@@ -29,20 +29,24 @@ export async function generateMetadata({
   return {
     title: `${post.title} | Zanvexis Core Logs`,
     description: post.description,
+    alternates: {
+  canonical: `https://www.zanvexis.com/blog/${params.slug}`,
+},
     openGraph: {
-      title: post.title,
-      description: post.description,
-      type: "article",
-      publishedTime: post.date,
-      modifiedTime: post.updated || post.date,
-      images: post.image ? [post.image] : [],
-    },
+  title: post.title,
+  description: post.description,
+  type: "article",
+  publishedTime: post.date,
+  modifiedTime: post.updated || post.date,
+  url: `https://www.zanvexis.com/blog/${params.slug}`,
+  images: post.image ? [`https://www.zanvexis.com${post.image}`] : [],
+},
     twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-      images: post.image ? [post.image] : [],
-    },
+  card: "summary_large_image",
+  title: post.title,
+  description: post.description,
+  images: post.image ? [`https://www.zanvexis.com${post.image}`] : [],
+},
   };
 }
 

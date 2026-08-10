@@ -49,7 +49,7 @@ That is why strong projects apply the same discipline internally that they expec
 Security is not just prevention. Detection and response matter just as much. Even mature teams miss things, integrations break, and assumptions fail under real market conditions.
 
 A serious crypto project should know how it will detect abnormal events: unusual wallet movements, failed invariant checks, abnormal withdrawal spikes, oracle anomalies, admin key usage, or frontend integrity changes. Just as important, it should know what happens next. Who gets paged? Who can pause what? Which wallets must rotate? How will users be notified? A protocol without an incident response plan is not secure — it is only untested.
-
+According to [OWASP](https://owasp.org/www-project-smart-contract-top-10/), most exploits come from access control failures, not compiler bugs.
 ## The correct mental model
 
 The right way to think about crypto security is simple: every place where trust, code, credentials, or money changes hands is part of the security model. That includes contracts, wallets, servers, domains, CI/CD pipelines, RPC assumptions, humans, vendors, and emergency controls.
