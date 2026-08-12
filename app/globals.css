@@ -4,9 +4,9 @@
 
 :root {
   /* Paleta Zanvexis Web3 */
-  --color-base: #f574b9;
+  --color-base: #f7dfec;
   --color-identity: #9286fa;
-  --color-shock: #FF4500; /* Laranja Ferrugem */
+  --color-shock: #f84a1a; /* Laranja Ferrugem */
   --color-support: #0e0d0d;
   --color-text: #030303;
 
@@ -222,7 +222,7 @@ body {
 
 
 :root {
-  --color-base: #fbe5f1;
+  --color-base: #fdd6ec;
   --color-identity: #9286fa;
   --color-shock: #ff4500;
   --color-text: #16131a;
@@ -413,4 +413,15 @@ hr {
     transparent 40%,
     rgba(14, 13, 13, 0.55) 100%
   );
+}
+
+
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
 }
