@@ -51,3 +51,18 @@ GoodFirms
 Crunchbase
 
 Porque esses três ajudam a Zanvexis a parecer uma empresa séria de serviço B2B, com perfil estruturado e mais chance de ser descoberta por clientes e por IA.
+
+
+
+
+
+
+
+
+
+https://www.upsilonit.com/product-studio
+Por que serve para você: é mais próxima do estilo “estúdio / parceiro de tecnologia”, com narrativa moderna de product studio e serviço premium para empresas B2B.
+
+5. SoftTeco
+https://softteco.com/iot
+Por que serve para você: tem foco em IoT services, integração, segurança e compliance, que combina diretamente com a parte de IoT/IIoT da Zanvexis.

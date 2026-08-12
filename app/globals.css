@@ -4,7 +4,7 @@
 
 :root {
   /* Paleta Zanvexis Web3 */
-  --color-base: #fbecf4;
+  --color-base: #f574b9;
   --color-identity: #9286fa;
   --color-shock: #FF4500; /* Laranja Ferrugem */
   --color-support: #0e0d0d;
@@ -222,7 +222,7 @@ body {
 
 
 :root {
-  --color-base: #fdf9fb;
+  --color-base: #fbe5f1;
   --color-identity: #9286fa;
   --color-shock: #ff4500;
   --color-text: #16131a;
@@ -401,4 +401,16 @@ hr {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-shock);
+}
+
+.vignette-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(14, 13, 13, 0.55) 100%
+  );
 }

@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 const TARGET_TEXT = "ZANVEXIS";
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
 
-const LOG_DATA_1 = "SIG: 4vJ9JU1bJJE96FWSJKv... // AEGIS_SANDBOX: ACTIVE // BLOCK: 241,502,119 // RUST_ENV: STABLE // HFT_ENGINE: OPTIMIZED // PING: 12ms // ";
-const LOG_DATA_2 = "INSTRUCTION: SYSTEM_PROGRAM // TX_FAIL: FALSE // LIQUIDITY_POOL: SYNCED // SHADOW_WEAVER: LISTENING // MEMORY_ALLOC: SAFE // ";
+const LOG_DATA_1 = "IDENTITY_LAYER: VERIFIED // TELEMETRY_TRUST: ACTIVE // EDGE_NODES: SYNCED // AI_AGENTS: SUPERVISED // UPTIME: 99.98% // ";
+const LOG_DATA_2 = "PROTOCOL: IOT_IIOT // DATA_INTEGRITY: TRUE // BLOCKCHAIN_LEDGER: SYNCED // ANOMALY_SCAN: LISTENING // SECURITY: ZERO_TRUST // ";
 
 export default function HeroSection() {
   const [displayText, setDisplayText] = useState("");
@@ -45,20 +45,23 @@ export default function HeroSection() {
 
   return (
     <section className="relative w-full h-screen flex flex-col items-center justify-center bg-base overflow-hidden border-b-[4px] md:border-b-[8px] border-support selection:bg-shock selection:text-base">
-      
+
       {/* TEXTURA DE RUÍDO */}
       <div className="noise-overlay"></div>
 
-      {/* NOVO EFEITO: TÚNEL 3D (Zs vindo do infinito) */}
+      {/* VINHETA ESCURA */}
+      <div className="vignette-overlay"></div>
+
+      {/* TÚNEL 3D (Zs vindo do infinito) */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <div 
-          className="animate-zoom-void font-title text-transparent leading-none" 
+        <div
+          className="animate-zoom-void font-title text-transparent leading-none"
           style={{ WebkitTextStroke: '2px var(--color-support)', fontSize: '25vh' }}
         >
           Z
         </div>
-        <div 
-          className="animate-zoom-void zoom-delay font-title text-transparent leading-none" 
+        <div
+          className="animate-zoom-void zoom-delay font-title text-transparent leading-none"
           style={{ WebkitTextStroke: '2px var(--color-support)', fontSize: '25vh' }}
         >
           Z
@@ -94,28 +97,28 @@ export default function HeroSection() {
       <div className={`absolute inset-0 z-10 pointer-events-none transition-opacity duration-1000 ${isDecoded ? "opacity-100" : "opacity-0"}`}>
         <div className="absolute top-[8%] right-[2%] md:top-[18%] md:right-[10%] animate-float-brutal scale-75 md:scale-100" style={{ '--rotation': '4deg', animationDelay: '0s' } as React.CSSProperties}>
           <div className="bg-base border-2 border-support px-2 md:px-3 py-1 font-mono text-[10px] md:text-xs text-support shadow-hard">
-            [ RUST // ANCHOR_PROTOCOL ]
+            [ IOT // IIOT // EDGE_AI ]
           </div>
         </div>
         <div className="absolute bottom-[18%] left-[2%] md:bottom-[28%] md:left-[8%] animate-float-brutal scale-75 md:scale-100" style={{ '--rotation': '-3deg', animationDelay: '1s' } as React.CSSProperties}>
           <div className="bg-base border-2 border-support px-2 md:px-3 py-1 font-mono text-[10px] md:text-xs text-shock shadow-hard">
-            [ SHADOW_WEAVER :: HFT ]
+            [ DIGITAL_IDENTITY :: TRUST ]
           </div>
         </div>
         <div className="absolute top-[70%] right-[2%] md:top-[65%] md:right-[18%] animate-float-brutal scale-75 md:scale-100" style={{ '--rotation': '2deg', animationDelay: '2s' } as React.CSSProperties}>
           <div className="bg-identity border-2 border-support px-2 md:px-3 py-1 font-mono text-[10px] md:text-xs text-text shadow-hard">
-            [ SOLANA_MAINNET_BETA ]
+            [ AGENTIC_AI // BLOCKCHAIN ]
           </div>
         </div>
       </div>
 
-      {/* O NOME COLOSSAL (Com Container de Pulso e whitespace-nowrap) */}
+      {/* O NOME COLOSSAL */}
       <div className={`z-20 flex w-full justify-center px-2 md:px-4 cursor-crosshair transition-transform duration-300 ${isDecoded ? "animate-pulse-mechanical" : ""}`}>
-        <h1 
+        <h1
           className={`hover-glitch font-title text-[clamp(2.5rem,14vw,22rem)] whitespace-nowrap leading-[0.8] tracking-tight md:tracking-tighter uppercase m-0 transition-all duration-700 text-center ${
             isDecoded ? "text-text" : "text-shock"
           }`}
-          style={{ 
+          style={{
             textShadow: isDecoded ? "6px 6px 0px var(--color-shock)" : "none",
             WebkitTextStroke: isDecoded ? "none" : "2px var(--color-shock)"
           }}
@@ -125,17 +128,17 @@ export default function HeroSection() {
       </div>
 
       {/* RÓTULO TÉCNICO */}
-      <div 
+      <div
         className={`absolute top-4 left-4 md:top-12 md:left-12 font-mono text-[8px] md:text-xs text-support uppercase tracking-widest transition-opacity duration-1000 ${
           isDecoded ? "opacity-100" : "opacity-0"
         }`}
       >
-        [ STATUS: CORE ONLINE ]<br/>
+        [ STATUS: PHYSICAL-TO-DIGITAL TRUST ]<br/>
         [ SECURE CONNECTION ]
       </div>
 
       {/* INDICADOR FÍSICO DE SCROLL */}
-      <div 
+      <div
         className={`absolute bottom-0 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 md:gap-4 transition-all duration-1000 ${
           isDecoded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}
