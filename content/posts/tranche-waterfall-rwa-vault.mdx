@@ -1,13 +1,14 @@
 ---
 title: "How to design a tranche waterfall without breaking your vault"
 date: "2026-02-22"
+updated: "2026-08-10"
 description: "A practical guide to tranche waterfall design, loss ordering, and accounting edge cases for serious RWA vaults."
 image: "/images/8.png"
 ---
 
-A lot of DeFi teams talk about **senior** and **junior** tranches as if adding two tokens automatically creates structured risk. It does not. A tranche system only works when the vault has a precise and internally consistent **waterfall** that defines how profits, losses, withdrawals, and redemptions are processed under both normal and stressed conditions.
+A lot of [DeFi](https://ethereum.org/en/defi/) teams talk about **senior** and **junior** tranches as if adding two tokens automatically creates structured risk. It does not. A tranche system only works when the vault has a precise and internally consistent **[waterfall](https://www.investopedia.com/terms/w/waterfallconcept.asp)** that defines how profits, losses, withdrawals, and redemptions are processed under both normal and stressed conditions.
 
-This matters even more in RWA vaults. In traditional private funds and structured products, distribution waterfalls define who gets paid first, who absorbs losses first, and how cash moves once thresholds are reached. If the on-chain version of that logic is incomplete, ambiguous, or mathematically fragile, the vault is not implementing risk segmentation — it is implementing confusion.
+This matters even more in [RWA](https://solana.com/news/rwa-solana) vaults. In traditional private funds and [structured products](https://www.investopedia.com/terms/s/structurednote.asp), distribution waterfalls define who gets paid first, who absorbs losses first, and how cash moves once thresholds are reached. If the on-chain version of that logic is incomplete, ambiguous, or mathematically fragile, the vault is not implementing risk segmentation — it is implementing confusion.
 
 ## A tranche waterfall is an ordering function
 
@@ -74,10 +75,61 @@ For STRATA, the tranche waterfall is not a cosmetic feature added on top of a ge
 
 That is why a robust RWA vault is not just about tokenizing assets or plugging into a yield source. It is about designing a capital ordering function that remains coherent under stress. When the waterfall is explicit, measurable, and enforced at the accounting layer, tranches become a real risk primitive. Without that, they are just labels on a UI.
 
-
 ---
 
-If you need help hardening the off-chain side of your crypto project
-(wallets, backend, domains, or incident response), you can request a
-security-focused engagement through the [Services](/services) page or
-reach out directly via the [Contact](/contact) terminal.
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is a distribution waterfall in a tranched RWA vault?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      A distribution waterfall is a deterministic accounting algorithm that dictates the exact sequence of capital, yield, and loss allocations between senior and junior tranches during both normal operations and liquidation events.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why must realized losses be processed before non-emergency user redemptions?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Processing redemptions before applying portfolio impairment allows early exiters to redeem at inflated share values, socializing the loss onto remaining depositors and compromising the junior first-loss buffer.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does share pricing differ between senior and junior tranches after an impairment event?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Each tranche maintains distinct share accounting. When an impairment occurs, the junior asset base absorbs the loss first, decreasing junior share value while preserving senior share value as long as the junior buffer remains unexhausted.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What accounting separation is necessary to prevent dilution in tranched credit vaults?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Vaults must strictly segregate initial principal, accrued unpaid yield, and realized portfolio impairment into separate accounting states rather than aggregating them into a single total assets metric.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help build and audit tranched credit waterfalls and Solana RWA smart contracts?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering Anchor-based Solana protocols, tranched credit waterfalls, zero-knowledge compliance integrations, and performing comprehensive security audits.
+    </div>
+  </div>
+</section>
+
+If you need help designing, auditing, or hardening the security architecture of an RWA vault (tranched credit waterfalls, capital buffer mechanics, compliance flows, or smart contract logic), you can request an engineering engagement through the [Services](/services) page or reach out directly via the [Contact](/contact) terminal.

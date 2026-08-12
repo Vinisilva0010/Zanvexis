@@ -1,6 +1,7 @@
 ---
 title: "AI agents need boring Go infrastructure underneath"
 date: "2026-05-25"
+updated: "2026-08-10"
 description: "How to plug AI agents into a Go-based crypto/fintech stack without turning your platform into an ungoverned black box."
 image: "/images/43.png"
 ---
@@ -17,7 +18,7 @@ In practice, that means exposing a set of well-scoped “agent APIs” from your
 
 ## Governance and risk stay in Go
 
-Agentic AI is good at exploring options, chaining tools, and reacting to feedback. It is bad at bearing regulatory responsibility. Governance and risk have to live in deterministic code, with predictable behavior and clear audit logs. That is exactly the profile of the risk and policy services you have (or should have) in Go.
+Agentic AI is good at exploring options, chaining tools, and reacting to feedback. It is bad at bearing regulatory responsibility. Governance and risk have to live in deterministic code, with predictable behavior and clear audit logs. That is exactly the profile of the risk and policy services you have (or should have) in [Go](https://go.dev/). According to the [OWASP LLM Top 10 Security Risks](https://owasp.org/www-project-top-ten/), preventing excessive agency and prompt manipulation requires placing hard authorization and risk boundaries outside the model layer.
 
 A simple model is: the agent suggests actions; Go services approve or reject them. The risk engine applies exposure and velocity limits. Custody services enforce policy and approvals. Compliance services run KYT, sanctions, or jurisdiction checks. The agent never bypasses these layers; it just experiences them as “sometimes my call fails with a clear reason”. That keeps the intelligence where it helps and the responsibility where it belongs.
 
@@ -39,3 +40,65 @@ It is tempting to think that if the interesting work is being done by a model or
 
 Go is a good language for that infrastructure because its strengths are exactly what AI agents lack: determinism, operational simplicity, clear concurrency, and predictable performance. Models can explore, adapt, and propose. Go services can enforce, reconcile, and keep books balanced. Together, they can build something that feels new to users without forgetting everything the industry has learned about safety over the last century.
 
+---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why should AI agents be treated as standard API callers rather than privileged execution engines?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Treating agents as standard callers forces all agent actions through existing authentication, validation, rate-limiting, and compliance checks. This prevents non-deterministic AI outputs from directly manipulating databases, raw private keys, or internal financial ledgers.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does a Go backend enforce risk management over non-deterministic AI agents?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      The Go backend operates as a deterministic gatekeeper using a "propose and validate" model. While the AI agent proposes financial or operational actions, the Go risk engine independently verifies portfolio limits, velocity thresholds, and sanction rules before executing any transaction.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is the difference between an agentic workflow and microservice infrastructure?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Agentic workflows leverage LLMs for reasoning, context classification, and tool orchestration. Microservice infrastructure consists of compiled Go services (APIs, ledgers, custody modules) that deterministically execute discrete steps with strict latency, concurrency, and error handling guarantees.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do you implement effective audit logging for AI-agent interactions?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Every API call triggered by an agent should carry structured metadata—including agent identity, model version, system prompt hash, and input context. The Go backend logs these parameters alongside execution results and triggered guardrails for compliance auditing.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help integrate autonomous AI agents into existing Go microservice architectures?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis engineers high-throughput Go backends, builds deterministic API guardrails for AI agents, configures agentic workflow orchestrators, and implements comprehensive compliance and audit logging.
+    </div>
+  </div>
+</section>
+
+If you need help hardening your Go infrastructure or integrating AI agents
+safely (API controls, deterministic guardrails, sandboxing, or audit logging),
+you can request a high-performance infrastructure engagement through the
+[Services](/services) page or reach out directly via the
+[Contact](/contact) terminal.

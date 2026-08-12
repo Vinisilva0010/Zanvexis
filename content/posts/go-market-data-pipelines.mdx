@@ -1,6 +1,7 @@
 ---
 title: "Go market data pipelines fail when teams confuse ingestion with understanding"
 date: "2026-06-12"
+updated: "2026-08-10"
 description: "Why market data pipelines in Go need stronger thinking about normalization, freshness, contracts, backpressure, and downstream semantics rather than just faster ingestion."
 image: "/images/55.png"
 ---
@@ -31,7 +32,7 @@ A market data system should not only move information. It should be honest about
 
 If one part of the system falls behind, what happens next says a lot about the architecture. Does the pipeline block upstream readers. Does it drop messages silently. Does it buffer until latency becomes meaningless. Does it degrade selectively. Does it protect critical consumers while sacrificing less important ones. These are not implementation details. They are business and risk decisions expressed in engineering form.
 
-This is one reason Go is useful here. It is well suited to building concurrent services with explicit communication patterns, bounded queues, worker coordination, and operationally understandable code. But the language does not solve the architectural question by itself. Teams still need to decide whether the system values completeness, freshness, recoverability, or isolation most in each part of the pipeline. A fast language cannot rescue an ambiguous stance on failure.
+This is one reason [Go](https://go.dev/) is useful here. Using [Go concurrency primitives](https://go.dev/doc/), it is well suited to building concurrent services with explicit communication patterns, bounded queues, worker coordination, and operationally understandable code. But the language does not solve the architectural question by itself. Teams still need to decide whether the system values completeness, freshness, recoverability, or isolation most in each part of the pipeline. A fast language cannot rescue an ambiguous stance on failure.
 
 ## Internal contracts matter more than exchange adapters
 
@@ -74,6 +75,61 @@ That means enforcing internal contracts, guarding freshness, making backpressure
 Teams that understand this stop treating ingestion as the finish line. They treat it as the beginning of a responsibility: turning messy exchange output into trustworthy internal state. That is the point where a Go market data pipeline stops being a collector and starts becoming infrastructure.
 
 ---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is raw data ingestion insufficient for trading platforms?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Raw ingestion merely ingests exchange messages. Without explicit normalization—such as unified symbol mapping, strict timestamp policies, and price precision handling—downstream strategies and risk engines will make conflicting assumptions about market state.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does data freshness differ from message throughput in market data pipelines?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Throughput measures the total volume of messages processed per second, whereas freshness measures the latency between exchange event creation and downstream visibility. A high-throughput pipeline delivering stale or delayed data leads to incorrect trading decisions.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is the purpose of explicit backpressure in Go market data architectures?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Backpressure forces the pipeline to handle consumer slowdowns deterministically. Instead of silently dropping messages or building unbounded memory buffers that destroy latency, explicit backpressure protects critical risk and execution consumers.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why should market data normalization occur at the platform layer rather than inside individual strategies?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Normalizing data at the platform layer creates a single source of market truth. If each strategy interprets venue quirks independently, the platform loses coherence, debugging becomes difficult, and risk engines lag actual market state.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help design and optimize high-throughput Go market data pipelines?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering Go market data pipelines, venue adapters, normalization engines, freshness tracking systems, and backpressure strategy for algorithmic trading platforms.
+    </div>
+  </div>
+</section>
 
 If you need help designing or hardening market data infrastructure
 (exchange adapters, normalization layers, freshness guarantees,

@@ -1,13 +1,14 @@
 ---
 title: "On-chain KYC without a database: how SSI changes RWA compliance"
 date: "2026-02-15"
+updated: "2026-08-10"
 description: "Why self-sovereign identity is a better foundation for KYC, eligibility checks, and investor protections in institutional RWA yield protocols."
 image: "/images/4.png"
 ---
 
 Most RWA protocols talk about “KYC’ed investors” and “whitelisted wallets”. In practice, that usually means one thing: somewhere, there is a centralized database that maps wallet addresses to identity records, and the protocol relies on that opaque list to decide who gets in. It works until you need real transparency, cross-border compliance, or to prove to an auditor how a specific investor was allowed into a specific tranche.
 
-Self-sovereign identity (SSI) offers a different path. Instead of a central database deciding who you are, users and institutions carry **verifiable credentials** issued by trusted parties. These credentials can prove facts about identity, KYC status, jurisdiction, and risk profile without exposing underlying personal data to every protocol they touch. For institutional RWA yield, that is not a nice-to-have – it is the only way to scale.
+Self-sovereign identity (SSI) offers a different path. Instead of a central database deciding who you are, users and institutions carry **[verifiable credentials](https://www.w3.org/TR/vc-data-model-2.0/)** issued by trusted parties. These credentials can prove facts about identity, KYC status, jurisdiction, and risk profile without exposing underlying personal data to every protocol they touch. For institutional RWA yield, that is not a nice-to-have – it is the only way to scale.
 
 ## Why “on-chain KYC” is a misleading phrase
 
@@ -46,6 +47,61 @@ By basing “on-chain KYC” on SSI and verifiable credentials, STRATA aligns wi
 For RWA vaults that want to be more than a DeFi experiment, this is the difference between a marketing claim and a credible infrastructure layer. On STRATA, identity is not an afterthought. It is encoded as part of the protocol’s core machinery – without ever turning the blockchain into an identity database.
 
 ---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does Self-Sovereign Identity (SSI) enable KYC compliance without storing personal data on-chain?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      SSI separates identification from verification. Off-chain KYC providers issue cryptographically signed Verifiable Credentials directly to investors. Smart contracts verify zero-knowledge or selective disclosure proofs derived from these credentials without storing or reading raw PII on-chain.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why are static wallet whitelists inadequate for institutional RWA protocols?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Static whitelists rely on centralized off-chain databases, introducing sync latency across regions, lack of auditability, single points of failure, and difficulty enforcing complex cross-border jurisdiction or tranche-specific eligibility rules.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What role do Authorization PDAs play in STRATA's compliance architecture?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Authorization PDAs act as short-lived, on-chain permission tokens derived deterministically from off-chain credential verification. The Anchor smart contract enforces these PDAs as strict instruction constraints before permitting vault interactions.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can investors reuse Verifiable Credentials across multiple RWA platforms?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Because Verifiable Credentials adhere to open standards (such as W3C VC data models), an investor can complete KYC once with an accredited issuer and present cryptographic proofs to any compliant RWA vault accepting that issuer.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help build custom SSI and Verifiable Credential verification pipelines?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering Web3 identity pipelines, integrating W3C Verifiable Credentials, building zero-knowledge proof verifiers, and designing Anchor PDA access control systems for RWA protocols.
+    </div>
+  </div>
+</section>
 
 If you need help hardening the off-chain side of your crypto project
 (wallets, backend, domains, or incident response), you can request a

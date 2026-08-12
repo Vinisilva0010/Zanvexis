@@ -1,6 +1,7 @@
 ---
 title: "Async Rust is powerful, but easy to misuse"
 date: "2026-04-25"
+updated: "2026-08-10"
 description: "Why async Rust is a high-performance tool for I/O-bound systems, but easy to misuse through blocking calls, poor task boundaries, and unclear concurrency patterns."
 image: "/images/26.png"
 ---
@@ -19,7 +20,7 @@ That design is powerful because it gives you fine-grained control over concurren
 
 The most frequent async mistake in Rust is introducing blocking operations where they should not exist. A blocking call in async code can starve the entire executor: while one task waits on a blocking I/O operation, all other tasks on the same thread are also stuck.
 
-This is especially easy to miss because a blocking call can look identical to an async call from the outside. The compiler will not warn you that you are blocking the runtime. You have to understand which libraries are async, which are blocking, and what happens when you mix them. Using synchronous APIs in async code, or forgetting to offload CPU-intensive work to a blocking thread pool, can silently destroy performance and reliability.
+This is especially easy to miss because a blocking call can look identical to an async call from the outside. The compiler will not warn you that you are blocking the runtime. You have to understand which libraries are async, which are blocking, and what happens when you mix them. According to the official [Tokio documentation](https://tokio.rs/tokio/tutorial/spawning), offloading CPU-intensive or synchronous blocking operations to dedicated blocking thread pools is critical to prevent thread starvation. Using synchronous APIs in async code, or forgetting to offload heavy work, can silently destroy performance and reliability.
 
 ## Task boundaries matter more than you think
 
@@ -51,10 +52,64 @@ Async Rust is powerful, but it is also easy to misuse. The key is to treat it as
 
 When used carefully, async Rust is exceptional: it gives you high throughput, low memory usage, and concurrency that is safe by default. But that power comes with responsibility. Understanding the runtime, avoiding blocking calls, designing clear task boundaries, and investing in observability are not optional. They are the price of making async Rust work in production.
 
-
 ---
 
-If you need help hardening the off-chain side of your crypto project
-(wallets, backend, domains, or incident response), you can request a
-security-focused engagement through the [Services](/services) page or
-reach out directly via the [Contact](/contact) terminal.
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why are blocking calls particularly dangerous in async Rust?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Blocking calls stall the underlying executor thread. While a task waits on synchronous I/O or heavy CPU work, all other async tasks scheduled on that same thread are completely frozen, causing latency spikes and thread starvation.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      When should you spawn a Tokio task versus awaiting a future directly?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      You should spawn a task when you need concurrent background execution or independent lifecycle management. For sequential logic or lightweight operations, awaiting futures directly avoids scheduling overhead and complex ownership lifetimes.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do Rust futures manage state across await points?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      The Rust compiler transforms async functions into zero-cost state machines. Local variables needed across await points are stored inside the generated future struct, requiring careful management of references, lifetimes, and pinning.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What tools are essential for profiling async Rust in production?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Key tools include the tracing ecosystem for structured diagnostics, tokio-console for real-time task instrumentation, and async-aware profilers to pinpoint task starvation, resource contention, and hidden blocking calls.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help optimize async Rust applications and infrastructure?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering high-performance Rust backends, optimizing Tokio task boundaries, isolating blocking workloads, and building deep observability pipelines.
+    </div>
+  </div>
+</section>
+
+If you need help designing or optimizing high-performance async Rust systems
+(runtime configuration, task architecture, blocking isolation, or observability),
+you can request an infrastructure engagement through the [Services](/services) page
+or reach out directly via the [Contact](/contact) terminal.

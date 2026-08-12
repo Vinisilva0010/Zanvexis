@@ -1,6 +1,7 @@
 ---
 title: "Trading bots become brittle when architecture pretends every market is the same"
 date: "2026-06-17"
+updated: "2026-08-10"
 description: "Why serious trading bot infrastructure needs clear separation between exchange adapters, strategy logic, execution paths, risk controls, and observability instead of one-size-fits-all bots."
 image: "/images/57.png"
 ---
@@ -39,7 +40,7 @@ A lot of bots treat risk as something that can be captured entirely by parameter
 
 Real risk behavior comes from how the system treats exposure over time and across strategies. If one process is unaware of what another is doing, the overall platform can end up overleveraged or misaligned even if each component looks sensible in isolation. If risk decisions are encoded directly in each strategy, adjusting them requires code changes and redeployments instead of policy adjustments. If they are only consulted after orders are prepared, they may come too late.
 
-An architectural approach treats risk as its own concern. There is a place where exposure is aggregated, limits are defined, and actions are governed. Strategies can still carry their own local discipline, but they operate inside guardrails that belong to the platform. That separation makes it possible to adjust limits and policies without rewriting trading logic. It also makes the system easier to operate when something unexpected happens.
+An architectural approach treats risk as its own concern. There is a place where exposure is aggregated, limits are defined, and actions are governed. Strategies can still carry their own local discipline, but they operate inside guardrails that belong to the platform. According to the [CFTC](https://www.cftc.gov/), Automated Trading System (ATS) compliance guidelines mandate independent pre-trade risk controls and system safeguards before orders hit live execution paths. That separation makes it possible to adjust limits and policies without rewriting trading logic. It also makes the system easier to operate when something unexpected happens.
 
 ## Observability must describe behavior, not just uptime
 
@@ -53,7 +54,7 @@ Architecture shapes observability by deciding what to record and where. If signa
 
 It is tempting to imagine the perfect general-purpose bot: one system that handles every venue, every timeframe, every style, and every market structure. In practice, the closer a platform gets to that dream, the harder it becomes to maintain and evolve.
 
-Markets differ in ways that materially affect architecture. A Solana-based bot tuned for fast mempool events lives in a different world from a bot working on a centralized exchange with deeper order books and slower matching. A high-frequency arbitrage strategy has different requirements from a longer-horizon trend follower. Trying to force all of those modes into one generic architecture usually results in compromises that serve none of them well.
+Markets differ in ways that materially affect architecture. A [Solana](https://docs.solana.com/)-based bot tuned for fast transaction processing lives in a different world from a bot working on a centralized exchange with deeper order books and slower matching. A high-frequency arbitrage strategy has different requirements from a longer-horizon trend follower. Trying to force all of those modes into one generic architecture usually results in compromises that serve none of them well.
 
 A more realistic approach is to treat architecture as something that can be reused selectively. Shared infrastructure for data ingestion, risk, logging, and standard execution patterns can exist, but each bot type or market family has its own specific path. In other words, reuse the parts that actually benefit from unification and allow the rest to be specialized where it matters.
 
@@ -74,6 +75,61 @@ A brittle bot is a liability even when its PnL looks fine. It may have hidden ov
 Architecture is the way to address that liability before it becomes visible through loss. It offers a way to separate what should evolve from what should stay stable, to encode knowledge in structure instead of habit, and to design for the fact that every market is different. The strategy still matters. But without architecture, a trading bot remains just that: a clever script waiting for the wrong day.
 
 ---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is bundling strategy and infrastructure code dangerous for trading bots?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Bundling strategy logic with data ingestion, order execution, and risk management makes testing difficult, increases latency unpredictability, and creates cascading failure modes where a bug in one component breaks the entire system.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is the main role of exchange adapters in a trading architecture?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Exchange adapters serve as an isolation boundary that handles venue-specific quirks like rate limits, rounding rules, API fields, and error states, preventing venue complexity from leaking into strategy code.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How should risk management be integrated into trading bot architecture?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Risk management must exist as an independent architectural layer that aggregates global portfolio exposure, enforces systemic safety controls, and applies pre-trade guardrails across all active strategies.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is basic uptime monitoring insufficient for algorithmic trading bots?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      A bot can be online while actively losing capital due to rejected orders, stale data, or execution delays. Observability must track behavioral metrics, order fill rates, venue response times, and event flow.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help build or optimize custom trading bot infrastructure?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering high-performance trading bot architectures, robust exchange adapters, low-latency execution pipelines, isolated risk layers, and deep observability systems.
+    </div>
+  </div>
+</section>
 
 If you need help designing or hardening trading bot
 infrastructure (architecture, adapters, execution paths, risk layers,

@@ -1,6 +1,7 @@
 ---
 title: "When machines become LPs: DePIN treasuries and RWA yield"
 date: "2026-02-10"
+updated: "2026-08-10"
 description: "How DePIN and IoT networks use machine wallets, policy constraints, and RWA yield vaults to turn physical operations into programmable treasury flows."
 image: "/images/3.png"
 ---
@@ -11,7 +12,7 @@ For these machine-native networks, the question is no longer “how do we pay de
 
 ## The rise of agent and machine wallets
 
-By 2026, a meaningful slice of DeFi transactions already comes from agents and automated systems, not humans clicking around in a browser. These agents operate with their own wallets, sign transactions programmatically, and interact with protocols according to pre-defined policies. DePIN fits naturally into this evolution: every node, sensor, or gateway can be modeled as a semi-autonomous on-chain actor with recurring revenue and recurring costs. 
+By 2026, a meaningful slice of DeFi transactions already comes from agents and automated systems, not humans clicking around in a browser. These agents operate with their own wallets, sign transactions programmatically, and interact with protocols according to pre-defined policies. According to research on decentralized physical infrastructure networks from [Grayscale](https://research.grayscale.com/reports/the-real-world-how-depin-bridges-crypto-back-to-physical-systems-product), DePIN fits naturally into this evolution: every node, sensor, or gateway can be modeled as a semi-autonomous on-chain actor with recurring revenue and recurring costs. 
 
 In this model, a machine wallet is not just a balance. It is a programmable endpoint in a larger control system. Revenue from physical work flows in. Payments for compute, bandwidth, or maintenance flow out. The gap between those two streams — the free cash flow — is what can be allocated into **RWA yield vaults** like STRATA’s senior tranche. The challenge is making that allocation verifiable, compliant, and safe-by-design. 
 
@@ -40,6 +41,61 @@ The deeper shift is conceptual. In early DeFi, protocols treated wallets as anon
 STRATA’s integration path with DePIN is built around this idea. Machines do not need full access to every feature. They need a narrow, safe interface into senior RWA yield, guarded by identity proofs and strict policies. Humans — operators, treasurers, allocators — define the rules. Machine wallets execute within those boundaries. That is how “machines becoming LPs” stops being a meme and starts becoming a credible treasury primitive for decentralized infrastructure. 
 
 ---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What are machine wallets in DePIN ecosystems?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Machine wallets are programmatic, agentic endpoints embedded directly into hardware devices, sensors, or gateways. They automatically receive revenue from physical work, pay operational expenses, and allocate excess capital based on pre-set code constraints without requiring manual human intervention.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do policy-constrained treasury flows work for automated DePIN networks?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Policy-constrained treasury flows use smart contract logic or Program Derived Addresses (PDAs) to enforce hard financial rules on machine wallets—such as maintaining minimum operational liquidity reserves and enforcing risk exposure limits before auto-allocating surplus cash into yield vaults.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why are RWA senior tranches suitable for DePIN treasury management?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      DePIN networks already absorb high physical operational risk. RWA senior tranches provide low-volatility, real-world yields (backed by tokenized credit or Treasuries) protected by junior loss buffers, offering predictable risk-adjusted returns to sustain network runway.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How is accountability maintained when machines make financial decisions?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Accountability is enforced through self-sovereign identity and verifiable credentials. Machines present cryptographic proofs of network authorization and adherence to DAO-approved treasury parameters, creating a deterministic on-chain audit trail back to real-world operators.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help DePIN projects engineer automated machine treasury pipelines?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis builds and hardens Web3 infrastructure for DePIN and RWA protocols, including policy-constrained machine wallet architectures, automated RWA yield routing, and identity-backed permissioning.
+    </div>
+  </div>
+</section>
 
 If you need help hardening the off-chain side of your crypto project
 (wallets, backend, domains, or incident response), you can request a

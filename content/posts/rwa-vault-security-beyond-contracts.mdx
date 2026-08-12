@@ -1,19 +1,20 @@
 ---
 title: "RWA vault security is not just smart contract security"
 date: "2026-06-02"
+updated: "2026-08-10"
 description: "Why securing an RWA vault means thinking across legal structure, custody, compliance, oracle integrity, operational controls, and smart contract design at the same time."
 image: "/images/48.png"
 ---
 
-Real-world asset vaults are often described as if they were just another DeFi primitive. Stablecoins go in, a tokenized claim comes out, yield is distributed, and the rest looks like standard on-chain finance. That framing is convenient, but incomplete. An RWA vault is not only a smart contract system. It is a bridge between on-chain capital and off-chain rights, off-chain processes, custody relationships, compliance obligations, and real-world failure modes.
+Real-world asset vaults are often described as if they were just another [DeFi](https://ethereum.org/en/defi/) primitive. Stablecoins go in, a tokenized claim comes out, yield is distributed, and the rest looks like standard on-chain finance. That framing is convenient, but incomplete. An RWA vault is not only a smart contract system. It is a bridge between on-chain capital and off-chain rights, off-chain processes, custody relationships, compliance obligations, and real-world failure modes.
 
 That is why RWA vault security has to be treated differently from purely crypto-native protocol security. In a normal DeFi system, the main question is often whether the contracts behave correctly under adversarial conditions. In an RWA vault, that question is still important, but it is no longer enough. The more serious question is whether the entire structure, legal, operational, custodial, data, and technical, continues to mean what users think it means when the system is under pressure.
 
 ## The smart contract is only one layer of the vault
 
-A common mistake is to think of the vault contract as the vault itself. In practice, the contract is only the on-chain interface to a broader structure. The token represents a claim, or an economic relationship, tied to assets that exist somewhere else: in a custodian account, inside a fund, behind an SPV, under a servicing agreement, or inside another legal wrapper.
+A common mistake is to think of the vault contract as the vault itself. In practice, the contract is only the on-chain interface to a broader structure. The token represents a claim, or an economic relationship, tied to assets that exist somewhere else: in a custodian account, inside a fund, behind an [SPV](https://www.investopedia.com/terms/s/spv.asp), under a servicing agreement, or inside another legal wrapper.
 
-That distinction matters because a contract can be technically flawless and still sit on top of a weak structure. If the off-chain asset is not properly segregated, if the legal entity is not bankruptcy-remote, if redemption rights are vague, or if the servicing process is operationally weak, the token may continue to move on-chain while the underlying assumptions are already compromised. In other words, an RWA vault can remain functional at the smart contract level while becoming ambiguous at the asset-rights level.
+That distinction matters because a contract can be technically flawless and still sit on top of a weak structure. If the off-chain asset is not properly segregated, if the legal entity is not bankruptcy-remote, if redemption rights are vague, or if the servicing process is operationally weak, the token may continue to move on-chain while the underlying assumptions are already compromised. In other words, an RWA vault can remain functional at the [smart contract](https://ethereum.org/en/developers/docs/smart-contracts/) level while becoming ambiguous at the asset-rights level.
 
 ## Legal structure is part of the security model
 
@@ -33,7 +34,7 @@ Operational security becomes even more important when multiple providers are inv
 
 ## Oracles and reporting can break trust without breaking code
 
-A lot of crypto engineers think about oracles mainly in price-feed terms. But RWA systems depend on broader categories of truth: valuation, NAV updates, payment status, maturity events, servicing data, compliance status, reserve composition, and sometimes legal or administrative events that do not fit cleanly into standard DeFi assumptions.
+A lot of crypto engineers think about [oracles](https://chain.link/oracles) mainly in price-feed terms. But RWA systems depend on broader categories of truth: valuation, NAV updates, payment status, maturity events, servicing data, compliance status, reserve composition, and sometimes legal or administrative events that do not fit cleanly into standard DeFi assumptions.
 
 That creates a subtle problem. The vault contract may continue to execute exactly as written while consuming delayed, incomplete, or misleading off-chain information. In that scenario, no hack is required. Trust can degrade simply because the system’s representation of reality is no longer reliable enough for the token to mean what users think it means.
 
@@ -73,8 +74,59 @@ A secure vault is not one that merely avoids exploits. It is one that preserves 
 
 ---
 
-If you need help designing or hardening the security architecture of an
-RWA vault (legal-technical alignment, admin controls, compliance flows,
-oracle assumptions, or off-chain operational risk), you can request a
-security-focused engagement through the [Services](/services) page or
-reach out directly via the [Contact](/contact) terminal.
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is smart contract auditing alone insufficient for Real-World Asset (RWA) vaults?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      RWA vaults bridge on-chain logic with off-chain legal entities (SPVs), custodians, and servicing workflows. Even if smart contracts are bug-free, risks like improper asset segregation, weak bankruptcy resistance, or unaligned redemption rights can compromise investor capital.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does legal structure impact the technical security model of an RWA vault?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      The legal wrapper (SPV, trust, or fund) dictates enforcement paths, asset ownership, and insolvency protection. If off-chain legal rights do not strictly map to on-chain token permissions, the vault lacks legal-technical reconciliation under stress.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What specific oracle risks exist for RWA protocols compared to crypto-native DeFi?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Unlike simple crypto price feeds, RWA oracles must report complex off-chain state such as Net Asset Value (NAV) updates, principal repayments, default events, and audit attestations, making stale data detection and multi-source reporting critical.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How should emergency and admin powers be designed in permissioned RWA infrastructure?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Admin actions like contract pauses, forced transfers, or counterparty rotations should be restricted through multi-sig governance, time-locks, role-based access control, and explicit on-chain event emissions for full operational transparency.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help audit and design secure RWA vault architectures?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering RWA tokenization pipelines, legal-technical security alignment, permissioned access controls, off-chain data reconciliation, and protocol security audits.
+    </div>
+  </div>
+</section>
+
+If you need help designing, auditing, or hardening the security architecture of an RWA vault (legal-technical alignment, admin controls, compliance flows, oracle assumptions, or off-chain operational risk), you can request a security-focused engagement through the [Services](/services) page or reach out directly via the [Contact](/contact) terminal.

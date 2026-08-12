@@ -1,6 +1,7 @@
 ---
 title: "Three rules for not wrecking your Go platform when you add AI agents"
 date: "2026-05-26"
+updated: "2026-08-10"
 description: "A short, opinionated checklist for plugging AI agents into a Go-based fintech or crypto stack without losing control."
 image: "/images/44.png"
 ---
@@ -15,7 +16,7 @@ A good pattern is to expose a narrow set of agent-facing capabilities such as si
 
 ## Rule 2: Guardrails belong in infrastructure, not in prompts
 
-A prompt is not a control system. In a financial or crypto environment, real guardrails live in deterministic infrastructure: policy engines, approval workflows, spending limits, identity boundaries, and risk checks. Those controls should exist in code and services that can be versioned, tested, monitored, and audited over time.
+A prompt is not a control system. In a financial or crypto environment, real guardrails live in deterministic infrastructure: policy engines, approval workflows, spending limits, identity boundaries, and risk checks. According to the [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-ten/), relying solely on prompt instructions creates critical vulnerabilities such as prompt injection and excessive agency. Those controls should exist in code and services that can be versioned, tested, monitored, and audited over time.
 
 The clean operating model is this: the agent suggests, the platform decides. The model can propose a transfer, a rebalance, or a support action, but the Go services still enforce the real rules. If the model behaves badly, hallucinates, or misreads context, the infrastructure should be able to reject the action cleanly and consistently without depending on the model to “be careful.”
 
@@ -30,3 +31,66 @@ The point is not only to see whether the agent succeeds. It is to see how it fai
 AI agents become dangerous when they are treated like magic instead of software. The more autonomy they get, the more important it becomes to keep the surrounding platform boring, explicit, and constrained.
 
 That is why Go still makes sense underneath all the AI excitement. Models can reason, classify, and propose. Go services can enforce, log, reconcile, and keep the platform understandable when something goes wrong. The winning setup is not “AI everywhere.” It is AI sitting on top of infrastructure that still knows how to say no.
+
+---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why should AI agents interact with Go backends through standard REST/gRPC APIs?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Routing agents through standard API endpoints guarantees that all actions undergo the same authentication, rate limiting, validation rules, and audit logging as human users, preventing agents from acquiring unmonitored backdoors to database layers or key stores.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why are system prompts insufficient as primary security guardrails for AI agents?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      System prompts are non-deterministic and susceptible to prompt injection, hallucination, and context drift. Real financial and operational guardrails must be enforced deterministically in Go backend code, policy engines, and database constraints.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does a Go backend maintain control over agentic execution?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      By implementing a "propose and validate" pattern: AI agents issue intent proposals (e.g., rebalance, transfer), while Go services independently verify authorization, spending limits, risk policies, and state consistency before executing transactions.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What constitutes a realistic sandbox environment for testing AI agents?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      A realistic sandbox mirrors production APIs, contract specifications, rate limits, error states, and latency characteristics, allowing developers to observe how agents handle edge cases, API denials, and partial infrastructure outages without risk.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help integrate autonomous AI agents safely into Go platforms?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering high-performance Go backends, sandboxed AI agent runtime environments, deterministic policy engines, and secure API gateways for fintech and Web3 platforms.
+    </div>
+  </div>
+</section>
+
+If you need help hardening your Go infrastructure or integrating AI agents
+safely (API controls, deterministic guardrails, sandboxing, or audit logging),
+you can request a high-performance infrastructure engagement through the
+[Services](/services) page or reach out directly via the
+[Contact](/contact) terminal.

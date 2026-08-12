@@ -1,17 +1,18 @@
 ---
 title: "A Go-first architecture for modern crypto platforms"
 date: "2026-05-24"
+updated: "2026-08-10"
 description: "A practical high-level architecture for building a crypto platform in Go, from APIs to trading, wallets, custody, and banking rails."
 image: "/images/42.png"
 ---
 
-If you treat crypto as infrastructure instead of hype, the platform you need to build starts to look a lot like a modern fintech stack: clear APIs, reliable services, custody and compliance rails, and clean separation between products and the underlying plumbing. Go fits this world well because it was designed for building scalable, networked systems without a lot of ceremony.
+If you treat crypto as infrastructure instead of hype, the platform you need to build starts to look a lot like a modern fintech stack: clear APIs, reliable services, custody and compliance rails, and clean separation between products and the underlying plumbing. [Go](https://go.dev/) fits this world well because it was designed for building scalable, networked systems without a lot of ceremony.
 
 A Go-first architecture does not mean rewriting everything in one language. It means using Go as the backbone for the off-chain services that tie the platform together: APIs, trading workflows, risk, wallets, custody, and integration with banks and external venues. Other languages can live at the edges — smart contracts, matching engines, specialized analytics — while Go handles the day-to-day work of moving requests, enforcing rules, and keeping the system observable.
 
 ## 1. Edge and API layer
 
-At the edge of the platform sit the components that talk directly to users and clients: REST and WebSocket APIs, admin consoles, and partner integrations. In a Go-first stack, these are typically implemented as HTTP and gRPC services that terminate TLS, enforce authentication, and translate product-level operations into internal commands.
+At the edge of the platform sit the components that talk directly to users and clients: REST and WebSocket APIs, admin consoles, and partner integrations. In a Go-first stack, these are typically implemented as HTTP and [gRPC](https://grpc.io/) services that terminate TLS, enforce authentication, and translate product-level operations into internal commands.
 
 This layer stays intentionally thin. Its job is to validate inputs, apply basic rate limiting, attach identity and context, and then hand off to the right internal services. Because Go is comfortable under load and plays nicely with API gateways and service meshes, it works well here as a high-throughput, low-drama front door to the rest of the platform.
 
@@ -52,3 +53,64 @@ If you draw this architecture on a whiteboard, Go ends up as the spine running t
 It also leaves room for the future. As new products emerge — AI-assisted wallets, novel settlement rails, or tokenized real-world assets — they can often be integrated as new Go services in the existing architecture, reusing the same identity, custody, risk, and banking rails. The result is a platform that feels more like a living system than a collection of unrelated experiments.
 
 ---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is Go used as the core backbone for crypto platform architecture?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Go is engineered for networked, high-concurrency microservices with low memory footprint and simple operational requirements. It connects off-chain APIs, risk engines, wallet managers, and banking connectors seamlessly.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does a thin API edge layer benefit distributed Web3 microservices?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      A thin API edge layer handles authentication, TLS termination, input validation, and rate limiting before forwarding traffic, keeping core business microservices isolated and protected from raw external requests.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why should risk and compliance controls run in Go services rather than on-chain?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Go risk services execute pre-trade validation, exposure limits, and AML/KYT checks in-memory with sub-millisecond latency, preventing invalid or unauthorized transactions before they hit expensive or irreversible on-chain execution paths.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What role does Go play in wallet and custody orchestration?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Go acts as the orchestration layer around HSMs, MPC signers, and smart contract vaults. It enforces approval policies, manages transaction scheduling, and reconciles balances between internal ledgers and blockchains.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help design and implement a Go-first crypto architecture?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in designing modular Go architectures for Web3 platforms, including high-throughput API gateways, risk engines, custody orchestration pipelines, and banking integrations.
+    </div>
+  </div>
+</section>
+
+If you need help designing or building a Go-first crypto architecture
+(API gateways, order routing, risk engines, custody orchestration, or banking connectors),
+you can request a high-performance infrastructure engagement through the
+[Services](/services) page or reach out directly via the
+[Contact](/contact) terminal.

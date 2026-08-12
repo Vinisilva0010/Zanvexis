@@ -1,6 +1,7 @@
 ---
 title: "Most crypto teams are overprotected on-chain and underprotected off-chain"
-date: "2026-02-30"
+date: "2026-02-28"
+updated: "2026-08-10"
 description: "Why many crypto projects harden smart contracts while leaving wallets, domains, CI/CD, backend systems, and incident response dangerously exposed."
 image: "/images/10.png"
 ---
@@ -28,7 +29,7 @@ That includes:
 - cloud environments, API keys, and CI/CD tokens,
 - team devices and communication channels.
 
-Any one of these can become the bridge into user funds or protocol control. A compromised frontend can ask users to sign malicious approvals. A compromised backend can route users to the wrong contract or create invalid authorizations. A compromised domain can destroy trust in minutes even if the contracts themselves remain untouched.
+According to cybersecurity frameworks like the [OWASP API Security Project](https://owasp.org/www-project-api-security/) and [CISA Supply Chain Risk Management](https://www.cisa.gov/topics/information-communications-technology-supply-chain-security), third-party dependencies, API authorization flaws, and build pipelines represent high-value attack surfaces that bypass application logic. Any one of these can become the bridge into user funds or protocol control. A compromised frontend can ask users to sign malicious approvals. A compromised backend can route users to the wrong contract or create invalid authorizations. A compromised domain can destroy trust in minutes even if the contracts themselves remain untouched.
 
 ## Wallets and access paths are still the easiest win for attackers
 
@@ -57,6 +58,61 @@ Teams that understand this build differently. They reduce privilege overlap. The
 In crypto, being secure is not about proving your contracts are perfect. It is about making sure the rest of the business is not quietly undermining them.
 
 ---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why do crypto teams focus heavily on smart contract audits while neglecting off-chain security?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Smart contract audits produce visible artifacts like public PDFs and marketing badges. Off-chain security—such as credential management, DNS locking, and CI/CD secret rotation—is operational and less visible publicly, leading teams to optimize for marketing artifacts rather than complete threat coverage.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What components make up the modern off-chain attack surface for a Web3 project?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      The off-chain attack surface includes wallet signers, backend authorization APIs, frontend deployment pipelines, DNS/domain registrars, cloud infrastructure, API tokens, CI/CD runners, and internal team communication channels.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How can a compromised frontend or DNS record compromise a smart contract protocol?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Frontends generate transaction payloads for user signatures. If an attacker compromises the web host or DNS records, they can serve a tampered interface that tricks users or multisig signers into approving malicious token approvals or contract calls.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is the role of incident response in an off-chain security posture?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Incident response defines detection speed and containment playbooks. It ensures teams know who to page, which keys to revoke, which infrastructure to isolate, and how to communicate during an anomaly before damage escalates.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help secure the off-chain infrastructure of a crypto project?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in hardening off-chain crypto environments, including wallet access controls, backend authorization systems, CI/CD security, DNS protection, and incident response frameworks.
+    </div>
+  </div>
+</section>
 
 If you need help hardening the off-chain side of your crypto project
 (wallets, backend, domains, or incident response), you can request a

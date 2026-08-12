@@ -1,6 +1,7 @@
 ---
 title: "The real attack surface of a crypto company"
 date: "2026-03-05"
+updated: "2026-08-10"
 description: "Why the attack surface of a crypto company includes contracts, wallets, APIs, cloud systems, domains, vendors, and internal human access."
 image: "/images/11.png"
 ---
@@ -11,7 +12,7 @@ That includes the protocol, but it also includes wallets, signing devices, backe
 
 ## Attack surface is a living system
 
-A crypto company’s attack surface changes every time it adds a new wallet, new admin panel, new contractor, new cloud role, new npm package, new bridge integration, or new service provider. This is why a static checklist is never enough. Security in this context is not a one-time review. It is continuous attack surface management.
+A crypto company’s attack surface changes every time it adds a new wallet, new admin panel, new contractor, new cloud role, new npm package, new bridge integration, or new service provider. This is why a static checklist is never enough. According to [CISA](https://www.cisa.gov/), effective attack surface management requires continuous visibility over all digital assets, third-party dependencies, and access paths. Security in this context is not a one-time review. It is continuous attack surface management.
 
 The dangerous part is that growth usually expands exposure faster than teams realize. New features create new trust paths. New hires create new access paths. New integrations create new dependency paths. Over time, what looked like a clean protocol becomes a web of hidden privileges and external assumptions.
 
@@ -51,6 +52,62 @@ The most useful mental model is simple: every path that can influence user trust
 
 Strong crypto companies do not just secure contracts. They map control, reduce unnecessary exposure, constrain privilege, and assume that anything not explicitly hardened will eventually be tested. That is what it means to treat security as part of the business architecture instead of a post-launch accessory.
 
+---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What defines the full attack surface of a crypto company?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      The attack surface includes smart contracts, wallets, signing devices, backend APIs, cloud infrastructure, CI/CD pipelines, domain hosting, third-party vendors, and internal human access paths.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why are smart contract audits alone insufficient for overall security?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Smart contract audits only review on-chain logic. Attackers frequently bypass on-chain security by compromising frontends, backend authorization services, deployment pipelines, or admin signers.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do third-party vendors expand a crypto platform's threat model?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Vendors providing RPC nodes, analytics, or wallet infrastructure hold implicit trust. If a vendor's system is compromised, attackers can inject malicious telemetry, redirect traffic, or alter transaction inputs.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is the role of human access control in attack surface reduction?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Human targets are often exploited via phishing, credential leaks, or social engineering. Enforcing hardware-backed authentication, least privilege access, and role separation directly reduces internal attack vectors.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help map and secure off-chain crypto infrastructure?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis evaluates and hardens off-chain infrastructure, cloud IAM permissions, CI/CD pipelines, signer security, vendor risk models, and operational trust boundaries.
+    </div>
+  </div>
+</section>
 
 If you need help hardening the off-chain side of your crypto project
 (wallets, backend, domains, or incident response), you can request a

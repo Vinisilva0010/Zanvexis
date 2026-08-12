@@ -1,6 +1,7 @@
 ---
 title: "Most smart contract exploits start long before deployment"
 date: "2026-03-15"
+updated: "2026-08-10"
 description: "Why smart contract security is really about assumptions, invariants, permissions, and failure modes — not just audits before launch."
 image: "/images/15.png"
 ---
@@ -37,7 +38,7 @@ A contract should define privileged authority with painful clarity. Who can paus
 
 ## Business logic bugs are real security bugs
 
-One of the biggest mistakes in Web3 is treating only low-level technical flaws as security issues. Reentrancy, unchecked calls, and arithmetic bugs are important, but business logic failures are just as dangerous. If the protocol’s rules can be gamed while all functions behave “as coded,” the exploit is still real.
+One of the biggest mistakes in Web3 is treating only low-level technical flaws as security issues. [Reentrancy](https://solana.com/docs/programs/lang-rust#reentrancy), unchecked calls, and arithmetic bugs are important, but business logic failures are just as dangerous. If the protocol’s rules can be gamed while all functions behave “as coded,” the exploit is still real.
 
 This is especially important for vaults, lending systems, and RWA products. If deposits can happen against stale pricing, if redemptions can escape pending losses, if tranche logic can be bypassed through timing, or if authorization flows can be replayed outside their intended scope, then the issue is not cosmetic. The business logic itself has become the exploit surface.
 
@@ -45,11 +46,11 @@ This is especially important for vaults, lending systems, and RWA products. If d
 
 Most smart contracts do not live alone. They rely on oracles, token programs, external protocols, bridges, compliance systems, or off-chain services. Every dependency expands the failure surface.
 
-Good smart contract design asks hard questions about dependency failure. What happens if an oracle stalls? What if an external CPI target changes behavior? What if a backend issues malformed authorization data? What if an upgrade path is triggered under abnormal conditions? Security is not just about making the happy path work. It is about ensuring the contract fails in a way that limits damage when the outside world stops behaving as expected.
+Good smart contract design asks hard questions about dependency failure. What happens if an oracle stalls? What if an external [Cross-Program Invocation (CPI)](https://solana.com/docs/core/cpi) target changes behavior? What if a backend issues malformed authorization data? What if an upgrade path is triggered under abnormal conditions? Security is not just about making the happy path work. It is about ensuring the contract fails in a way that limits damage when the outside world stops behaving as expected.
 
 ## Anchor helps, but it does not remove responsibility
 
-On Solana, Anchor gives teams safer defaults and strong account validation patterns. That is a real advantage. Account ownership checks, signer requirements, PDA derivation, and account constraints can eliminate large classes of mistakes when used correctly.
+On [Solana](https://solana.com/), [Anchor](https://www.anchor-lang.com/) gives teams safer defaults and strong account validation patterns. That is a real advantage. Account ownership checks, signer requirements, [Program Derived Address (PDA)](https://solana.com/docs/core/pda) derivation, and account constraints can eliminate large classes of mistakes when used correctly.
 
 But Anchor is not a security substitute. If the underlying model is wrong, clean constraints only protect a flawed design. Teams still need to think carefully about seed derivation, authorization scope, account mutability, CPI trust boundaries, invariant testing, and privileged flows. Frameworks reduce certain implementation risks. They do not remove the need for protocol-level security thinking.
 
@@ -65,8 +66,61 @@ A secure smart contract is not just one that survives a checklist of known bugs.
 
 Teams that build this way do not just reduce exploits. They create protocols that are easier to audit, easier to reason about, and harder to break under stress. In smart contract systems, that is what maturity looks like.
 
+---
 
-If you need help hardening the off-chain side of your crypto project
-(wallets, backend, domains, or incident response), you can request a
-security-focused engagement through the [Services](/services) page or
-reach out directly via the [Contact](/contact) terminal.
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why do most smart contract exploits originate during the architectural design phase rather than in code implementation?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Exploits frequently stem from flawed trust assumptions, ambiguous permission boundaries, unhandled edge cases, and missing invariant checks rather than syntax or compiler errors.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is a smart contract invariant and why is it critical for protocol security?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      An invariant is a mathematical or logical condition that must remain strictly true across all protocol state transitions (e.g., total shares always matching vault assets). Enforcing invariants prevents subtle business logic exploits.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does the Anchor framework enhance smart contract security on Solana?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Anchor enforces declarative account validation, PDA seed verification, signer checks, and strict type safety, eliminating entire classes of low-level account substitution and deserialization vulnerabilities.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What role do safe failure modes play when integrating external dependencies like oracles or CPI targets?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Safe failure modes ensure that when external systems fail, stall, or provide bad data, the protocol gracefully pauses operations or limits access rather than executing on corrupt state or unhandled errors.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help audit or design secure smart contracts and protocol architectures on Solana?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in Anchor smart contract engineering, protocol architecture design, invariant testing, access control modeling, and comprehensive security audits for Solana protocols.
+    </div>
+  </div>
+</section>
+
+If you need help auditing, designing, or hardening your smart contracts, protocol architecture, or Anchor programs on Solana, you can request a security-focused engagement through the [Services](/services) page or reach out directly via the [Contact](/contact) terminal.

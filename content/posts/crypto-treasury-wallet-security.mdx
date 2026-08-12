@@ -1,6 +1,7 @@
 ---
 title: "Your treasury is not secure if one wallet can move everything"
 date: "2026-03-10"
+updated: "2026-08-10"
 description: "Why crypto treasury security depends on role separation, MPC or multisig controls, cold storage, approval flows, and founder-risk reduction."
 image: "/images/12.png"
 ---
@@ -19,7 +20,7 @@ That is exactly the wrong direction for a treasury that may eventually hold cust
 
 A lot of teams talk about **multisig** and **MPC** as if they were interchangeable. They are related, but they solve different operational problems.
 
-Multisig is good for explicit approval logic on-chain. It makes governance visible and enforces that multiple signatures are required before funds move. MPC changes how signing authority is created and distributed. Instead of assembling one full private key in one place, the wallet uses multiple key shares and collaborative signing. That makes MPC especially attractive for operational wallets and institutional custody flows where reducing single-key exposure matters.
+Multisig is good for explicit approval logic on-chain. Smart contract vaults like [Safe](https://safe.global/) make governance visible and enforce that multiple signatures are required before funds move. MPC changes how signing authority is created and distributed. Instead of assembling one full private key in one place, the wallet uses multiple key shares and collaborative signing. That makes MPC especially attractive for operational wallets and institutional custody flows where reducing single-key exposure matters.
 
 The best choice depends on the role of the wallet. A governance treasury may benefit from transparent multisig approvals. An operational treasury may benefit from MPC for smoother yet still segmented signing. In many serious setups, both models exist in different layers of the same treasury system.
 
@@ -68,7 +69,62 @@ The correct standard for a crypto treasury is simple: no single action, device, 
 
 The teams that scale safely are the ones that treat treasury design as part of core security engineering. They separate roles, split signing power, isolate capital pools, define approvals clearly, and assume that operational mistakes are not hypothetical. In crypto, treasury security is not an admin task. It is part of survival.
 
+---
 
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is single-wallet treasury control considered a critical risk?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Single-wallet ownership creates a single point of failure. A compromised device, leaked key, rogue insider, or operational mistake can result in the immediate and irreversible loss of the entire company's treasury.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is the difference between Multisig and MPC wallets for crypto treasuries?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Multisig wallets use smart contracts on-chain to mandate multiple explicit signers, offering high auditability. MPC (Multi-Party Computation) operates at the cryptographic layer, generating a single signature off-chain without assembling private keys, making it ideal for flexible multi-chain operations.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How should capital be bucketed within a mature crypto treasury architecture?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Capital should be segmented into three distinct tiers: highly restricted cold storage for strategic reserves, warm capital for planned treasury operations, and operational liquidity for day-to-day payments and protocol execution.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do clear approval policies reduce founder concentration risk?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Documented approval rules, role separation, and multi-party quorums ensure that critical treasury operations do not depend on a single founder's availability, device integrity, or judgment under pressure.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help structure secure crypto treasury workflows?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis designs and hardens institutional crypto treasury architectures, incorporating Multisig and MPC setups, tier-segmented capital structures, custom approval workflows, and role-based access controls.
+    </div>
+  </div>
+</section>
 
 If you need help hardening the off-chain side of your crypto project
 (wallets, backend, domains, or incident response), you can request a

@@ -1,6 +1,7 @@
 ---
 title: "A security stack for RWA vaults: from assets to smart contracts"
 date: "2026-02-07"
+updated: "2026-08-10"
 description: "Why serious RWA yield protocols need a layered security model that covers legal structure, custody, risk curation, and on-chain vault code."
 image: "/images/6.png"
 ---
@@ -13,7 +14,7 @@ A **RWA vault** is only as strong as its weakest layer. A perfect on-chain imple
 
 The bottom of the stack is the actual asset: credit, receivables, Treasuries, real estate, or something else. Here the questions are boring and extremely important: who owns the asset, how is it held, what happens in default, and what rights does the token actually represent.
 
-Institutional frameworks look for clear SPVs, enforceable contracts, and well-defined claim hierarchies. In a tranched structure, that means senior and junior token holders must map cleanly to real-world priority in cash flows and liquidation. If a vault promises “first-loss protection” on-chain but the legal wrapper does not recognize that structure, the senior tranche is marketing, not risk engineering.
+Institutional frameworks look for clear [SPVs](https://www.investopedia.com/terms/s/spv.asp), enforceable contracts, and well-defined claim hierarchies. In a tranched structure, that means senior and junior token holders must map cleanly to real-world priority in cash flows and liquidation. If a vault promises “first-loss protection” on-chain but the legal wrapper does not recognize that structure, the senior tranche is marketing, not risk engineering.
 
 ## Layer 2: custody, treasury operations, and key management
 
@@ -29,13 +30,13 @@ Some platforms formalize this as an investment committee. Others offer “curate
 
 ## Layer 4: identity, eligibility, and access control
 
-Identity and eligibility sit above risk curation, but they are tightly coupled. It is not enough to have a safe asset pool and good strategy; the protocol also needs to ensure the **right participants** end up in the **right tranches**. This is where self-sovereign identity, verifiable credentials, and Authorization PDAs enter the picture.
+Identity and eligibility sit above risk curation, but they are tightly coupled. It is not enough to have a safe asset pool and good strategy; the protocol also needs to ensure the **right participants** end up in the **right tranches**. This is where [self-sovereign identity](https://www.w3.org/TR/did-core/), [verifiable credentials](https://www.w3.org/TR/vc-data-model/), and Authorization [PDAs](https://solana.com/docs/core/pda) enter the picture.
 
 Instead of static whitelists, STRATA uses short-lived authorizations derived from SSI checks. That means access rules – who can touch senior, who is allowed into junior, which jurisdictions are permitted – are enforced on-chain, but remain anchored in real-world KYC and suitability processes. This layer protects both investors and the protocol from mis-selling and regulatory blind spots.
 
 ## Layer 5: the vault program itself
 
-At the top of the stack sits the on-chain vault code. This is the part that looks most like “DeFi”, and it is where Solana-specific engineering matters: PDAs, CPI patterns, token accounting, and gas/compute constraints. A vault program must define:
+At the top of the stack sits the on-chain vault code. This is the part that looks most like “DeFi”, and it is where [Solana](https://solana.com/)-specific engineering matters: PDAs, [CPI](https://solana.com/docs/core/cpi) patterns, token accounting, and gas/compute constraints. A vault program must define:
 
 - How deposits and redemptions are processed;
 - How shares and assets are accounted for;
@@ -52,7 +53,59 @@ Designing STRATA’s vault as just one layer in a larger security stack is inten
 
 ---
 
-If you need help hardening the off-chain side of your crypto project
-(wallets, backend, domains, or incident response), you can request a
-security-focused engagement through the [Services](/services) page or
-reach out directly via the [Contact](/contact) terminal.
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What are the 5 core layers of a comprehensive RWA vault security model?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      The 5 layers are: 1) Real-World Asset & Legal Wrapper (SPV structure), 2) Custody & Key Management, 3) Risk Curation & Underwriting, 4) Identity & Eligibility (SSI/Verifiable Credentials), and 5) On-Chain Vault Smart Contracts.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why does a smart contract audit fail to guarantee complete RWA protocol safety?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      A smart contract audit only verifies code execution. It cannot verify whether off-chain SPVs are bankruptcy-remote, whether custodians manage multi-sig keys securely, or whether legal claim priority matches on-chain tranche waterfalls.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do Authorization PDAs protect RWA vaults at the identity layer?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Authorization PDAs are short-lived, program-derived accounts created after off-chain SSI verification. The on-chain vault checks these PDAs before executing deposits or transfers, ensuring strict compliance without storing PII on-chain.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does STRATA enforce the tranche loss waterfall immutably on-chain?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      STRATA embeds senior and junior tranche loss allocation, principal preservation rules, and yield distribution directly into non-upgradeable Anchor smart contracts, preventing admin parameter tampering.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help audit or engineer multi-layered RWA security architectures?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering Anchor-based Solana protocols, designing permissioned RWA vault architectures, zero-knowledge compliance integrations, and performing comprehensive security audits.
+    </div>
+  </div>
+</section>
+
+If you need help designing, auditing, or hardening the security architecture of an RWA vault (legal-technical alignment, admin controls, compliance flows, oracle assumptions, or off-chain operational risk), you can request a security-focused engagement through the [Services](/services) page or reach out directly via the [Contact](/contact) terminal.

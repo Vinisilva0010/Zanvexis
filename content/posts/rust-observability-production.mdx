@@ -1,6 +1,7 @@
 ---
 title: "Why observability matters more when your system is written in Rust"
 date: "2026-04-28"
+updated: "2026-08-10"
 description: "Why tracing, metrics, and structured logs are essential for understanding async Rust systems in production."
 image: "/images/27.png"
 ---
@@ -19,11 +20,11 @@ That gap matters because production failures are often about behavior, not synta
 
 In async Rust, a simple line of text is often not enough. The useful unit of understanding is usually a request, a task, or a span of work that crosses multiple async boundaries. That is why structured logs, tracing spans, and metrics matter so much.
 
-The `tracing` ecosystem exists for exactly this reason. It lets teams collect structured event data with context, rather than dumping free-form text into logs. When combined with span propagation and metrics, it becomes much easier to answer questions like: where did time go, which dependency is slow, and which task is failing to complete?
+The [`tracing`](https://crates.io/crates/tracing) ecosystem exists for exactly this reason. It lets teams collect structured event data with context, rather than dumping free-form text into logs. When combined with span propagation and metrics, it becomes much easier to answer questions like: where did time go, which dependency is slow, and which task is failing to complete?
 
 ## `tokio-console` changes how async issues are debugged
 
-One of the most useful tools in the Rust async ecosystem is `tokio-console`, which provides a live view of tasks, resources, and scheduling behavior in Tokio-based applications. It is especially helpful when a service feels slow but traditional tools do not make the bottleneck obvious.
+One of the most useful tools in the Rust async ecosystem is [`tokio-console`](https://github.com/tokio-rs/console), which provides a live view of tasks, resources, and scheduling behavior in [`Tokio`](https://tokio.rs/)-based applications. It is especially helpful when a service feels slow but traditional tools do not make the bottleneck obvious.
 
 That kind of tooling matters because async issues are often invisible from the outside. A task may be waking repeatedly without making progress, a resource may be contended, or a future may be stuck in a state that only becomes obvious when you inspect the runtime. Observability makes those patterns visible instead of forcing teams to guess.
 
@@ -35,7 +36,7 @@ Rust encourages disciplined engineering at compile time, but observability prese
 
 ## Good observability should not pollute the core
 
-A healthy Rust observability setup should be strong without contaminating the domain model. Structured logging, tracing spans, OpenTelemetry exporters, and metrics collection should sit at the boundaries, not leak everywhere into business logic. That keeps the core code clean while still making the service inspectable.
+A healthy Rust observability setup should be strong without contaminating the domain model. Structured logging, tracing spans, [`OpenTelemetry`](https://opentelemetry.io/) exporters, and metrics collection should sit at the boundaries, not leak everywhere into business logic. That keeps the core code clean while still making the service inspectable.
 
 This separation matters because observability is infrastructure, not business logic. You want enough instrumentation to understand the system deeply, but not so much coupling that every core module becomes dependent on monitoring concerns. Rust’s layering and trait-based design make that separation easier to maintain.
 
@@ -45,10 +46,61 @@ For production teams, observability is not a nice extra. It is the difference be
 
 That is why observability matters more when your system is written in Rust. The language gives you stronger guarantees up front, but the production system still needs visibility, context, and explainability. In a serious backend, those are not optional qualities — they are what make the guarantees usable.
 
-
 ---
 
-If you need help hardening the off-chain side of your crypto project
-(wallets, backend, domains, or incident response), you can request a
-security-focused engagement through the [Services](/services) page or
-reach out directly via the [Contact](/contact) terminal.
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is compile-time safety in Rust not enough for production systems?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Compile-time checks guarantee memory and thread safety, but cannot prevent runtime performance issues such as async task starvation, lock contention, backpressure bottlenecks, or downstream network delays.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does the tracing crate differ from traditional logging in Rust?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Unlike traditional text logging, tracing collects structured, contextual spans that record execution flow across asynchronous boundaries, making it possible to track request lifecycles through concurrent tasks.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What role does tokio-console play in async Rust debugging?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      tokio-console provides real-time insights into Tokio async runtime internals, allowing developers to inspect yields, polling delays, task scheduling bottlenecks, and resource contention without altering business logic.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How can observability be integrated into Rust without cluttering core domain logic?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      By leveraging Rust's trait-based abstractions and span boundaries at system entry points, telemetry can be decoupled into wrapper layers and middleware rather than embedded in business code.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help build and audit high-performance Rust backends and observability architectures?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering async Rust systems, high-throughput backends, Tokio runtime optimizations, and production-grade observability pipelines.
+    </div>
+  </div>
+</section>
+
+If you need help building, optimizing, or instrumenting high-performance Rust backends, async architectures, or Tokio infrastructure, you can request an engineering engagement through the [Services](/services) page or reach out directly via the [Contact](/contact) terminal.

@@ -1,13 +1,14 @@
 ---
 title: "Wallets and custody in Go: building the part that actually holds the assets"
 date: "2026-05-23"
+updated: "2026-08-10"
 description: "How Go fits into the architecture of digital asset wallets and institutional custody platforms, and what makes this layer different from the rest of the stack."
 image: "/images/41.png"
 ---
 
 When people talk about crypto platforms, they often jump straight to trading, DeFi, or UX. But under every serious platform there is a quieter component that decides whether anything else matters: custody. Wallets and custody systems are where keys are managed, policies are enforced, and actual movement of assets is orchestrated. If this layer fails, nothing else in the platform really works.
 
-Go shows up a lot in this part of the stack because custody is as much about infrastructure discipline as it is about cryptography. A custody system needs to be boring in the best sense of the word: predictable, auditable, testable, and operable under stress. Go’s focus on simplicity, concurrency, and straightforward deployment maps well to that kind of work.
+[Go](https://go.dev/) shows up a lot in this part of the stack because custody is as much about infrastructure discipline as it is about cryptography. A custody system needs to be boring in the best sense of the word: predictable, auditable, testable, and operable under stress. Go’s focus on simplicity, concurrency, and straightforward deployment maps well to that kind of work.
 
 ## Custody is more than “a wallet service”
 
@@ -17,7 +18,7 @@ Go is a good fit for implementing this pipeline as a set of clear services. You 
 
 ## Key management needs operational discipline
 
-Keys are at the core of custody, but key management is not just a cryptographic problem. It is an operational one: who can request signatures, under what conditions, through which paths, and with which hardware or MPC components involved. Modern custody setups combine HSMs, MPC protocols, or TEEs with software that coordinates approvals and enforces policy.
+Keys are at the core of custody, but key management is not just a cryptographic problem. It is an operational one governed by strict standards such as the [NIST SP 800-57 key management guidelines](https://csrc.nist.gov/projects/key-management/key-management-guidelines): who can request signatures, under what conditions, through which paths, and with which hardware or MPC components involved. Modern custody setups combine [Hardware Security Modules (HSMs)](https://csrc.nist.gov/glossary/term/hardware_security_module_hsm), MPC protocols, or TEEs with software that coordinates approvals and enforces policy.
 
 Go’s strengths in building small, focused daemons and services help here. You can keep the actual signing surface as narrow as possible, implemented as a minimal Go service that speaks to HSMs or MPC nodes over audited channels, while surrounding it with higher-level Go services that handle policies, approvals, and business logic. That way, the most sensitive parts stay small and understandable, and the rest of the system can evolve more freely.
 
@@ -45,3 +46,65 @@ Every serious custody platform lives under the expectation that one day, someone
 
 Building custody in Go makes it easier to treat auditability as a design constraint instead of an afterthought. Services can emit structured logs for every step, correlate decisions with transaction IDs and approval records, and expose reporting APIs that reconstruct the full history of an asset’s movement. When code is relatively simple and uniform across services, those audit trails are easier to trust and maintain.
 
+---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is Go favored for building institutional wallet and custody systems?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Go provides compiled performance, strict typing, explicit concurrency, and operational simplicity. This makes custody pipelines—such as policy evaluation, signing coordination, and reconciliation—predictable, performant, and easy to audit.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do Go services integrate with Hardware Security Modules (HSMs) and MPC nodes?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Go custody architectures isolate signing logic into minimal, dedicated daemons that communicate with HSMs or MPC networks over secure, audited channels, strictly separating key storage from higher-level business rules.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is the role of a policy engine in institutional Web3 custody?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      A policy engine validates proposed transactions against governance constraints—such as volume caps, address whitelists, multi-step approval thresholds, and KYT/sanctions screening—before authorizing signature generation.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How are long-lived custody transactions managed in Go backends?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Go uses goroutines, channels, and worker pools to model asynchronous, multi-stage state machines that track transactions from initiation through approval, signing, chain broadcasting, and multi-block confirmation.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis assist in engineering custom Go custody and wallet infrastructure?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis designs and hardens institutional Go custody architectures, policy engines, HSM/MPC orchestration pipelines, and banking integration gateways.
+    </div>
+  </div>
+</section>
+
+If you need help designing or hardening custody infrastructure
+(policy engines, HSM/MPC orchestration, approval workflows, or banking connectors),
+you can request a high-performance infrastructure engagement through the
+[Services](/services) page or reach out directly via the
+[Contact](/contact) terminal.

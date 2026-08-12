@@ -1,6 +1,7 @@
 ---
 title: "The trust problem every RWA protocol ignores"
 date: "2026-02-02"
+updated: "2026-08-10"
 description: "Why self-sovereign identity in DeFi is the missing piece for institutional-ready RWA yield protocols."
 image: "/images/1.png"
 ---
@@ -11,13 +12,13 @@ Smart contracts execute rules. They guarantee that the code runs exactly as writ
 
 Most **RWA protocols in DeFi** handle this the same way Web3 has handled compliance so far: they don’t. Any wallet can interact. Trust is assumed off-chain. Regulatory control lives in a centralized database that neither users nor the market can actually audit.
 
-STRATA was designed from day one for a different world: vaults isolated in PDAs, immutable tranche waterfall, checked math throughout. That solves half of the problem: the yield and protection mechanics are transparent and verifiable. The other half is identity — and that is where **self-sovereign identity in DeFi** comes in.
+STRATA was designed from day one for a different world: vaults isolated in [Program Derived Addresses (PDAs)](https://solana.com/docs/core/pda), immutable tranche waterfall, checked math throughout. That solves half of the problem: the yield and protection mechanics are transparent and verifiable. The other half is identity — and that is where **self-sovereign identity in DeFi** comes in.
 
 ## What self-sovereign identity adds to a yield protocol
 
-Self-sovereign identity (SSI) is not a new idea in cryptography. It is new in how it is being applied to **RWA DeFi**.
+[Self-Sovereign Identity (SSI)](https://www.w3.org/TR/did-core/) is not a new idea in cryptography. It is new in how it is being applied to **RWA DeFi**.
 
-The core idea is simple: a user or machine can prove facts about themselves — KYC status, jurisdiction, risk suitability, role credentials — without exposing the underlying personal data. A **verifiable credential** is issued by a trusted party, held by the user, and presented to the protocol as a cryptographic proof. The protocol learns exactly what it needs to know to decide whether to execute the transaction. Nothing more.
+The core idea is simple: a user or machine can prove facts about themselves — KYC status, jurisdiction, risk suitability, role credentials — without exposing the underlying personal data. A **[verifiable credential](https://www.w3.org/TR/vc-data-model/)** is issued by a trusted party, held by the user, and presented to the protocol as a cryptographic proof. The protocol learns exactly what it needs to know to decide whether to execute the transaction. Nothing more.
 
 In STRATA’s design, this means the vault can require proof before accepting any operation — without storing identity data on-chain, without depending on a centralized database, and without pushing users through a traditional KYC flow that exposes sensitive information to yet another intermediary. The result is an **institutional RWA yield protocol** where identity and compliance are programmable, not just a policy page in the footer.
 
@@ -29,7 +30,7 @@ On devnet, letting any wallet access any tranche is acceptable: the goal is to t
 
 With an SSI layer, the rules stop being “social agreements” and become **enforceable on-chain**. Access to the senior tranche requires proof of KYC, jurisdiction eligibility, and AML clearance. Access to the junior tranche requires all of that *plus* explicit proof that the user has acknowledged and accepted the first-loss risk attached to that specific position.
 
-In practice, a wallet cannot simply “click and enter.” It must present valid credentials. If the proof fails, the transaction fails — regardless of what the frontend tries to push. The vault does not store the credential; instead, it checks a short-lived **Authorization PDA** that the backend creates after verifying the proof off-chain. The Anchor program validates this PDA before executing any movement. If the authorization is missing, invalid, or expired, the transaction reverts.
+In practice, a wallet cannot simply “click and enter.” It must present valid credentials. If the proof fails, the transaction fails — regardless of what the frontend tries to push. The vault does not store the credential; instead, it checks a short-lived **Authorization PDA** that the backend creates after verifying the proof off-chain. The [Anchor program](https://www.anchor-lang.com/) validates this PDA before executing any movement. If the authorization is missing, invalid, or expired, the transaction reverts.
 
 ## Machine wallets, DePIN, and automated policies
 
@@ -61,7 +62,59 @@ To see how this fits into the full protocol architecture — PDAs, authorization
 
 ---
 
-If you need help hardening the off-chain side of your crypto project
-(wallets, backend, domains, or incident response), you can request a
-security-focused engagement through the [Services](/services) page or
-reach out directly via the [Contact](/contact) terminal.
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is self-sovereign identity (SSI) essential for institutional RWA DeFi protocols?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      SSI enables participants to cryptographically prove compliance attributes (such as KYC, accredited status, or jurisdiction eligibility) using zero-knowledge verifiable credentials without exposing raw personal data on-chain or relying on centralized databases.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does STRATA enforce risk compliance across senior and junior tranches?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      STRATA uses short-lived Authorization PDAs generated after off-chain credential verification. The Anchor smart contract checks these PDAs on-chain before executing deposits, requiring senior tranche participants to prove KYC while junior tranche depositors must explicitly acknowledge first-loss risk.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is yield provenance in Real-World Asset tokenization?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yield provenance provides cryptographic traceability from physical revenue generation (such as DePIN device activity or corporate credit) down to vault yield distributions, enabling full auditability without violating user privacy.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How can machine wallets and DePIN networks safely interact with tranched yield vaults?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Autonomous IoT devices and machine wallets present verifiable network credentials to authorize automated treasury deposits into senior tranches according to pre-programmed risk and allocation policies.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help build or audit Solana-based RWA and DeFi protocols?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering Anchor smart contracts, high-throughput Solana backends, zero-knowledge compliance integrations, and conducting security-focused protocol audits.
+    </div>
+  </div>
+</section>
+
+If you need help building, auditing, or hardening Solana smart contracts, RWA architecture, or off-chain compliance infrastructure, you can request an engineering engagement through the [Services](/services) page or reach out directly via the [Contact](/contact) terminal.

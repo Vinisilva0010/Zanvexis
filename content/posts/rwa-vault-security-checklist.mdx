@@ -1,6 +1,7 @@
 ---
 title: "Before you deposit: a practical security checklist for RWA vaults"
 date: "2026-02-21"
+updated: "2026-08-10"
 description: "A pragmatic checklist for evaluating the security of RWA yield vaults, from legal structure and custody to oracle risk and smart contract design."
 image: "/images/7.png"
 ---
@@ -13,7 +14,7 @@ This post outlines a practical, opinionated checklist you can apply to any RWA y
 
 Start with the boring layer: what is the vault actually holding in the real world, and how?
 
-- Is there a clear legal wrapper (SPV, fund, note, etc.) with documented rights for token holders?
+- Is there a clear legal wrapper ([SPV](https://www.investopedia.com/terms/s/spv.asp), fund, note, etc.) with documented rights for token holders?
 - Do senior and junior tokens map cleanly to real-world priority in cash flows and liquidation?
 - What happens in default? Who makes decisions, and how are proceeds distributed?
 
@@ -31,7 +32,7 @@ You do not want a vault where multi-million exposure depends on one compromised 
 
 ## 3. Oracles and pricing
 
-RWA vaults often hide oracle risk behind “real-world valuation”. In reality, token prices and NAV updates still depend on systems that can fail or be manipulated.
+RWA vaults often hide [oracle](https://chain.link/oracles) risk behind “real-world valuation”. In reality, token prices and NAV updates still depend on systems that can fail or be manipulated.
 
 Key questions:
 
@@ -63,7 +64,7 @@ Basic questions:
 - Is there a real identity and eligibility layer (KYC, jurisdiction, suitability) or just a checkbox on a frontend?
 - Are these rules enforced on-chain, or can a custom integration bypass the frontend entirely?
 
-In STRATA’s model, this is handled by self-sovereign identity and Authorization PDAs: off-chain checks produce on-chain authorizations with narrow scope and expiry. The important part is not the buzzwords, but that the rules are enforced at the program level, not just in the UI.
+In STRATA’s model, this is handled by [self-sovereign identity](https://www.w3.org/TR/did-core/) and Authorization [PDAs](https://solana.com/docs/core/pda): off-chain checks produce on-chain authorizations with narrow scope and expiry. The important part is not the buzzwords, but that the rules are enforced at the program level, not just in the UI.
 
 ## 6. Vault smart contract design
 
@@ -75,7 +76,7 @@ Minimum checks:
 - Is the tranche waterfall and loss allocation logic transparent and fully specified?
 - Have known dangerous patterns been avoided (unbounded loops, re-entrancy vectors, fragile math, unsafe CPI flows)?
 
-On Solana, this also means understanding how PDAs, token accounts, and CPIs are used. A clean audit helps, but you should still be able to read a high-level description of the vault’s behavior under stress and see that the code matches that description.
+On [Solana](https://solana.com/), this also means understanding how PDAs, token accounts, and [CPIs](https://solana.com/docs/core/cpi) are used. A clean audit helps, but you should still be able to read a high-level description of the vault’s behavior under stress and see that the code matches that description.
 
 ## Using this checklist as a builder
 
@@ -85,7 +86,59 @@ STRATA’s architecture is intentionally aligned with this layered view: legal a
 
 ---
 
-If you need help hardening the off-chain side of your crypto project
-(wallets, backend, domains, or incident response), you can request a
-security-focused engagement through the [Services](/services) page or
-reach out directly via the [Contact](/contact) terminal.
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What are the key non-technical risks when evaluating an RWA yield vault?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Non-technical risks include bankruptcy remote structure of the SPV, legal ambiguity between on-chain tokens and real-world assets, custodian key centralization, and operational failure during asset redemption.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How should oracle failure modes be handled in RWA vault smart contracts?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Contracts should implement defensive fallback mechanisms such as automated deposit pauses, staleness thresholds, and multi-source verification rather than executing blindly on outdated NAV data.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is on-chain identity and eligibility enforcement critical for RWA tranches?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Enforcing KYC, accreditation, and jurisdiction checks at the smart contract level via authorization PDAs prevents regulatory non-compliance and ensures junior tranche first-loss risks are explicitly acknowledged.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What Solana-specific smart contract vectors should be audited in an RWA vault?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Key audit vectors include proper PDA seed derivation, account ownership validation, arithmetic overflow checks, re-entrancy prevention during Cross-Program Invocations (CPIs), and explicit privilege controls on admin instructions.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help audit or design RWA vault architectures and compliance pipelines?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering Anchor-based Solana protocols, designing permissioned RWA vault architectures, zero-knowledge compliance integrations, and performing comprehensive security audits.
+    </div>
+  </div>
+</section>
+
+If you need help designing, auditing, or hardening the security architecture of an RWA vault (legal-technical alignment, admin controls, compliance flows, oracle assumptions, or off-chain operational risk), you can request a security-focused engagement through the [Services](/services) page or reach out directly via the [Contact](/contact) terminal.

@@ -1,11 +1,12 @@
 ---
 title: "Rust doesn’t have exceptions — and that’s a feature"
 date: "2026-05-08"
+updated: "2026-08-10"
 description: "Why Rust’s explicit error handling with Result and Option leads to more reliable systems than hidden exception paths."
 image: "/images/33.png"
 ---
 
-Most mainstream languages normalize exceptions: you write happy-path code and throw when something goes wrong, hoping the right try/catch will catch it. Rust takes a very different approach. It does not have exceptions for recoverable errors. Instead, it uses the type system — `Result` and `Option` — to force errors into the explicit shape of your APIs.
+Most mainstream languages normalize exceptions: you write happy-path code and throw when something goes wrong, hoping the right try/catch will catch it. Rust takes a very different approach. It does not have exceptions for recoverable errors. Instead, it uses the type system — [`Result`](https://doc.rust-lang.org/std/result/) and [`Option`](https://doc.rust-lang.org/std/option/) — to force errors into the explicit shape of your APIs.
 
 That design is not just a stylistic choice. It pushes teams toward systems where failure is part of the contract instead of a side channel. A function that can fail returns `Result<T, E>`, a function that might legitimately have “no value” returns `Option<T>`, and the compiler makes you acknowledge both possibilities. In aggregate, that changes how you think about reliability.
 
@@ -17,9 +18,9 @@ That distinction lets APIs communicate much more precisely. A database lookup th
 
 ## The ? operator makes explicit handling practical
 
-If every `Result` had to be unwrapped manually, Rust’s error model would feel unbearably verbose. The `?` operator is what makes it ergonomic. It lets you propagate errors up the call stack concisely while still keeping them explicit in the type signature.
+If every `Result` had to be unwrapped manually, Rust’s error model would feel unbearably verbose. The [`?` operator](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html#a-shortcut-for-propagating-errors-the--operator) is what makes it ergonomic. It lets you propagate errors up the call stack concisely while still keeping them explicit in the type signature.
 
-Rather than a hidden throw, `?` is “return early with this error if it exists, otherwise keep going.” The caller can see from the function’s return type that errors may bubble up. Combined with tools like `thiserror` and `anyhow` for richer error types, this makes it possible to build robust error handling without drowning in boilerplate.
+Rather than a hidden throw, `?` is “return early with this error if it exists, otherwise keep going.” The caller can see from the function’s return type that errors may bubble up. Combined with tools like [`thiserror`](https://crates.io/crates/thiserror) and [`anyhow`](https://crates.io/crates/anyhow) for richer error types, this makes it possible to build robust error handling without drowning in boilerplate.
 
 ## Reliability improves when failure is visible in types
 
@@ -29,7 +30,7 @@ Rust’s approach makes potential failure part of the function signature. If a c
 
 ## Recoverable vs unrecoverable is a design choice
 
-Rust draws a line between **recoverable errors** (modeled with `Result`) and **unrecoverable errors** (modeled with `panic!`). A missing config file, a transient network failure, or a user input issue should usually be recoverable. An out-of-bounds access or a violated invariant is a bug and should probably crash.
+Rust draws a line between **recoverable errors** (modeled with `Result`) and **unrecoverable errors** (modeled with [`panic!`](https://doc.rust-lang.org/std/macro.panic.html)). A missing config file, a transient network failure, or a user input issue should usually be recoverable. An out-of-bounds access or a violated invariant is a bug and should probably crash.
 
 This distinction matters architecturally. It forces you to think about which conditions your system is expected to handle gracefully and which conditions indicate deeper defects. Over time, that leads to designs where panics are rare and meaningful, while `Result`-based errors are handled at appropriate boundaries with context.
 
@@ -47,7 +48,59 @@ By choosing `Result` and `Option` over exceptions, Rust trades a bit of convenie
 
 ---
 
-If you need help hardening the off-chain side of your crypto project
-(wallets, backend, domains, or incident response), you can request a
-security-focused engagement through the [Services](/services) page or
-reach out directly via the [Contact](/contact) terminal.
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why doesn't Rust use traditional exceptions for error handling?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Exceptions create hidden control-flow paths that allow errors to bypass caller awareness. Rust uses Result and Option to make recoverable error handling explicit in function signatures at compile time.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is the difference between Result and Option in Rust?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Option represents expected absence (either Some or None), while Result represents an operation outcome with detailed error context (Ok or Err).
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does the ? operator make error propagation ergonomic?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      The ? operator unwraps successful values or early-returns errors to the calling function, eliminating nested conditionals while keeping error propagation explicit in the type signature.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is the distinction between recoverable and unrecoverable errors in Rust?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Recoverable errors use Result to let the application handle or retry failed operations gracefully. Unrecoverable errors use panic! to halt execution when invariants are fundamentally violated or critical bugs occur.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help build and audit high-performance Rust systems and off-chain infrastructure?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering high-throughput Rust backends, smart contract protocols, sandboxed environments, and off-chain execution pipelines, as well as conducting security-focused technical code reviews.
+    </div>
+  </div>
+</section>
+
+If you need help building or auditing high-performance Rust systems, backend infrastructure, or custom protocols, you can request an engineering engagement through the [Services](/services) page or reach out directly via the [Contact](/contact) terminal.

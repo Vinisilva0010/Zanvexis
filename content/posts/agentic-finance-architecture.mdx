@@ -35,7 +35,7 @@ Without this separation, teams accidentally build systems where natural language
 
 Traditional financial and operational systems often inherit identity from people. A user logs in, a role is checked, an action is recorded, and accountability follows that human path. Agentic finance complicates that model because the actor is no longer always a person making each decision directly.
 
-As soon as agents begin acting across wallets, exchanges, treasury tools, internal APIs, and protocol interfaces, teams need a stronger answer to a simple question: who is this actor, exactly. Is the agent operating under a narrow task identity. Does it inherit scoped authority from a human owner. Does it hold its own machine identity. Can it prove which action came from which decision loop. Can the organization distinguish one agent’s permissions and outputs from another’s.
+As soon as agents begin acting across wallets, exchanges, treasury tools, internal APIs, and protocol interfaces, teams need a stronger answer to a simple question: who is this actor, exactly. Is the agent operating under a narrow task identity. Does it inherit scoped authority from a human owner. Does it hold its own machine identity. Can it prove which action came from which decision loop. Can the organization distinguish one agent's permissions and outputs from another's.
 
 These questions are not academic. They shape logging, approvals, forensics, revoke paths, and liability. If an agent can take action but the system cannot clearly explain under which identity, policy scope, and authority chain that action was performed, the platform is not ready for real autonomy.
 
@@ -51,7 +51,7 @@ A useful mental model is that the agent should not be trusted with raw freedom. 
 
 Some of the most ambitious designs use multiple agents rather than one: a supervisor, one or more specialists, market or research agents, execution agents, monitoring agents, compliance agents, and reporting agents. This can improve separation of concerns, but it also creates a second layer of risk.
 
-Once agents coordinate with one another, the system no longer fails only through one bad decision. It can fail through misunderstood handoffs, recursive loops, stale context being passed forward, inconsistent tool assumptions, or one agent amplifying another’s error. What looked like specialization can become distributed confusion if the orchestration layer is weak.
+Once agents coordinate with one another, the system no longer fails only through one bad decision. It can fail through misunderstood handoffs, recursive loops, stale context being passed forward, inconsistent tool assumptions, or one agent amplifying another's error. What looked like specialization can become distributed confusion if the orchestration layer is weak.
 
 That is why multi-agent finance systems need explicit task boundaries, message semantics, policy checkpoints, and observability over agent-to-agent coordination. The platform should be able to answer who proposed an action, who approved it, which tools were called, which limits were checked, and how the final execution path was assembled. Without that visibility, multi-agent systems become harder to trust precisely when they become more powerful.
 
@@ -71,6 +71,8 @@ That is a major mistake. In real financial systems, survivability matters at lea
 
 A production-ready agent is not simply one that can decide. It is one that can be watched, constrained, paused, audited, and narrowed without chaos. If a team cannot reconstruct the full path from context to action, then the system is not yet autonomous in a safe sense. It is only powerful in an uncontrolled sense.
 
+According to the [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/), excessive agency and insufficient output validation are among the most common ways autonomous AI systems cause real-world damage.
+
 ## Autonomy is earned through architecture
 
 The strongest agentic finance systems will not be the ones with the boldest demos. They will be the ones whose architecture makes autonomy proportionate to trust.
@@ -79,7 +81,61 @@ That means clean execution boundaries, layered permissions, narrow identities, s
 
 In finance and crypto, autonomy should never be understood as raw freedom. It should be understood as controlled authority operating inside a system built to absorb mistakes. The intelligence matters, but the architecture decides whether that intelligence becomes leverage or liability.
 
----
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Is it safe to give an AI agent direct access to a trading wallet?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      No. Direct wallet access should be treated as a last-resort privilege, not a default. A safer pattern separates reasoning from execution, so the agent proposes actions while a constrained policy layer decides whether they can actually be signed and sent.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is the biggest architectural risk in agentic finance systems?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      The biggest risk is collapsing reasoning and execution authority into a single layer. When the same component that interprets context also controls capital movement, every inference mistake becomes a financial event instead of a contained error.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why do multi-agent systems need stronger observability than single-agent systems?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+
+          Because failures can come from coordination, not just individual decisions. Misunderstood handoffs, stale context, or one agent amplifying another's error can produce losses even when each agent behaves reasonably in isolation.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does identity work when the actor is an AI agent instead of a person?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Production systems need a clear answer for which identity an agent acts under, whether that identity is scoped from a human owner, and how each action can be traced back to a specific decision loop. Without this, accountability and rollback become very difficult.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help design guardrails for autonomous trading or treasury agents?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis can help design execution boundaries, wallet controls, orchestration layers, and policy enforcement for agentic finance systems so autonomy stays proportionate to the trust the platform can actually survive.
+    </div>
+  </div>
+</section>
 
 If you need help designing or hardening agentic finance
 infrastructure (execution boundaries, wallet controls, orchestration,

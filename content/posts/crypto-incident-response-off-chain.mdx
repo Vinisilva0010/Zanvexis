@@ -1,6 +1,7 @@
 ---
 title: "Crypto incident response usually fails off-chain before it fails on-chain"
 date: "2026-06-04"
+updated: "2026-08-10"
 description: "Why incident response in crypto often breaks first in wallets, backend systems, cloud access, domains, CI pipelines, and team operations rather than only in smart contracts."
 image: "/images/50.png"
 ---
@@ -27,7 +28,7 @@ Good incident response therefore has to treat wallet workflows as a monitored an
 
 A lot of crypto teams still separate “smart contract security” from “backend security” as if they were mostly different topics. In reality, backend compromise can become contract or wallet damage extremely fast. APIs can expose privileged actions. Bots can hold sensitive authority. Deployment systems can push malicious updates. Secret managers can leak keys or RPC credentials. Internal services can alter routing, balances, access checks, or emergency controls in ways that change what the on-chain system ultimately does.
 
-This is why incident response for crypto infrastructure has to include normal cloud discipline: least privilege, environment isolation, network restrictions, audited service-to-service access, hardened CI/CD, secure secret storage, and clean offboarding. Without that, a team can audit contracts thoroughly while leaving the surrounding systems soft enough to become the actual route of compromise.
+This is why incident response for crypto infrastructure has to include normal cloud discipline: least privilege, environment isolation, network restrictions, audited service-to-service access, hardened CI/CD, secure secret storage, and clean offboarding. According to [NIST Incident Handling Guidelines](https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final), rapid containment and boundary isolation are critical components of minimizing blast radius during systemic breaches. Without that, a team can audit contracts thoroughly while leaving the surrounding systems soft enough to become the actual route of compromise.
 
 More importantly, response procedures have to reflect this reality. When something suspicious happens, the question is not only whether a contract was exploited. The question is whether the attacker still has backend access, whether bots or workers are compromised, whether deployment trust is intact, whether secrets must be rotated, and whether internal automation is still safe to run.
 
@@ -80,6 +81,61 @@ That means protecting wallets, signers, cloud infrastructure, CI/CD, domains, fr
 A protocol can survive a bug if the team reacts well enough. It can survive a failed deployment if rollback and authority are disciplined enough. But if the off-chain environment is chaotic, the response itself becomes part of the compromise. That is why crypto incident response usually fails off-chain before it fails on-chain.
 
 ---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why do crypto incidents typically originate off-chain?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Attackers frequently target the path of least resistance: compromised signing devices, leaked CI secrets, hijacked DNS, overprivileged cloud accounts, or social engineering against team members holding admin access.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do frontend and DNS compromises affect on-chain security?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Even if smart contracts are mathematically sound, a compromised frontend or hijacked DNS allows attackers to serve malicious interfaces, alter transaction inputs, and trick users or multisig signers into approving dangerous transactions.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What role does least privilege play in incident response?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Least privilege acts as an automated containment barrier. By scoping service accounts, CI runners, and wallet permissions narrowly, the initial blast radius of an off-chain breach is strictly contained before detection occurs.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is cross-boundary logging essential for crypto forensics?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Incident investigations require correlating off-chain actions (API calls, CI deployments, cloud logins) directly with on-chain events. Isolated logs make it impossible to trace the origin of a compromise quickly.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help build off-chain incident response readiness for crypto projects?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis assesses off-chain attack surfaces, designs containment protocols, hardens CI/CD pipelines, configures wallet workflows, and conducts incident response scenario drills.
+    </div>
+  </div>
+</section>
 
 If you need help hardening the off-chain side of your crypto project
 (wallet operations, backend access, CI/CD, domains, incident readiness,

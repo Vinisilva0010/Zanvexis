@@ -1,13 +1,14 @@
 ---
 title: "Authorization PDAs: enforcing who can touch your RWA vault"
 date: "2026-02-15"
+updated: "2026-08-10"
 description: "A practical look at how STRATA uses Authorization PDAs and Anchor account constraints to enforce access rules for institutional RWA vaults."
 image: "/images/5.png"
 ---
 
 Every RWA protocol that wants to serve institutional capital eventually has to answer a simple question in code: **who is allowed to touch this vault, and under what conditions?** For most DeFi systems, the answer is still “any wallet that calls the function”. For an institutional RWA vault, that is a non-starter.
 
-On Solana, **Program Derived Addresses (PDAs)** give protocols a way to represent authority and policy without private keys. An Authorization PDA is a small account that encodes *who* is allowed to do *what* for a short period of time, and the program can refuse to execute any instruction that does not come with a valid authorization attached.
+On [Solana](https://docs.solana.com/), **[Program Derived Addresses (PDAs)](https://docs.solana.com/developers/pdas)** give protocols a way to represent authority and policy without private keys. An Authorization PDA is a small account that encodes *who* is allowed to do *what* for a short period of time, and the program can refuse to execute any instruction that does not come with a valid authorization attached.
 
 ## What an Authorization PDA actually represents
 
@@ -22,7 +23,7 @@ The PDA has no private key. It exists only because the program can derive it usi
 
 ## A sketch of the PDA structure
 
-In Anchor, the Authorization PDA might be modeled roughly like this:
+In [Anchor](https://www.anchor-lang.com/), the Authorization PDA might be modeled roughly like this:
 
 ```rust
 #[account]
@@ -116,7 +117,62 @@ For STRATA, Authorization PDAs are the bridge between self-sovereign identity an
 
 ---
 
-If you need help hardening the off-chain side of your crypto project
-(wallets, backend, domains, or incident response), you can request a
-security-focused engagement through the [Services](/services) page or
-reach out directly via the [Contact](/contact) terminal.
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What is an Authorization PDA in Solana RWA protocols?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      An Authorization PDA is a Program Derived Address that acts as an on-chain representation of off-chain compliance decisions. It encodes permissible wallets, specific vault tranches, allowed operations, and expiry timestamps directly on-chain without private keys.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do Authorization PDAs enforce access control inside smart contracts?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Anchor instruction handlers verify the PDA's derived seeds, ensuring the transaction signer matches the authorized wallet, the target vault matches, the operation is valid, and the Unix timestamp has not surpassed the expiry limit before executing vault math.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why are short-lived Authorization PDAs safer than static whitelists?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Short-lived PDAs require continuous off-chain policy verification. If a user's compliance status changes or risk policies update, the system stops issuing or refreshing the PDA, revoking access automatically without maintaining permanent admin privileges on-chain.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Where is access control executed in STRATA's architecture?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Access enforcement is embedded directly alongside vault math inside smart contract instructions. If an Authorization PDA is missing, expired, or invalid, the transaction fails deterministically on-chain regardless of frontend or API state.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis help build custom PDA authorization architectures for RWA protocols?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering institutional Solana protocols, designing Anchor PDA constraints, structuring compliance-ready access control pipelines, and hardening vault architectures.
+    </div>
+  </div>
+</section>
+
+If you need help hardening your crypto project or designing custom Solana
+PDA access controls (wallets, backend, smart contracts, or incident response),
+you can request a security-focused engagement through the [Services](/services)
+page or reach out directly via the [Contact](/contact) terminal.

@@ -1,6 +1,7 @@
 ---
 title: "Rust pushes you toward architecture, not just code"
 date: "2026-04-20"
+updated: "2026-08-10"
 description: "Why Rust’s ownership, types, and invariants nudges teams toward cleaner architecture and more honest domain models instead of just piles of functions."
 image: "/images/25.png"
 ---
@@ -11,7 +12,7 @@ That is one of the underappreciated reasons Rust feels different at scale. It do
 
 ## Ownership makes boundaries matter
 
-In many languages, passing data through the system is cheap and undisciplined: you clone freely, share mutable references, or reach into global context without much immediate friction. Rust makes that harder. You have to decide who owns what, when ownership can move, and when borrowing is enough.
+In many languages, passing data through the system is cheap and undisciplined: you clone freely, share mutable references, or reach into global context without much immediate friction. Rust makes that harder. According to the official [Rust Book chapter on Ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html), memory is managed through a strict ownership system checked at compile time. You have to decide who owns what, when ownership can move, and when borrowing is enough.
 
 That design pressure naturally leads to clearer boundaries. Modules that own their data become more self-contained. Callers are forced to treat other parts of the system as collaborators, not places to casually reach into. The result is that architecture stops being a diagram on a slide and starts being visible in the signatures and types of the code.
 
@@ -51,8 +52,62 @@ Rust is not magic. It does not automatically generate good architecture or domai
 
 That is why Rust pushes you toward architecture, not just code. It turns many “nice to have” design ideas into practical necessities, and that often leads to systems that are not only faster and safer, but structurally healthier over time.
 
-
 ---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How does Rust's ownership model force better domain design?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      The ownership model prevents uncontrolled shared state by requiring explicit decisions about data lifecycle, references, and mutation. This forces developers to design explicit module boundaries rather than passing global mutable pointers.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      What does "making invalid states unrepresentable" mean in Rust architecture?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      It refers to leveraging Rust's type system (enums, newtypes, and custom constructors) so that domain rules are validated at instantiation, making it impossible for illegal data combinations to exist at runtime.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do traits support clean or hexagonal architecture in Rust?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Traits act as abstract interface contracts between core business logic and external infrastructure (databases, network APIs, hardware). This decouples application rules from specific I/O implementations.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is explicit error handling with Result considered an architectural feature?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Explicit `Result` types eliminate hidden control flow like unchecked runtime exceptions, forcing every layer of the architecture to handle or propagate failures deterministically.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis assist in designing and auditing high-performance Rust architectures?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis specializes in engineering high-performance Rust domain models, smart contract programs, sandbox environments, and off-chain execution pipelines.
+    </div>
+  </div>
+</section>
 
 If you need help hardening the off-chain side of your crypto project
 (wallets, backend, domains, or incident response), you can request a
