@@ -5,12 +5,27 @@ import Link from "next/link";
 
 // Seus 5 projetos reais estruturados
 const PROJECTS = [
+
+  {
+    id: "06",
+    name: "Industrial Energy Telemetry & Edge Acquisition Platform",
+    desc: "Production-validated industrial energy acquisition platform integrating BACnet/IP, Modbus, MQTT edge gateways, real-time power factor analytics, and agentic AI anomaly diagnostics.",
+    link: "../plataforma-industrial-dados-energeticos",
+    image: "/service/pe1.png"
+  },
   {
     id: "01",
     name: "STRATA",
     desc: "A Solana vault that replicates Brazilian FIDC tranche structure on-chain. 90 senior for capital preservation. 10 junior for first loss and excess yield. The waterfall logic is immutable — enforced by bytecode, not a fund manager.",
     link: "https://strata.zanvexis.com/",
     image: "/images/strata.png" 
+  },
+  {
+    id: "07",
+    name: "Cryptographic Telemetry Validation & Physical Data Trust Engine",
+    desc: "A decentralized solution for validating and trusting physical data through cryptographic means, ensuring integrity and authenticity in industrial applications.",
+    link: "../cryptographic-telemetry",
+    image: "/service/pe2.png"
   },
   {
     id: "02",
@@ -20,12 +35,28 @@ const PROJECTS = [
     image: "/images/smart.png"
   },
   {
+    id: "08",
+    name: "Smart Water Metering & Automated Allocation Platform",
+    desc: "A cutting-edge solution for real-time water metering and automated allocation, leveraging IoT and blockchain technologies for efficient resource management.",
+    link: "../smart-water-metering",
+    image: "/service/pe3.png"
+  },
+  {
     id: "03",
     name: "Solana flash loan",
     desc: "Production‑grade Solana flash loan bot that executes atomic arbitrage between MarginFi V2, Raydium AMM V4, and Orca Whirlpool in a single transaction. The entire lifecycle — borrow, route through DEXes, repay, and profit check — is enforced on‑chain by an Anchor program.",
     link: "https://github.com/Vinisilva0010/bot-flash-loan.git",
     image: "/images/flash.png"
   },
+
+    {
+    id: "09",
+    name: "Circular Economy, Smart Waste Bins & E-Waste Traceability",
+    desc: "Enterprise circular economy and reverse logistics platform integrating intelligent waste receptacles, optical computer vision sorting, digital product passports (DPPs), decentralized identity (DIDs), and blockchain chain of custody.",
+    link: "../circular-economy",
+    image: "/service/pe4.png"
+  },
+
 
   {
     id: "04",
@@ -40,7 +71,8 @@ const PROJECTS = [
     desc: "Instead of relying on frontend SDKs for core logic, we embedded the integration at the program level to ensure trustless execution and true onchain risk management.",
     link: "https://kamino-predict.vercel.app/",
     image: "/images/kamino.png"
-  }
+  },
+  
 ];
 
 export default function ProjectsTerminal() {

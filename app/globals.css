@@ -4,9 +4,9 @@
 
 :root {
   /* Paleta Zanvexis Web3 */
-  --color-base: #f7dfec;
-  --color-identity: #9286fa;
-  --color-shock: #f84a1a; /* Laranja Ferrugem */
+  --color-base: #f9f1f5;
+  --color-identity: #51c3fc;
+  --color-shock: #381af8; /* Laranja Ferrugem */
   --color-support: #0e0d0d;
   --color-text: #030303;
 
@@ -157,11 +157,29 @@ body {
 }
 
 .animate-zoom-void {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  /* A curva cubic-bezier faz ele começar devagar e acelerar brutalmente no final, como a física real de algo se aproximando */
-  animation: infinite-zoom 8s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+  animation: zoomVoid 15s linear infinite;
+  will-change: transform, opacity;
+  transform-origin: center;
+}
+
+@keyframes zoomVoid {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.42);
+  }
+
+  15% {
+    opacity: 0.22;
+  }
+
+  78% {
+    opacity: 0.06;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(2.15);
+  }
 }
 
 .zoom-delay {
@@ -222,7 +240,8 @@ body {
 
 
 :root {
-  --color-base: #fdd6ec;
+  --color-base: #0e0d0d;
+  
   --color-identity: #9286fa;
   --color-shock: #ff4500;
   --color-text: #16131a;
@@ -424,4 +443,23 @@ hr {
 
 .animate-marquee {
   animation: marquee 40s linear infinite;
+}
+
+
+
+@media (max-width: 768px) {
+  .animate-zoom-void {
+    animation: none;
+    opacity: 0.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-zoom-void,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-float-brutal,
+  .animate-pulse-mechanical {
+    animation: none !important;
+  }
 }
