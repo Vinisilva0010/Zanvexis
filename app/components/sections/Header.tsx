@@ -128,6 +128,16 @@ export default function Header() {
             >
               BLOG
             </Link>
+            <Link
+              href="/team"
+              className={`font-mono text-base font-black uppercase tracking-wider transition-colors hover:text-shock ${
+                pathname === "/team"
+                  ? "text-shock underline underline-offset-8 decoration-[4px]"
+                  : "text-white"
+              }`}
+            >
+              team
+            </Link>
 
             {/* CTA BUTTON */}
             <Link
