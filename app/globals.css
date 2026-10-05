@@ -464,3 +464,38 @@ hr {
     animation: none !important;
   }
 }
+/* Server-rendered entrance and scroll-reveal animations (replace framer-motion on service pages) */
+@keyframes zv-fade-up {
+  from { opacity: 0; transform: translateY(var(--zv-from-y, 40px)); }
+  to { opacity: 1; transform: none; }
+}
+
+.zv-enter {
+  animation: zv-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zv-marquee {
+  animation: marquee var(--zv-marquee-duration, 32s) linear infinite;
+}
+
+/* Applied by <Reveal> only after hydration and only to elements below the fold,
+   so server HTML is always fully visible to crawlers and no-JS clients. */
+.zv-reveal-pending {
+  opacity: 0;
+  transform: translate(var(--zv-reveal-x, 0), var(--zv-reveal-y, 40px)) scale(var(--zv-reveal-scale, 1));
+}
+
+.zv-reveal-shown {
+  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zv-enter,
+  .zv-marquee {
+    animation: none !important;
+  }
+  .zv-reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+}

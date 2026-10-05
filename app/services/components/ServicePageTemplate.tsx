@@ -1,10 +1,8 @@
-"use client";
-
 import Footer from "@/app/components/sections/Footer";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import Reveal from "@/app/components/motion/Reveal";
+import HeroParallax from "@/app/components/motion/HeroParallax";
 
 export interface ProcessStep {
   step: number;
@@ -103,11 +101,6 @@ export default function ServicePageTemplate({
   ctaText = "Talk to Our Team",
   ctaLink = "/contact",
 }: ServicePageProps) {
-  const containerRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: containerRef });
-  const heroScale = useTransform(scrollYProgress, [0, 0.3], [1, 1.05]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0.3]);
-
   const capabilityIcons = [
     <svg key="c0" className="w-10 h-10 text-[#8e8ef7]" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
       <path strokeLinecap="square" strokeLinejoin="miter" d="M3 3v18h18M7 16l4-6 4 4 5-8" />
@@ -194,7 +187,7 @@ export default function ServicePageTemplate({
   ];
 
   return (
-    <main ref={containerRef} className="w-full bg-[#18191a] text-[#f7f3f1] overflow-x-hidden">
+    <main className="w-full bg-[#18191a] text-[#f7f3f1] overflow-x-hidden">
       
       {/* 1. HERO SECTION */}
       <section className="relative w-full min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-24 overflow-hidden border-b-4 border-black">
@@ -204,8 +197,7 @@ export default function ServicePageTemplate({
         </div>
 
         {/* Parallax Hero Background */}
-        <motion.div
-          style={{ scale: heroScale, opacity: heroOpacity }}
+        <HeroParallax
           className="absolute inset-0 z-0 pointer-events-none"
         >
           <Image
@@ -216,7 +208,7 @@ export default function ServicePageTemplate({
             className="object-cover opacity-20"
             priority
           />
-        </motion.div>
+        </HeroParallax>
 
         {/* Hero Content */}
         <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center gap-10">
@@ -226,34 +218,28 @@ export default function ServicePageTemplate({
             </span>
           </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 80 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="font-title text-4xl sm:text-6xl md:text-8xl font-black uppercase leading-none tracking-tight text-[#f7f3f1]"
+          <h1
+            className="zv-enter font-title text-4xl sm:text-6xl md:text-8xl font-black uppercase leading-none tracking-tight text-[#f7f3f1]"
             style={{
+              ["--zv-from-y" as string]: "80px",
               WebkitTextStroke: "2px #000000",
               textShadow: "6px 6px 0px #8e8ef7, 10px 10px 0px #000000",
             }}
           >
             {h1}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="font-sans text-base sm:text-xl font-bold max-w-3xl text-[#f7f3f1]/90 leading-relaxed bg-[#242628] border-2 border-black p-6 shadow-[6px_6px_0px_#000000]"
+          <p
+            className="zv-enter font-sans text-base sm:text-xl font-bold max-w-3xl text-[#f7f3f1]/90 leading-relaxed bg-[#242628] border-2 border-black p-6 shadow-[6px_6px_0px_#000000]"
+            style={{ animationDelay: "0.15s", ["--zv-from-y" as string]: "50px" }}
           >
             {intro}
-          </motion.p>
+          </p>
 
           {/* Featured Hero Frame */}
-          <motion.div
-            initial={{ opacity: 0, y: 80, rotateX: 10 }}
-            animate={{ opacity: 1, y: 0, rotateX: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="relative w-full max-w-4xl h-[360px] sm:h-[480px] md:h-[540px] rounded-3xl overflow-hidden shadow-[12px_12px_0px_#8e8ef7] border-4 border-black bg-[#2b2d2f]"
+          <div
+            className="zv-enter relative w-full max-w-4xl h-[360px] sm:h-[480px] md:h-[540px] rounded-3xl overflow-hidden shadow-[12px_12px_0px_#8e8ef7] border-4 border-black bg-[#2b2d2f]"
+            style={{ ["--zv-from-y" as string]: "80px" }}
           >
             <Image
               src={heroImage}
@@ -263,22 +249,18 @@ export default function ServicePageTemplate({
               className="object-cover"
               priority
             />
-          </motion.div>
+          </div>
 
           {/* Hero Metrics */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 pt-6 w-full max-w-4xl"
+          <div
+            className="zv-enter grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 pt-6 w-full max-w-4xl"
+            style={{ animationDelay: "0.5s", ["--zv-from-y" as string]: "40px" }}
           >
             {heroMetrics.map((metric, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.5 + i * 0.1 }}
-                className="flex flex-col items-center justify-center p-6 bg-[#f7f3f1] text-black border-4 border-black shadow-[6px_6px_0px_#8e8ef7] rounded-2xl"
+                className="zv-enter flex flex-col items-center justify-center p-6 bg-[#f7f3f1] text-black border-4 border-black shadow-[6px_6px_0px_#8e8ef7] rounded-2xl"
+                style={{ animationDelay: `${0.5 + i * 0.1}s`, ["--zv-from-y" as string]: "20px" }}
               >
                 <span className="font-title text-4xl sm:text-5xl font-black text-black">
                   {metric.value}
@@ -286,16 +268,14 @@ export default function ServicePageTemplate({
                 <span className="font-mono text-xs font-black uppercase tracking-widest text-[#56585a] mt-2 text-center">
                   {metric.label}
                 </span>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
 
           {/* Primary CTA */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="pt-4"
+          <div
+            className="zv-enter pt-4"
+            style={{ animationDelay: "0.7s", ["--zv-from-y" as string]: "20px" }}
           >
             <Link
               href={ctaLink}
@@ -304,7 +284,7 @@ export default function ServicePageTemplate({
               <span>{ctaText}</span>
               <span className="text-xl">→</span>
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -320,11 +300,9 @@ export default function ServicePageTemplate({
               [ TECHNICAL SPECIFICATIONS // CORE CAPABILITIES ]
             </span>
           </div>
-          <motion.h2
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+          <Reveal
+            as="h2"
+            y={50}
             className="font-title font-black text-4xl sm:text-6xl md:text-7xl uppercase text-black"
             style={{
               WebkitTextStroke: "2px #000000",
@@ -332,15 +310,14 @@ export default function ServicePageTemplate({
             }}
           >
             Core Capabilities
-          </motion.h2>
+          </Reveal>
         </div>
 
         {/* Carousel */}
         <div className="relative z-10 w-full overflow-hidden">
-          <motion.div
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
-            className="flex gap-8 w-[200%] px-10"
+          <div
+            className="flex gap-8 w-[200%] px-10 zv-marquee"
+            style={{ animationDuration: "32s" }}
           >
             {[...capabilities, ...capabilities].map((cap, i) => {
               const selectedIcon = capabilityIcons[i % capabilityIcons.length];
@@ -387,7 +364,7 @@ export default function ServicePageTemplate({
                 </div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -404,11 +381,9 @@ export default function ServicePageTemplate({
                 [ EXECUTION PIPELINE // OPERATIONAL WORKFLOW ]
               </span>
             </div>
-            <motion.h2
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+            <Reveal
+              as="h2"
+              y={50}
               className="font-title font-black text-4xl sm:text-6xl md:text-7xl uppercase text-[#f7f3f1]"
               style={{
                 WebkitTextStroke: "2px #000000",
@@ -416,19 +391,18 @@ export default function ServicePageTemplate({
               }}
             >
               How It Works
-            </motion.h2>
+            </Reveal>
           </div>
 
           <div className="flex flex-col gap-20">
             {process.map((step, i) => {
               const selectedIcon = processIcons[i % processIcons.length];
               return (
-                <motion.div
+                <Reveal
                   key={step.step}
-                  initial={{ opacity: 0, x: i % 2 === 0 ? -80 : 80 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: i * 0.1 }}
+                  x={i % 2 === 0 ? -80 : 80}
+                  y={0}
+                  delay={i * 0.1}
                   className={`flex flex-col md:flex-row gap-10 lg:gap-14 items-center ${
                     i % 2 === 1 ? "md:flex-row-reverse" : ""
                   }`}
@@ -493,7 +467,7 @@ export default function ServicePageTemplate({
                       {step.description}
                     </p>
                   </div>
-                </motion.div>
+                </Reveal>
               );
             })}
           </div>
@@ -512,11 +486,9 @@ export default function ServicePageTemplate({
               [ TARGET ARCHITECTURES // PRODUCTION ENVIRONMENTS ]
             </span>
           </div>
-          <motion.h2
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+          <Reveal
+            as="h2"
+            y={50}
             className="font-title font-black text-4xl sm:text-6xl md:text-7xl uppercase text-black"
             style={{
               WebkitTextStroke: "2px #000000",
@@ -524,14 +496,13 @@ export default function ServicePageTemplate({
             }}
           >
             Target Scenarios
-          </motion.h2>
+          </Reveal>
         </div>
 
         <div className="relative z-10 w-full overflow-hidden">
-          <motion.div
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
-            className="flex gap-8 w-[200%] px-10"
+          <div
+            className="flex gap-8 w-[200%] px-10 zv-marquee"
+            style={{ animationDuration: "35s" }}
           >
             {[...applications, ...applications].map((app, i) => {
               const selectedIcon = applicationIcons[i % applicationIcons.length];
@@ -558,7 +529,7 @@ export default function ServicePageTemplate({
                 </div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -576,11 +547,9 @@ export default function ServicePageTemplate({
                   [ ECOSYSTEM & TOOLING // PRODUCTION STACK ]
                 </span>
               </div>
-              <motion.h2
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
+              <Reveal
+                as="h2"
+                y={50}
                 className="font-title font-black text-4xl sm:text-6xl md:text-7xl uppercase text-[#f7f3f1]"
                 style={{
                   WebkitTextStroke: "2px #000000",
@@ -588,7 +557,7 @@ export default function ServicePageTemplate({
                 }}
               >
                 Tech Stack
-              </motion.h2>
+              </Reveal>
             </div>
 
             <div className="relative max-w-5xl mx-auto perspective-[1000px]">
@@ -609,21 +578,12 @@ export default function ServicePageTemplate({
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3 sm:gap-4">
                   {techStack.flatMap((stack, i) =>
                     stack.technologies.map((tech, j) => (
-                      <motion.div
+                      <Reveal
                         key={`${i}-${j}`}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{
-                          duration: 0.4,
-                          delay: (i * stack.technologies.length + j) * 0.02,
-                        }}
-                        whileHover={{
-                          y: -4,
-                          boxShadow: "0 10px 0px #8e8ef7, 0 15px 25px rgba(0,0,0,0.6)",
-                        }}
-                        whileTap={{ y: 3, scale: 0.96 }}
-                        className="relative p-3 sm:p-4 rounded-xl bg-[#f7f3f1] text-black border-2 border-black border-b-[6px] border-b-black flex flex-col items-center justify-between gap-2 transition-all cursor-pointer select-none"
+                        scale={0.8}
+                        y={0}
+                        delay={(i * stack.technologies.length + j) * 0.02}
+                        className="relative p-3 sm:p-4 rounded-xl bg-[#f7f3f1] text-black border-2 border-black border-b-[6px] border-b-black flex flex-col items-center justify-between gap-2 transition-all cursor-pointer select-none hover:-translate-y-1 hover:shadow-[0_10px_0px_#8e8ef7,0_15px_25px_rgba(0,0,0,0.6)] active:translate-y-[3px] active:scale-[0.96]"
                       >
                         <span className="font-mono text-xs sm:text-sm font-black text-black tracking-tight text-center leading-tight">
                           {tech}
@@ -631,7 +591,7 @@ export default function ServicePageTemplate({
                         <span className="font-mono text-[8px] sm:text-[9px] font-black uppercase px-2 py-0.5 bg-black text-[#8e8ef7] rounded border border-black tracking-wider">
                           {stack.category}
                         </span>
-                      </motion.div>
+                      </Reveal>
                     ))
                   )}
                 </div>
@@ -655,11 +615,9 @@ export default function ServicePageTemplate({
                   [ PROVEN DELIVERIES // BENCHMARKS ]
                 </span>
               </div>
-              <motion.h2
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
+              <Reveal
+                as="h2"
+                y={50}
                 className="font-title font-black text-4xl sm:text-6xl md:text-7xl uppercase text-[#f7f3f1]"
                 style={{
                   WebkitTextStroke: "2px #000000",
@@ -667,17 +625,15 @@ export default function ServicePageTemplate({
                 }}
               >
                 Case Studies
-              </motion.h2>
+              </Reveal>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
               {caseStudies.map((study, i) => (
-                <motion.div
+                <Reveal
                   key={i}
-                  initial={{ opacity: 0, y: 60 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: i * 0.15 }}
+                  y={60}
+                  delay={i * 0.15}
                   className="p-8 sm:p-10 rounded-3xl bg-[#f7f3f1] text-black border-4 border-black shadow-[10px_10px_0px_#8e8ef7] flex flex-col justify-between"
                 >
                   <div>
@@ -743,7 +699,7 @@ export default function ServicePageTemplate({
                     <span>View Case Study</span>
                     <span>→</span>
                   </Link>
-                </motion.div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -760,11 +716,9 @@ export default function ServicePageTemplate({
                   [ VERIFIED REVIEWS // CLIENT ENDORSEMENTS ]
                 </span>
               </div>
-              <motion.h2
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
+              <Reveal
+                as="h2"
+                y={50}
                 className="font-title font-black text-4xl sm:text-6xl md:text-7xl uppercase text-black"
                 style={{
                   WebkitTextStroke: "2px #000000",
@@ -772,17 +726,16 @@ export default function ServicePageTemplate({
                 }}
               >
                 What Our Clients Say
-              </motion.h2>
+              </Reveal>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
               {testimonials.map((testimonial, i) => (
-                <motion.div
+                <Reveal
                   key={i}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: i * 0.15 }}
+                  scale={0.95}
+                  y={0}
+                  delay={i * 0.15}
                   className="p-8 sm:p-10 rounded-3xl bg-white text-black border-4 border-black shadow-[10px_10px_0px_#000000] flex flex-col justify-between"
                 >
                   <div>
@@ -823,7 +776,7 @@ export default function ServicePageTemplate({
                       </span>
                     </div>
                   </div>
-                </motion.div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -839,11 +792,9 @@ export default function ServicePageTemplate({
                 [ TECHNICAL CLARIFICATIONS // FAQ ]
               </span>
             </div>
-            <motion.h2
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+            <Reveal
+              as="h2"
+              y={50}
               className="font-title font-black text-4xl sm:text-6xl md:text-7xl uppercase text-[#f7f3f1]"
               style={{
                 WebkitTextStroke: "2px #000000",
@@ -851,17 +802,15 @@ export default function ServicePageTemplate({
               }}
             >
               Frequently Asked Questions
-            </motion.h2>
+            </Reveal>
           </div>
 
           <div className="flex flex-col gap-6">
             {faq.map((item, i) => (
-              <motion.div
+              <Reveal
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.08 }}
+                y={30}
+                delay={i * 0.08}
                 className="p-6 sm:p-8 rounded-2xl bg-[#f7f3f1] text-black border-4 border-black shadow-[8px_8px_0px_#8e8ef7]"
               >
                 <h3 className="font-title text-xl font-black uppercase mb-4 text-black flex items-start gap-3">
@@ -873,7 +822,7 @@ export default function ServicePageTemplate({
                 <p className="font-mono text-xs sm:text-sm font-bold text-[#454749] leading-relaxed pl-10">
                   {item.answer}
                 </p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -889,11 +838,9 @@ export default function ServicePageTemplate({
                   [ TECHNICAL INSIGHTS // ENGINEERING BLOG ]
                 </span>
               </div>
-              <motion.h2
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
+              <Reveal
+                as="h2"
+                y={50}
                 className="font-title text-4xl sm:text-6xl font-black uppercase text-center text-[#f7f3f1]"
                 style={{
                   WebkitTextStroke: "2px #000000",
@@ -901,17 +848,15 @@ export default function ServicePageTemplate({
                 }}
               >
                 Related Content
-              </motion.h2>
+              </Reveal>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {relatedArticles.map((article, i) => (
-                <motion.div
+                <Reveal
                   key={i}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: i * 0.1 }}
+                  y={40}
+                  delay={i * 0.1}
                   className="p-8 rounded-3xl bg-[#f7f3f1] text-black border-4 border-black shadow-[8px_8px_0px_#8e8ef7] flex flex-col justify-between"
                 >
                   <div>
@@ -934,7 +879,7 @@ export default function ServicePageTemplate({
                     <span>Read Full Article</span>
                     <span>→</span>
                   </Link>
-                </motion.div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -950,11 +895,9 @@ export default function ServicePageTemplate({
                 [ ECOSYSTEM // RELATED SERVICES ]
               </span>
             </div>
-            <motion.h2
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+            <Reveal
+              as="h2"
+              y={50}
               className="font-title font-black text-4xl sm:text-6xl md:text-7xl uppercase text-black"
               style={{
                 WebkitTextStroke: "2px #000000",
@@ -962,17 +905,15 @@ export default function ServicePageTemplate({
               }}
             >
               Related Services
-            </motion.h2>
+            </Reveal>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
             {relatedServices.map((rs, i) => (
-              <motion.div
+              <Reveal
                 key={i}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
+                y={40}
+                delay={i * 0.1}
                 className="group flex flex-col justify-between rounded-3xl bg-white border-4 border-black shadow-[10px_10px_0px_#000000] hover:shadow-[10px_10px_0px_#8e8ef7] transition-all overflow-hidden"
               >
                 <div>
@@ -1018,7 +959,7 @@ export default function ServicePageTemplate({
                     <span className="text-base">→</span>
                   </Link>
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>

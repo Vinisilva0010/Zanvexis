@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const circularEconomyData: ServicePageProps = {
   h1: "Circular Economy & E-Waste Traceability",
   intro:
-    "An integrated hardware and software infrastructure engineered to track manufactured products and electronic waste from origin to recovery, repair, and certified recycling[cite: 1]. Combining intelligent sensor-equipped bins, edge computer vision, decentralized digital identities, and distributed ledger chain-of-custody logging, our platform generates tamper-proof evidence for reverse logistics and automated ESG compliance[cite: 1].",
+    "An integrated hardware and software infrastructure engineered to track manufactured products and electronic waste from origin to recovery, repair, and certified recycling. Combining intelligent sensor-equipped bins, edge computer vision, decentralized digital identities, and distributed ledger chain-of-custody logging, our platform generates tamper-proof evidence for reverse logistics and automated ESG compliance.",
   heroImage: "/service/pe4.png",
   heroMetrics: [
     { value: "100%", label: "Chain of Custody Verifiability" },
@@ -35,46 +35,46 @@ const circularEconomyData: ServicePageProps = {
     {
       title: "Intelligent Waste Receptacles & Edge Computer Vision",
       items: [
-        "Smart collection bins equipped with multi-spectral optical cameras and ultrasonic fill-level sensors[cite: 1]",
-        "Real-time edge machine learning models classifying electronic components and material composition[cite: 1]",
-        "Continuous monitoring of internal container volume, gross weight, and hazardous battery thermal states[cite: 1]",
-        "Encrypted cellular/LoRa telemetry streaming status and collection alerts to municipal logistics servers[cite: 1]",
+        "Smart collection bins equipped with multi-spectral optical cameras and ultrasonic fill-level sensors",
+        "Real-time edge machine learning models classifying electronic components and material composition",
+        "Continuous monitoring of internal container volume, gross weight, and hazardous battery thermal states",
+        "Encrypted cellular/LoRa telemetry streaming status and collection alerts to municipal logistics servers",
       ],
     },
     {
       title: "Digital Product Passports & Token-Bound Asset Twins",
       items: [
-        "Unique W3C Decentralized Identifiers (DIDs) mapped to individual electronics and physical components[cite: 1]",
-        "Comprehensive tracking of manufacturer origin, technical specifications, and hazardous material bills[cite: 1]",
-        "Dynamic updates recording inspection records, repair logs, component swaps, and end-of-life status[cite: 1]",
-        "Interoperable schemas compliant with European Digital Product Passport (DPP) and global ESG standards[cite: 1]",
+        "Unique W3C Decentralized Identifiers (DIDs) mapped to individual electronics and physical components",
+        "Comprehensive tracking of manufacturer origin, technical specifications, and hazardous material bills",
+        "Dynamic updates recording inspection records, repair logs, component swaps, and end-of-life status",
+        "Interoperable schemas compliant with European Digital Product Passport (DPP) and global ESG standards",
       ],
     },
     {
       title: "Cryptographic Chain of Custody & Logistics Handoffs",
       items: [
-        "Multi-stakeholder responsibility transfers sealed with verifiable cryptographic signatures[cite: 1]",
-        "Timestamped geospatial coordinates and weight telemetry anchored at every physical handoff point[cite: 1]",
-        "Elimination of counterfeit reclamation claims and untracked recycling leaks across transport chains[cite: 1]",
-        "Deterministic reconstruction of asset custody histories for environmental audits and regulators[cite: 1]",
+        "Multi-stakeholder responsibility transfers sealed with verifiable cryptographic signatures",
+        "Timestamped geospatial coordinates and weight telemetry anchored at every physical handoff point",
+        "Elimination of counterfeit reclamation claims and untracked recycling leaks across transport chains",
+        "Deterministic reconstruction of asset custody histories for environmental audits and regulators",
       ],
     },
     {
       title: "Verifiable ESG & Certified Material Recovery Attestation",
       items: [
-        "On-chain minting of certified recycling and material recovery tokens tied to verified telemetric proof[cite: 1]",
-        "Automated cross-reconciliation between initial component mass and recovered raw material yields[cite: 1]",
-        "Direct export of cryptographically signed compliance datasets for corporate sustainability reporting[cite: 1]",
-        "Programmable deposit-refund and incentive distribution via non-custodial escrow smart contracts[cite: 1]",
+        "On-chain minting of certified recycling and material recovery tokens tied to verified telemetric proof",
+        "Automated cross-reconciliation between initial component mass and recovered raw material yields",
+        "Direct export of cryptographically signed compliance datasets for corporate sustainability reporting",
+        "Programmable deposit-refund and incentive distribution via non-custodial escrow smart contracts",
       ],
     },
     {
       title: "Agentic AI Routing & Circularity Optimization",
       items: [
-        "Autonomous agents evaluating discarded components to determine repair vs. material recycling paths[cite: 1]",
-        "Dynamic logistics route optimization based on real-time fill levels and hazardous material priorities[cite: 1]",
-        "Automated valuation of recoverable critical minerals and secondary market component pricing[cite: 1]",
-        "Natural language operational queries on material flows, regional recycling quotas, and lifecycle metrics[cite: 1]",
+        "Autonomous agents evaluating discarded components to determine repair vs. material recycling paths",
+        "Dynamic logistics route optimization based on real-time fill levels and hazardous material priorities",
+        "Automated valuation of recoverable critical minerals and secondary market component pricing",
+        "Natural language operational queries on material flows, regional recycling quotas, and lifecycle metrics",
       ],
     },
   ],
@@ -83,58 +83,58 @@ const circularEconomyData: ServicePageProps = {
       step: 1,
       title: "Smart Receptacle Deployment & Sensor Calibration",
       description:
-        "We deploy sensor-enabled smart collection bins equipped with edge computer vision cameras, load cells, and encrypted MQTT communication gateways[cite: 1].",
+        "We deploy sensor-enabled smart collection bins equipped with edge computer vision cameras, load cells, and encrypted MQTT communication gateways.",
     },
     {
       step: 2,
       title: "Optical Material Classification & Intake Logging",
       description:
-        "When e-waste is deposited, embedded computer vision models identify component types, record weights, capture visual evidence, and generate an intake DID[cite: 1].",
+        "When e-waste is deposited, embedded computer vision models identify component types, record weights, capture visual evidence, and generate an intake DID.",
     },
     {
       step: 3,
       title: "Cryptographic Chain-of-Custody Handoffs",
       description:
-        "Collection drivers, transport logistics hubs, and regional sorting centers sign custody handoffs cryptographically with timestamped telemetric evidence[cite: 1].",
+        "Collection drivers, transport logistics hubs, and regional sorting centers sign custody handoffs cryptographically with timestamped telemetric evidence.",
     },
     {
       step: 4,
       title: "Dismantling, Repair & Recovery Validation",
       description:
-        "Certified recycling and repair facilities record component refurbishment, precious metal extraction, and final material destining directly into the asset passport[cite: 1].",
+        "Certified recycling and repair facilities record component refurbishment, precious metal extraction, and final material destining directly into the asset passport.",
     },
     {
       step: 5,
       title: "Ledger Anchoring & Automated ESG Certification",
       description:
-        "Lifecycle milestones are anchored to a distributed ledger, generating audit-ready environmental compliance proofs and triggering programmatic producer incentives[cite: 1].",
+        "Lifecycle milestones are anchored to a distributed ledger, generating audit-ready environmental compliance proofs and triggering programmatic producer incentives.",
     },
   ],
   applications: [
     {
       title: "Enterprise E-Waste & IT Asset Disposition (ITAD)",
       description:
-        "Securing the retirement of enterprise hardware, servers, and consumer electronics with auditable proof of physical destruction and certified recycling[cite: 1].",
+        "Securing the retirement of enterprise hardware, servers, and consumer electronics with auditable proof of physical destruction and certified recycling.",
     },
     {
       title: "Manufacturer Extended Producer Responsibility (EPR)",
       description:
-        "Automating reverse logistics and regulatory compliance tracking for consumer electronics brands subject to mandatory take-back legislation[cite: 1].",
+        "Automating reverse logistics and regulatory compliance tracking for consumer electronics brands subject to mandatory take-back legislation.",
     },
     {
       title: "Municipal Smart Waste & Resource Recovery",
       description:
-        "Optimizing municipal collection logistics, preventing hazardous lithium battery fires, and tracking municipal recycling efficiency in real time[cite: 1].",
+        "Optimizing municipal collection logistics, preventing hazardous lithium battery fires, and tracking municipal recycling efficiency in real time.",
     },
     {
       title: "Critical Mineral & Battery Lifecycle Passports",
       description:
-        "Tracking electric vehicle and industrial battery packs from initial manufacturing through second-life energy storage and certified raw element recovery[cite: 1].",
+        "Tracking electric vehicle and industrial battery packs from initial manufacturing through second-life energy storage and certified raw element recovery.",
     },
     {
       title: "Deposit-Refund & Circular Incentive Networks",
       description:
-        "Rewarding commercial and consumer participants with instant tokenized payouts or vouchers upon cryptographically verified return of high-value components[cite: 1].",
+        "Rewarding commercial and consumer participants with instant tokenized payouts or vouchers upon cryptographically verified return of high-value components.",
     },
   ],
   techStack: [
@@ -147,7 +147,7 @@ const circularEconomyData: ServicePageProps = {
     {
       title: "Smart E-Waste Collection & Digital Passport Network",
       description:
-        "Deployed 60 intelligent collection receptacles integrated with optical sorting across regional transit hubs. Processed over 80,000 verified electronic assets, generating immutable digital product passports and cutting unrecovered reverse logistics losses by 44%[cite: 1].",
+        "Deployed 60 intelligent collection receptacles integrated with optical sorting across regional transit hubs. Processed over 80,000 verified electronic assets, generating immutable digital product passports and cutting unrecovered reverse logistics losses by 44%.",
       link: "/case-studies/digital-product-passport-ewaste",
       metric1Value: "80,000+",
       metric1Label: "Assets Processed",
@@ -157,7 +157,7 @@ const circularEconomyData: ServicePageProps = {
     {
       title: "Automated EPR Compliance & Chain-of-Custody Tracking",
       description:
-        "Architected an end-to-end material recovery traceability system for an industrial electronics manufacturer. Provided mathematically verifiable documentation of secondary material recovery for ESG regulatory reporting across three jurisdictions[cite: 1].",
+        "Architected an end-to-end material recovery traceability system for an industrial electronics manufacturer. Provided mathematically verifiable documentation of secondary material recovery for ESG regulatory reporting across three jurisdictions.",
       link: "/case-studies/industrial-epr-traceability",
       metric1Value: "100%",
       metric1Label: "Regulatory Compliance",
@@ -169,22 +169,22 @@ const circularEconomyData: ServicePageProps = {
     {
       question: "How do intelligent waste bins classify electronics at the moment of intake?",
       answer:
-        "The smart bin is equipped with edge cameras running lightweight neural network models (such as optimized YOLO variants) that identify the device category (e.g., smartphone, PCB, battery, power supply), while integrated load cells measure gross weight to verify the item before sealing the intake chamber[cite: 1].",
+        "The smart bin is equipped with edge cameras running lightweight neural network models (such as optimized YOLO variants) that identify the device category (e.g., smartphone, PCB, battery, power supply), while integrated load cells measure gross weight to verify the item before sealing the intake chamber.",
     },
     {
       question: "What information is stored in a Digital Product Passport (DPP)?",
       answer:
-        "A DPP contains immutable records of the original manufacturer, material composition, serial numbers, user ownership handoffs, repair records, parts replacements, and certified recycling destining, structured in W3C-compliant Verifiable Credential formats[cite: 1].",
+        "A DPP contains immutable records of the original manufacturer, material composition, serial numbers, user ownership handoffs, repair records, parts replacements, and certified recycling destining, structured in W3C-compliant Verifiable Credential formats.",
     },
     {
       question: "How is chain of custody verified during transportation and logistics?",
       answer:
-        "Every transfer of physical material between logistics handlers, regional hubs, and recycling plants requires mutual cryptographic authorization using mobile digital wallets or hardware scanners, capturing GPS coordinates, timestamps, and weight differentials[cite: 1].",
+        "Every transfer of physical material between logistics handlers, regional hubs, and recycling plants requires mutual cryptographic authorization using mobile digital wallets or hardware scanners, capturing GPS coordinates, timestamps, and weight differentials.",
     },
     {
       question: "How does blockchain prevent fraudulent greenwashing claims?",
       answer:
-        "By binding recycling certificates to cryptographically signed sensor inputs, physical weight logs, and optical sorting verification from certified edge hardware, the platform prevents double-counting and ensures that environmental claims are backed by physical evidence[cite: 1].",
+        "By binding recycling certificates to cryptographically signed sensor inputs, physical weight logs, and optical sorting verification from certified edge hardware, the platform prevents double-counting and ensures that environmental claims are backed by physical evidence.",
     },
   ],
   relatedArticles: [
@@ -193,21 +193,21 @@ const circularEconomyData: ServicePageProps = {
       link: "/blog/digital-product-passports-dpp-compliance",
       tag: "CIRCULAR ECONOMY",
       description:
-        "A technical breakdown of token-bound accounts, W3C DIDs, and decentralized lifecycle tracking for electronics[cite: 1].",
+        "A technical breakdown of token-bound accounts, W3C DIDs, and decentralized lifecycle tracking for electronics.",
     },
     {
       title: "Deploying Edge Computer Vision on Embedded Smart Waste Gateways",
       link: "/blog/edge-computer-vision-smart-waste",
       tag: "EDGE AI & IOT",
       description:
-        "How to optimize real-time neural network inference on low-power microprocessors for material classification[cite: 1].",
+        "How to optimize real-time neural network inference on low-power microprocessors for material classification.",
     },
     {
       title: "Cryptographic Chain of Custody in Reverse Logistics Networks",
       link: "/blog/cryptographic-chain-of-custody-logistics",
       tag: "BLOCKCHAIN & SUPPLY CHAIN",
       description:
-        "Eliminating counterparty disputes and material leakage using multi-signature handoffs and immutable ledgers[cite: 1].",
+        "Eliminating counterparty disputes and material leakage using multi-signature handoffs and immutable ledgers.",
     },
   ],
   relatedServices: [
@@ -216,21 +216,21 @@ const circularEconomyData: ServicePageProps = {
       slug: "/services/enterprise-blockchain",
       image: "/service/im22.png",
       description:
-        "Decentralized ledger architectures, verifiable digital credentials, and immutable audit trails for multi-stakeholder operations[cite: 1].",
+        "Decentralized ledger architectures, verifiable digital credentials, and immutable audit trails for multi-stakeholder operations.",
     },
     {
       title: "Cryptographic Telemetry Validation Engine",
       slug: "/projects/telemetry-validation-layer",
       image: "/service/pe2.png",
       description:
-        "Zero-trust physical data verification engine enforcing hardware signatures and physical coherence checks[cite: 1].",
+        "Zero-trust physical data verification engine enforcing hardware signatures and physical coherence checks.",
     },
     {
       title: "Autonomous Agentic AI",
       slug: "/services/agentic-ai",
       image: "/service/im3.png",
       description:
-        "Autonomous AI agents engineered to ingest physical telemetry, execute deterministic toolchains, and enforce zero-trust policies[cite: 1].",
+        "Autonomous AI agents engineered to ingest physical telemetry, execute deterministic toolchains, and enforce zero-trust policies.",
     },
   ],
   ctaText: "Deploy Circular Traceability Platform",
@@ -249,7 +249,7 @@ export default function CircularEconomyProjectPage() {
     },
     serviceType: "Circular Economy & Reverse Logistics Engineering",
     description:
-      "Enterprise e-waste tracking platform integrating intelligent collection bins, edge computer vision, digital product passports, and blockchain chain of custody[cite: 1].",
+      "Enterprise e-waste tracking platform integrating intelligent collection bins, edge computer vision, digital product passports, and blockchain chain of custody.",
     areaServed: "Global",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -259,21 +259,21 @@ export default function CircularEconomyProjectPage() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Smart Waste Bins & Edge Computer Vision Sorting[cite: 1]",
+            name: "Smart Waste Bins & Edge Computer Vision Sorting",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Digital Product Passports & Decentralized Identifiers (DIDs)[cite: 1]",
+            name: "Digital Product Passports & Decentralized Identifiers (DIDs)",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Cryptographic Chain of Custody & Reverse Logistics Attestation[cite: 1]",
+            name: "Cryptographic Chain of Custody & Reverse Logistics Attestation",
           },
         },
       ],

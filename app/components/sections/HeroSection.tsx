@@ -309,7 +309,9 @@ export default function HeroSection() {
                 : "none",
             }}
           >
-            {displayText}
+            {/* Server HTML always carries the brand name; the scramble animation is presentational. */}
+            <span className="sr-only">Zanvexis</span>
+            <span aria-hidden="true">{displayText || TARGET_TEXT}</span>
           </h1>
         </div>
 

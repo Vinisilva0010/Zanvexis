@@ -46,7 +46,7 @@ const walletTreasurySecurityData: ServicePageProps = {
       title: "MPC Signing & Hardware Security Enclaves",
       items: [
         "Multi-Party Computation (MPC) integration distributing key shards across isolated nodes",
-        "Hardware Security Module (HSM) and AWS Nitro Enclave integration for private key generation[cite: 1]",
+        "Hardware Security Module (HSM) and AWS Nitro Enclave integration for private key generation",
         "Zero-knowledge signing protocols ensuring raw private keys are never assembled in memory",
         "Air-gapped transaction signing pipelines for ultra-cold reserve storage",
       ],
@@ -55,10 +55,10 @@ const walletTreasurySecurityData: ServicePageProps = {
     {
       title: "Programmatic Spending Policies & Role-Based Access",
       items: [
-        "Role-Based Access Control (RBAC) separating administrative, operational, and execution roles[cite: 1]",
+        "Role-Based Access Control (RBAC) separating administrative, operational, and execution roles",
         "Automated daily, weekly, and monthly spending caps enforced on-chain via smart contracts",
-        "Cryptographically signed authorization policies for automated trading bot execution[cite: 1]",
-        "Non-custodial escrow and programmatic sub-account routing for team disbursements[cite: 1]",
+        "Cryptographically signed authorization policies for automated trading bot execution",
+        "Non-custodial escrow and programmatic sub-account routing for team disbursements",
       ],
       image: "/service/p3.png",
     },
@@ -67,17 +67,17 @@ const walletTreasurySecurityData: ServicePageProps = {
       items: [
         "Continuous on-chain token vesting streams with programmatic cliff and clawback parameters",
         "Multi-token payroll pipelines executing automated batch disbursements with multi-sig verification",
-        "Auditable milestone-gated escrow contracts releasing capital upon verified telemetric proof[cite: 1]",
-        "Complete provenance tracing and cryptographic reporting for financial auditing compliance[cite: 1]",
+        "Auditable milestone-gated escrow contracts releasing capital upon verified telemetric proof",
+        "Complete provenance tracing and cryptographic reporting for financial auditing compliance",
       ],
       image: "/service/p4.png",
     },
     {
       title: "Key Lifecycle Management & Zero-Leakage Rotation",
       items: [
-        "Automated dynamic key rotation protocols eliminating static credentials across systems[cite: 1]",
-        "Zero-trust CI/CD deployment authentication with short-lived ephemeral signing tokens[cite: 1]",
-        "Continuous anomaly detection monitoring signer behavior, IP geography, and signing frequency[cite: 1]",
+        "Automated dynamic key rotation protocols eliminating static credentials across systems",
+        "Zero-trust CI/CD deployment authentication with short-lived ephemeral signing tokens",
+        "Continuous anomaly detection monitoring signer behavior, IP geography, and signing frequency",
         "Emergency multi-party key revocation and automated asset migration playbooks",
       ],
       image: "/service/p5.png",
@@ -102,7 +102,7 @@ const walletTreasurySecurityData: ServicePageProps = {
       step: 3,
       title: "Hardware Enclave & RBAC Integration",
       description:
-        "We integrate Hardware Security Modules (HSM) and cloud enclaves, establishing strict Role-Based Access Control (RBAC) for all signing operations[cite: 1].",
+        "We integrate Hardware Security Modules (HSM) and cloud enclaves, establishing strict Role-Based Access Control (RBAC) for all signing operations.",
       image: "/service/p3.png",
     },
     {
@@ -142,7 +142,7 @@ const walletTreasurySecurityData: ServicePageProps = {
     {
       title: "DePIN Operator Rewards & Escrow",
       description:
-        "Programmatic escrow vaults distributing micro-payments to physical hardware and sensor operators based on cryptographically verified uptime proofs[cite: 1].",
+        "Programmatic escrow vaults distributing micro-payments to physical hardware and sensor operators based on cryptographically verified uptime proofs.",
       image: "/service/p4.png",
     },
     {

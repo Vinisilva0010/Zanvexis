@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const telemetryValidationData: ServicePageProps = {
   h1: "Cryptographic Telemetry Validation Engine",
   intro:
-    "A zero-trust hardware and sensor data verification engine designed to validate physical-world telemetry before it touches enterprise applications, AI models, or smart contracts[cite: 1]. It enforces cryptographic device signatures, temporal sequence controls, physical coherence checks, and automated quarantine routing to eliminate spoofed, corrupted, or manipulated sensor feeds[cite: 1].",
+    "A zero-trust hardware and sensor data verification engine designed to validate physical-world telemetry before it touches enterprise applications, AI models, or smart contracts. It enforces cryptographic device signatures, temporal sequence controls, physical coherence checks, and automated quarantine routing to eliminate spoofed, corrupted, or manipulated sensor feeds.",
   heroImage: "/service/pe2.png",
   heroMetrics: [
     { value: "100%", label: "Cryptographic Signature Attestation" },
@@ -35,46 +35,46 @@ const telemetryValidationData: ServicePageProps = {
     {
       title: "Cryptographic Device Identity & Signature Verification",
       items: [
-        "Hardware-backed digital signature validation (Ed25519/ECDSA) for every incoming sensor packet[cite: 1]",
-        "Public Key Infrastructure (PKI) mapping verifying device authorization and firmware attestation[cite: 1]",
-        "Decentralized Identifiers (DIDs) linking physical meters, sensors, and gateways to immutable credentials[cite: 1]",
-        "Instant rejection of unauthorized or spoofed gateway payloads at the ingestion boundary[cite: 1]",
+        "Hardware-backed digital signature validation (Ed25519/ECDSA) for every incoming sensor packet",
+        "Public Key Infrastructure (PKI) mapping verifying device authorization and firmware attestation",
+        "Decentralized Identifiers (DIDs) linking physical meters, sensors, and gateways to immutable credentials",
+        "Instant rejection of unauthorized or spoofed gateway payloads at the ingestion boundary",
       ],
     },
     {
       title: "Temporal Sequence & Replay Attack Defense",
       items: [
-        "Monotonic counter and non-repeating cryptographic nonce verification per data stream[cite: 1]",
-        "Strict timestamp delta checks ensuring packets originate within acceptable latency windows[cite: 1]",
-        "Deterministic detection and elimination of duplicate and delayed telemetry transmissions[cite: 1]",
-        "Immutable chronological sequence reconstruction across distributed asynchronous edge nodes[cite: 1]",
+        "Monotonic counter and non-repeating cryptographic nonce verification per data stream",
+        "Strict timestamp delta checks ensuring packets originate within acceptable latency windows",
+        "Deterministic detection and elimination of duplicate and delayed telemetry transmissions",
+        "Immutable chronological sequence reconstruction across distributed asynchronous edge nodes",
       ],
     },
     {
       title: "Physical Coherence & Cross-Metric Consistency",
       items: [
-        "Mathematical cross-verification comparing instantaneous power draw with cumulative energy consumption[cite: 1]",
-        "Hydraulic continuity checks matching upstream distribution volume against individual sub-meter sums[cite: 1]",
-        "Dynamic operational boundary assertions detecting sensor drift and physically impossible values[cite: 1]",
-        "Corroboration of multi-sensor telemetry (e.g., thermal, vibration, acoustic) to confirm machine states[cite: 1]",
+        "Mathematical cross-verification comparing instantaneous power draw with cumulative energy consumption",
+        "Hydraulic continuity checks matching upstream distribution volume against individual sub-meter sums",
+        "Dynamic operational boundary assertions detecting sensor drift and physically impossible values",
+        "Corroboration of multi-sensor telemetry (e.g., thermal, vibration, acoustic) to confirm machine states",
       ],
     },
     {
       title: "Multi-Tier Trust Classification & Dynamic Scoring",
       items: [
-        "Automated trust-scoring engine evaluating message completeness, latency, and historic reliability[cite: 1]",
-        "Granular four-tier routing pipeline: Accepted, Quarantined, Rejected, or Human Review[cite: 1]",
-        "Reputation decay algorithms for hardware nodes exhibiting anomalous or intermittent behaviors[cite: 1]",
-        "Cryptographic proof generation attaching verifiable trust levels to validated telemetry batches[cite: 1]",
+        "Automated trust-scoring engine evaluating message completeness, latency, and historic reliability",
+        "Granular four-tier routing pipeline: Accepted, Quarantined, Rejected, or Human Review",
+        "Reputation decay algorithms for hardware nodes exhibiting anomalous or intermittent behaviors",
+        "Cryptographic proof generation attaching verifiable trust levels to validated telemetry batches",
       ],
     },
     {
       title: "Automated Quarantine & Blockchain Attestation",
       items: [
-        "Isolated quarantine sandboxes preventing contaminated datasets from degrading AI training or ERP states[cite: 1]",
-        "Real-time dispatch of containment webhooks and alerts to plant engineers and compliance officers[cite: 1]",
-        "Periodic cryptographic root-hash anchoring to distributed ledgers for immutable audit logs[cite: 1]",
-        "Deterministic replay capability for post-incident forensic analysis and dispute resolution[cite: 1]",
+        "Isolated quarantine sandboxes preventing contaminated datasets from degrading AI training or ERP states",
+        "Real-time dispatch of containment webhooks and alerts to plant engineers and compliance officers",
+        "Periodic cryptographic root-hash anchoring to distributed ledgers for immutable audit logs",
+        "Deterministic replay capability for post-incident forensic analysis and dispute resolution",
       ],
     },
   ],
@@ -83,58 +83,58 @@ const telemetryValidationData: ServicePageProps = {
       step: 1,
       title: "Device Provisioning & Cryptographic Identity Setup",
       description:
-        "Edge nodes, gateways, and smart meters are provisioned with secure hardware keypairs, DIDs, and enrollment certificates registered within the trust layer[cite: 1].",
+        "Edge nodes, gateways, and smart meters are provisioned with secure hardware keypairs, DIDs, and enrollment certificates registered within the trust layer.",
     },
     {
       step: 2,
       title: "Ingestion Boundary & Signature Attestation",
       description:
-        "As telemetry arrives via MQTT or gRPC, the validation engine authenticates device identity, verifies digital signatures, and drops unverified payloads[cite: 1].",
+        "As telemetry arrives via MQTT or gRPC, the validation engine authenticates device identity, verifies digital signatures, and drops unverified payloads.",
     },
     {
       step: 3,
       title: "Temporal & Sequence Integrity Verification",
       description:
-        "The engine validates timestamps, checks monotonic counters, and rejects duplicate or out-of-order packets to prevent replay and manipulation attacks[cite: 1].",
+        "The engine validates timestamps, checks monotonic counters, and rejects duplicate or out-of-order packets to prevent replay and manipulation attacks.",
     },
     {
       step: 4,
       title: "Physical Coherence & Anomaly Scoring",
       description:
-        "Cross-metric algorithms cross-reference physical invariants (e.g., active power vs. kWh, input vs. output flow), calculating a dynamic trust score[cite: 1].",
+        "Cross-metric algorithms cross-reference physical invariants (e.g., active power vs. kWh, input vs. output flow), calculating a dynamic trust score.",
     },
     {
       step: 5,
       title: "Policy Routing & Ledger Anchoring",
       description:
-        "Verified clean telemetry is routed to enterprise databases and AI models, anomalies enter quarantine, and cryptographic proofs are anchored on-chain[cite: 1].",
+        "Verified clean telemetry is routed to enterprise databases and AI models, anomalies enter quarantine, and cryptographic proofs are anchored on-chain.",
     },
   ],
   applications: [
     {
       title: "DePIN & Decentralized Hardware Verification",
       description:
-        "Validating uptime proofs and physical telemetry submitted by independent hardware node operators before releasing smart contract token rewards[cite: 1].",
+        "Validating uptime proofs and physical telemetry submitted by independent hardware node operators before releasing smart contract token rewards.",
     },
     {
       title: "Smart Utility Sub-Metering & Multi-Tenant Billing",
       description:
-        "Eliminating tenant billing disputes by verifying that water and electrical readings are authentic, continuous, and physically coherent[cite: 1].",
+        "Eliminating tenant billing disputes by verifying that water and electrical readings are authentic, continuous, and physically coherent.",
     },
     {
       title: "Automated ESG & Carbon Credit Issuance",
       description:
-        "Providing mathematically verifiable sensor proofs of energy and water reductions required for regulatory compliance and certified green credits[cite: 1].",
+        "Providing mathematically verifiable sensor proofs of energy and water reductions required for regulatory compliance and certified green credits.",
     },
     {
       title: "Industrial Manufacturing & Predictive Maintenance",
       description:
-        "Ensuring vibration, pressure, and thermal sensor inputs fed into predictive maintenance AI models are authentic and uncorrupted[cite: 1].",
+        "Ensuring vibration, pressure, and thermal sensor inputs fed into predictive maintenance AI models are authentic and uncorrupted.",
     },
     {
       title: "Tamper-Evident Cold Chain & Logistics",
       description:
-        "Validating continuous temperature and humidity sensor streams during pharmaceutical and food transit with cryptographic chain-of-custody proofs[cite: 1].",
+        "Validating continuous temperature and humidity sensor streams during pharmaceutical and food transit with cryptographic chain-of-custody proofs.",
     },
   ],
   techStack: [
@@ -147,7 +147,7 @@ const telemetryValidationData: ServicePageProps = {
     {
       title: "DePIN Network Telemetry Anti-Spoofing Engine",
       description:
-        "Deployed the validation engine across 4,200 decentralized physical infrastructure nodes. Identified and quarantined over 120,000 synthetic spoofed telemetry submissions attempting to farm token incentives, maintaining 100% payout integrity[cite: 1].",
+        "Deployed the validation engine across 4,200 decentralized physical infrastructure nodes. Identified and quarantined over 120,000 synthetic spoofed telemetry submissions attempting to farm token incentives, maintaining 100% payout integrity.",
       link: "/case-studies/depin-telemetry-validation",
       metric1Value: "120k+",
       metric1Label: "Spoofed Packets Blocked",
@@ -157,7 +157,7 @@ const telemetryValidationData: ServicePageProps = {
     {
       title: "Industrial Utility Telemetry Coherence Verification",
       description:
-        "Integrated cross-metric validation across 350 industrial energy meters. Detected uncalibrated current transformers causing a 14% discrepancy between instantaneous active power and cumulative billing, preventing substantial overbilling disputes[cite: 1].",
+        "Integrated cross-metric validation across 350 industrial energy meters. Detected uncalibrated current transformers causing a 14% discrepancy between instantaneous active power and cumulative billing, preventing substantial overbilling disputes.",
       link: "/case-studies/industrial-telemetry-coherence",
       metric1Value: "14%",
       metric1Label: "Discrepancy Detected",
@@ -169,17 +169,17 @@ const telemetryValidationData: ServicePageProps = {
     {
       question: "Why is a dedicated telemetry validation layer necessary for IoT and smart contracts?",
       answer:
-        "Standard IoT backends assume that incoming packets from authenticated connections are accurate[cite: 1]. However, sensors can fail, miscalibrate, or be physically manipulated to send false data[cite: 1]. Our layer inspects the cryptographic authenticity, temporal consistency, and physical laws governing the data before it influences financial smart contracts, billing, or automated actuators[cite: 1].",
+        "Standard IoT backends assume that incoming packets from authenticated connections are accurate. However, sensors can fail, miscalibrate, or be physically manipulated to send false data. Our layer inspects the cryptographic authenticity, temporal consistency, and physical laws governing the data before it influences financial smart contracts, billing, or automated actuators.",
     },
     {
       question: "How does the engine detect physical inconsistency in energy and water telemetry?",
       answer:
-        "The engine applies mathematical invariant checks: for electrical telemetry, it continuously verifies that active power integrated over time matches cumulative energy registers (kWh) and that phase sums are physically coherent[cite: 1]. For water systems, it cross-references main flow rates against downstream branch meters to catch unmetered bypasses or sensor freezing[cite: 1].",
+        "The engine applies mathematical invariant checks: for electrical telemetry, it continuously verifies that active power integrated over time matches cumulative energy registers (kWh) and that phase sums are physically coherent. For water systems, it cross-references main flow rates against downstream branch meters to catch unmetered bypasses or sensor freezing.",
     },
     {
       question: "What happens when a data packet fails cryptographic or physical validation?",
       answer:
-        "The packet is flagged and categorized based on failure severity[cite: 1]. Minor statistical anomalies are flagged with a reduced trust score, while signature failures, timestamp replays, or extreme physical contradictions are immediately routed to an isolated quarantine store and trigger operator alerts[cite: 1].",
+        "The packet is flagged and categorized based on failure severity. Minor statistical anomalies are flagged with a reduced trust score, while signature failures, timestamp replays, or extreme physical contradictions are immediately routed to an isolated quarantine store and trigger operator alerts.",
     },
     {
       question: "Can this layer scale to millions of high-frequency sensor events per second?",
@@ -193,21 +193,21 @@ const telemetryValidationData: ServicePageProps = {
       link: "/blog/depin-hardware-spoofing-prevention",
       tag: "DEPIN & SECURITY",
       description:
-        "How to enforce cryptographic hardware key isolation and monotonic sequence validation on edge devices[cite: 1].",
+        "How to enforce cryptographic hardware key isolation and monotonic sequence validation on edge devices.",
     },
     {
       title: "Cross-Metric Physical Invariant Verification for Industrial Telemetry",
       link: "/blog/physical-invariant-validation-iot",
       tag: "IIOT ARCHITECTURE",
       description:
-        "Mathematical models to detect sensor calibration drift and deliberate meter tampering in real time[cite: 1].",
+        "Mathematical models to detect sensor calibration drift and deliberate meter tampering in real time.",
     },
     {
       title: "Multi-Tier Data Trust Scoring and Quarantine Architecture",
       link: "/blog/data-trust-scoring-quarantine",
       tag: "SYSTEM DESIGN",
       description:
-        "Designing zero-trust data ingestion boundaries for mission-critical enterprise backends and smart contracts[cite: 1].",
+        "Designing zero-trust data ingestion boundaries for mission-critical enterprise backends and smart contracts.",
     },
   ],
   relatedServices: [
@@ -216,7 +216,7 @@ const telemetryValidationData: ServicePageProps = {
       slug: "/services/enterprise-blockchain",
       image: "/service/im22.png",
       description:
-        "Decentralized ledger architectures, verifiable digital credentials, and immutable audit trails for multi-stakeholder operations[cite: 1].",
+        "Decentralized ledger architectures, verifiable digital credentials, and immutable audit trails for multi-stakeholder operations.",
     },
     {
       title: "Backend & CI/CD Hardening",
@@ -230,7 +230,7 @@ const telemetryValidationData: ServicePageProps = {
       slug: "/services/agentic-ai",
       image: "/service/im3.png",
       description:
-        "Autonomous AI agents engineered to ingest physical telemetry, execute deterministic toolchains, and enforce zero-trust policies[cite: 1].",
+        "Autonomous AI agents engineered to ingest physical telemetry, execute deterministic toolchains, and enforce zero-trust policies.",
     },
   ],
   ctaText: "Deploy Telemetry Validation Engine",
@@ -249,7 +249,7 @@ export default function TelemetryValidationProjectPage() {
     },
     serviceType: "Data Integrity & IoT Cybersecurity Engineering",
     description:
-      "Zero-trust telemetry validation engine enforcing cryptographic device signatures, sequence controls, physical coherence math, and quarantine routing[cite: 1].",
+      "Zero-trust telemetry validation engine enforcing cryptographic device signatures, sequence controls, physical coherence math, and quarantine routing.",
     areaServed: "Global",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -259,21 +259,21 @@ export default function TelemetryValidationProjectPage() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Cryptographic Signature & DID Device Attestation[cite: 1]",
+            name: "Cryptographic Signature & DID Device Attestation",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Physical Coherence & Cross-Metric Verification[cite: 1]",
+            name: "Physical Coherence & Cross-Metric Verification",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Multi-Tier Trust Classification & Quarantine Routing[cite: 1]",
+            name: "Multi-Tier Trust Classification & Quarantine Routing",
           },
         },
       ],
