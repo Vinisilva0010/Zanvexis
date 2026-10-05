@@ -330,9 +330,13 @@ export default function ServicePageTemplate({
           >
             {[...capabilities, ...capabilities].map((cap, i) => {
               const selectedIcon = capabilityIcons[i % capabilityIcons.length];
+              // Second copy only exists to loop the marquee: hide it from the outline and assistive tech.
+              const isClone = i >= capabilities.length;
+              const CardHeading = isClone ? "p" : "h3";
               return (
                 <div
                   key={i}
+                  aria-hidden={isClone || undefined}
                   className="flex-shrink-0 w-[380px] sm:w-[420px] p-8 rounded-3xl bg-white text-black border-4 border-black shadow-[8px_8px_0px_#8e8ef7] flex flex-col justify-between"
                 >
                   <div>
@@ -340,7 +344,7 @@ export default function ServicePageTemplate({
                       <div className="relative w-full h-48 rounded-2xl overflow-hidden mb-6 border-2 border-black">
                         <Image
                           src={cap.image}
-                          alt={cap.title}
+                          alt={isClone ? "" : cap.title}
                           fill
                           sizes="400px"
                           className="object-cover"
@@ -357,9 +361,9 @@ export default function ServicePageTemplate({
                       </div>
                     )}
 
-                    <h3 className="font-title text-2xl font-black uppercase mb-4 text-black tracking-tight">
+                    <CardHeading className="font-title text-2xl font-black uppercase mb-4 text-black tracking-tight">
                       {cap.title}
-                    </h3>
+                    </CardHeading>
 
                     <ul className="flex flex-col gap-3">
                       {cap.items.map((item, j) => (
@@ -515,9 +519,12 @@ export default function ServicePageTemplate({
           >
             {[...applications, ...applications].map((app, i) => {
               const selectedIcon = applicationIcons[i % applicationIcons.length];
+              const isClone = i >= applications.length;
+              const CardHeading = isClone ? "p" : "h3";
               return (
                 <div
                   key={i}
+                  aria-hidden={isClone || undefined}
                   className="flex-shrink-0 w-80 p-8 rounded-[48px] bg-white text-black border-4 border-black shadow-[8px_8px_0px_#8e8ef7] flex flex-col items-center text-center justify-between"
                 >
                   <div className="w-28 h-28 rounded-full bg-black border-4 border-[#8e8ef7] flex items-center justify-center mb-6 shadow-[4px_4px_0px_#000000] flex-shrink-0">
@@ -528,9 +535,9 @@ export default function ServicePageTemplate({
                     <span className="font-mono text-[10px] font-black uppercase tracking-widest text-[#8e8ef7] bg-black px-2.5 py-0.5 rounded-full mb-3 self-center">
                       USE_CASE // 0{(i % applications.length) + 1}
                     </span>
-                    <h3 className="font-title text-xl font-black uppercase mb-3 text-black tracking-tight leading-tight">
+                    <CardHeading className="font-title text-xl font-black uppercase mb-3 text-black tracking-tight leading-tight">
                       {app.title}
-                    </h3>
+                    </CardHeading>
                     <p className="font-mono text-xs font-bold text-[#56585a] leading-relaxed">
                       {app.description}
                     </p>
@@ -822,12 +829,14 @@ export default function ServicePageTemplate({
                 delay={i * 0.08}
                 className="p-6 sm:p-8 rounded-2xl bg-[#f7f3f1] text-black border-4 border-black shadow-[8px_8px_0px_#8e8ef7]"
               >
-                <h3 className="font-title text-xl font-black uppercase mb-4 text-black flex items-start gap-3">
-                  <span className="w-7 h-7 rounded-lg bg-black text-[#8e8ef7] border border-black flex items-center justify-center font-mono text-xs font-black flex-shrink-0 mt-0.5 shadow-[2px_2px_0px_#8e8ef7]">
+                <div className="mb-4 flex items-start gap-3">
+                  <span aria-hidden="true" className="w-7 h-7 rounded-lg bg-black text-[#8e8ef7] border border-black flex items-center justify-center font-mono text-xs font-black flex-shrink-0 mt-0.5 shadow-[2px_2px_0px_#8e8ef7]">
                     Q
                   </span>
-                  <span className="leading-snug">{item.question}</span>
-                </h3>
+                  <h3 className="font-title text-xl font-black uppercase text-black leading-snug">
+                    {item.question}
+                  </h3>
+                </div>
                 <p className="font-mono text-xs sm:text-sm font-bold text-[#454749] leading-relaxed pl-10">
                   {item.answer}
                 </p>

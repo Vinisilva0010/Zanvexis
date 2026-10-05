@@ -19,7 +19,7 @@ export default function SimboloPage() {
   return (
     <main className={`page ${palette} ${mode === 'three' ? 'three-mode' : ''}`}>
       <header>
-        <strong>ZANVEXIS</strong>
+        <h1 style={{ margin: 0, fontSize: 'inherit' }}><strong>ZANVEXIS</strong><span className="sr-only"> Seventh Arc logo study</span></h1>
         <span>SEVENTH ARC / APPLICATION TEST</span>
         <span>FINAL MARK STUDY</span>
       </header>

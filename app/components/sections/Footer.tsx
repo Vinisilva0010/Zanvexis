@@ -6,9 +6,10 @@ export default function Footer() {
       
       {/* NOME GIGANTE DA EMPRESA */}
       <div className="w-full flex justify-center mb-16 border-b-[8px] border-base pb-12">
-        <h2 className="font-title text-[clamp(4rem,15vw,14rem)] leading-none uppercase font-black text-base m-0 tracking-tighter">
+        {/* Decorative wordmark, not a section heading */}
+        <p className="font-title text-[clamp(4rem,15vw,14rem)] leading-none uppercase font-black text-base m-0 tracking-tighter">
           ZANVEXIS
-        </h2>
+        </p>
       </div>
 
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">

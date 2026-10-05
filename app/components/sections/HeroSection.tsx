@@ -299,6 +299,7 @@ export default function HeroSection() {
           }`}
         >
           <h1
+            aria-label="Zanvexis"
             className={`hover-glitch font-title font-black text-[clamp(2.5rem,14vw,22rem)] whitespace-nowrap leading-[0.8] tracking-tight md:tracking-tighter uppercase m-0 transition-all duration-700 text-center ${
               isDecoded ? "text-[#f7f3f1]" : "text-transparent"
             }`}
@@ -309,9 +310,8 @@ export default function HeroSection() {
                 : "none",
             }}
           >
-            {/* Server HTML always carries the brand name; the scramble animation is presentational. */}
-            <span className="sr-only">Zanvexis</span>
-            <span aria-hidden="true">{displayText || TARGET_TEXT}</span>
+            {/* Server HTML always carries the brand name; the scramble only runs client-side. */}
+            {displayText || TARGET_TEXT}
           </h1>
         </div>
 
@@ -461,17 +461,23 @@ export default function HeroSection() {
 
         <div className="relative w-full group">
           <div className="flex w-max gap-16 sm:gap-20 animate-marquee group-hover:[animation-play-state:paused] px-6">
-            {[...SECONDARY_GUIDES, ...SECONDARY_GUIDES].map((item: GuideItem, index: number) => (
+            {[...SECONDARY_GUIDES, ...SECONDARY_GUIDES].map((item: GuideItem, index: number) => {
+              // Second copy only exists to loop the marquee: keep it out of the outline, tab order and a11y tree.
+              const isClone = index >= SECONDARY_GUIDES.length;
+              const CardHeading = isClone ? "p" : "h4";
+              return (
               <Link
                 key={`${item.id}-${index}`}
                 href={item.slug}
+                aria-hidden={isClone || undefined}
+                tabIndex={isClone ? -1 : undefined}
                 className="flex flex-col items-center gap-4 w-[200px] sm:w-[240px] flex-shrink-0 group/card"
               >
                 {/* CARD REDONDO */}
                 <div className="relative w-[180px] h-[180px] sm:w-[220px] sm:h-[220px] rounded-full overflow-hidden border-[6px] border-white shadow-[0_0_25px_rgba(248,74,26,0.6)] group-hover/card:border-[#f84a1a] group-hover/card:shadow-[0_0_35px_rgba(248,74,26,0.9)] transition-all duration-300">
                   <Image
                     src={item.image}
-                    alt={item.title}
+                    alt={isClone ? "" : item.title}
                     fill
                     sizes="220px"
                     className="object-cover group-hover/card:scale-110 transition-transform duration-300"
@@ -481,12 +487,12 @@ export default function HeroSection() {
 
                 {/* TEXTO DO CARD */}
                 <div className="flex flex-col items-center text-center gap-2">
-                  <h4
+                  <CardHeading
                     className="font-title text-lg sm:text-xl font-black text-white uppercase leading-tight group-hover/card:text-shock transition-colors"
                     style={{ WebkitTextStroke: "1px #f84a1a" }}
                   >
                     {item.title}
-                  </h4>
+                  </CardHeading>
                   <p
                     className="font-sans text-xs sm:text-sm font-black text-white leading-snug"
                     style={{ WebkitTextStroke: "0.4px #f84a1a" }}
@@ -495,7 +501,8 @@ export default function HeroSection() {
                   </p>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
