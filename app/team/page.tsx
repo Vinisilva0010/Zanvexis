@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -48,6 +50,12 @@ export default function TeamPage() {
         } as React.CSSProperties
       }
     >
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Team", path: "/team" },
+        ])}
+      />
       {/* 1. TUNEL DE FUNDO (SEVENTH ARC COM POSICIONAMENTO AJUSTADO) */}
       <div className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden">
         <div className="translate-x-16 translate-y-24 sm:translate-x-32 sm:translate-y-36">

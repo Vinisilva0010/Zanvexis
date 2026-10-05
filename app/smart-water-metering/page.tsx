@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../services/components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -233,59 +235,28 @@ const smartWaterData: ServicePageProps = {
         "Autonomous AI agents engineered to ingest physical telemetry, execute deterministic toolchains, and enforce zero-trust policies.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Smart Water Metering & Allocation Platform", path: "/smart-water-metering" }],
   ctaText: "Deploy Smart Water Platform",
   ctaLink: "/contact",
 };
 
 export default function SmartWaterProjectPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "Smart Water Metering & Automated Allocation Platform",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Water Resource Management & Smart Metering IoT",
     description:
       "Enterprise smart water metering platform providing remote automated readings, individualized sub-meter allocation, real-time leak detection, and AI diagnostics.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Smart Water Metering Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Automated Remote Meter Reading (Pulse/Digital)",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Individualized Sub-Meter Cost Allocation Engine",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Continuous Flow & Pipe Burst Anomaly Detection",
-          },
-        },
-      ],
-    },
-  };
+    path: "/smart-water-metering",
+    serviceType: "Water Resource Management & Smart Metering IoT",
+    offers: [
+      "Automated Remote Meter Reading (Pulse/Digital)",
+      "Individualized Sub-Meter Cost Allocation Engine",
+      "Continuous Flow & Pipe Burst Anomaly Detection",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...smartWaterData} />
     </>
   );

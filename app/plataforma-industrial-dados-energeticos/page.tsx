@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../services/components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -233,59 +235,28 @@ const industrialEnergyData: ServicePageProps = {
         "Decentralized ledger architectures, verifiable digital credentials, and immutable audit trails for multi-stakeholder operations.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Industrial Energy Telemetry Platform", path: "/plataforma-industrial-dados-energeticos" }],
   ctaText: "Deploy Industrial Telemetry Platform",
   ctaLink: "/contact",
 };
 
 export default function IndustrialEnergyProjectPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "Industrial Energy Telemetry & Edge Acquisition Platform",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Industrial Internet of Things (IIoT) & Energy Engineering",
     description:
       "Production-validated industrial energy acquisition platform integrating BACnet/IP, Modbus, MQTT edge gateways, real-time power factor analytics, and agentic AI anomaly diagnostics.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Industrial Energy Telemetry Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Multi-Protocol Industrial Acquisition (BACnet/Modbus)",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Edge Gateway & Encrypted MQTT Ingestion",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Agentic AI Electrical Diagnostic Engine",
-          },
-        },
-      ],
-    },
-  };
+    path: "/plataforma-industrial-dados-energeticos",
+    serviceType: "Industrial Internet of Things (IIoT) & Energy Engineering",
+    offers: [
+      "Multi-Protocol Industrial Acquisition (BACnet/Modbus)",
+      "Edge Gateway & Encrypted MQTT Ingestion",
+      "Agentic AI Electrical Diagnostic Engine",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...industrialEnergyData} />
     </>
   );

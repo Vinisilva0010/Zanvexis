@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -268,59 +270,28 @@ const smartContractAuditsData: ServicePageProps = {
         "24/7 telemetry monitoring, automated circuit breakers, and rapid containment protocols for live exploits.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Smart Contract Audits", path: "/services/smart-contract-audits" }],
   ctaText: "Request a Smart Contract Audit",
   ctaLink: "/contact",
 };
 
 export default function SmartContractAuditsPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "Smart Contract Audits & Formal Verification",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Smart Contract Security Auditing & Code Verification",
     description:
       "Manual line-by-line smart contract audits, formal verification, and invariant fuzzing for Solana Rust and EVM Solidity protocols.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Smart Contract Audit Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Manual Line-by-Line Source Code Auditing",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Property-Based Invariant Fuzzing",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Formal Verification & PoC Exploit Engineering",
-          },
-        },
-      ],
-    },
-  };
+    path: "/services/smart-contract-audits",
+    serviceType: "Smart Contract Security Auditing & Code Verification",
+    offers: [
+      "Manual Line-by-Line Source Code Auditing",
+      "Property-Based Invariant Fuzzing",
+      "Formal Verification & PoC Exploit Engineering",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...smartContractAuditsData} />
     </>
   );

@@ -4,7 +4,9 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
 import { Metadata } from "next";
 import Footer from "@/app/components/sections/Footer";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, absoluteUrl, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { breadcrumbSchema, ORGANIZATION_ID, PERSON_ID } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export async function generateStaticParams() {
   const posts = getAllPosts();
@@ -54,28 +56,32 @@ export default function BlogPost({
     notFound();
   }
 
+  const url = absoluteUrl(`/blog/${post.slug}`);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
+    "@id": `${url}#article`,
     headline: post.title,
-    image: post.image ? [`https://zanvexis.com${post.image}`] : [],
+    description: post.description,
+    url,
+    mainEntityOfPage: url,
+    image: post.image ? [absoluteUrl(post.image)] : [absoluteUrl(DEFAULT_OG_IMAGE)],
     datePublished: post.date,
     dateModified: post.updated || post.date,
-    author: {
-      "@type": "Organization",
-      name: "Zanvexis Engineering",
-    },
-    description: post.description,
+    inLanguage: "en",
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": ORGANIZATION_ID },
   };
+  const breadcrumbJsonLd = breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+    { name: post.title, path: `/blog/${post.slug}` },
+  ]);
 
   return (
     <div className="flex min-h-screen flex-col bg-base">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd),
-        }}
-      />
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
 
       <main className="relative z-20 flex-grow px-4 pb-20 pt-32 md:px-12">
         <article className="mx-auto max-w-4xl">
@@ -125,7 +131,10 @@ export default function BlogPost({
               </span>
 
               <span className="font-mono text-xs font-bold uppercase text-text md:text-sm">
-                AUTHOR: ZANVEXIS ENGINEERING
+                AUTHOR:{" "}
+                <Link href="/profile-vinicius" rel="author" className="underline-offset-4 hover:text-shock hover:underline">
+                  VINICIUS PONTUAL
+                </Link>
               </span>
 
               <span className="font-mono text-xs font-bold uppercase text-text md:text-sm">

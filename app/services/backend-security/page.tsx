@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -268,59 +270,28 @@ const backendSecurityData: ServicePageProps = {
         "Comprehensive smart contract audits and formal verification across Solana and EVM protocols.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Backend & CI/CD Hardening", path: "/services/backend-security" }],
   ctaText: "Harden Your Backend",
   ctaLink: "/contact",
 };
 
 export default function BackendSecurityPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "Backend Infrastructure Security & CI/CD Hardening",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Cybersecurity & Infrastructure Engineering",
     description:
       "Enterprise backend hardening, zero-trust API gateways, Rust microservices, and cryptographically attested CI/CD pipelines.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Backend Security Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Zero-Trust API Gateway Engineering",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Memory-Safe Systems in Rust & Go",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "CI/CD Attestation & SLSA Compliance",
-          },
-        },
-      ],
-    },
-  };
+    path: "/services/backend-security",
+    serviceType: "Cybersecurity & Infrastructure Engineering",
+    offers: [
+      "Zero-Trust API Gateway Engineering",
+      "Memory-Safe Systems in Rust & Go",
+      "CI/CD Attestation & SLSA Compliance",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...backendSecurityData} />
     </>
   );

@@ -3,6 +3,8 @@ import Link from "next/link";
 import Footer from "@/app/components/sections/Footer";
 import { Bot, Shield, Blocks, Box, ArrowRight, BadgeDollarSign } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -74,6 +76,12 @@ const projects = [
 export default function ServicesPage() {
   return (
     <div className="flex flex-col min-h-screen bg-base">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ])}
+      />
       <main className="flex-grow pt-32 pb-20 px-4 md:px-12 z-20 relative">
         <div className="max-w-7xl mx-auto">
           <header className="mb-20 border-b-[8px] border-support pb-12">

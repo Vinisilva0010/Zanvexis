@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -267,59 +269,28 @@ const agenticAiData: ServicePageProps = {
         "Sub-millisecond automated execution algorithms, MEV capture engines, and deterministic liquidity bots for DeFi and CeFi markets.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Autonomous Agentic AI", path: "/services/agentic-ai" }],
   ctaText: "Deploy Autonomous Agents",
   ctaLink: "/contact",
 };
 
 export default function AgenticAiPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "Autonomous Agentic AI Development",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Artificial Intelligence & Autonomous Systems Engineering",
     description:
       "Enterprise autonomous AI agent development with secure sandboxing, physical telemetry integration, and human-in-the-loop governance.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Agentic AI Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Telemetry Ingestion & Anomaly Detection",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Sandboxed Autonomous Tool Execution",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Zero-Trust Agent Governance",
-          },
-        },
-      ],
-    },
-  };
+    path: "/services/agentic-ai",
+    serviceType: "Artificial Intelligence & Autonomous Systems Engineering",
+    offers: [
+      "Telemetry Ingestion & Anomaly Detection",
+      "Sandboxed Autonomous Tool Execution",
+      "Zero-Trust Agent Governance",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...agenticAiData} />
     </>
   );

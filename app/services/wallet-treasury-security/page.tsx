@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -268,59 +270,28 @@ const walletTreasurySecurityData: ServicePageProps = {
         "24/7 telemetry monitoring, automated circuit breakers, and rapid containment protocols for live exploits.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Wallet & Treasury Security", path: "/services/wallet-treasury-security" }],
   ctaText: "Secure Your Treasury",
   ctaLink: "/contact",
 };
 
 export default function WalletTreasurySecurityPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "Wallet & Treasury Security",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Digital Asset Custody & Treasury Governance Engineering",
     description:
       "Institutional multi-signature treasury architecture, MPC signing enclaves, HSM key management, and timelock governance policies.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Wallet & Treasury Security Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Multi-Signature Governance & Timelock Vaults",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "MPC Signing & Hardware Security Enclaves",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Programmatic Spending Controls & Key Lifecycle Management",
-          },
-        },
-      ],
-    },
-  };
+    path: "/services/wallet-treasury-security",
+    serviceType: "Digital Asset Custody & Treasury Governance Engineering",
+    offers: [
+      "Multi-Signature Governance & Timelock Vaults",
+      "MPC Signing & Hardware Security Enclaves",
+      "Programmatic Spending Controls & Key Lifecycle Management",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...walletTreasurySecurityData} />
     </>
   );

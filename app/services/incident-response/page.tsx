@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -268,59 +270,28 @@ const incidentResponseData: ServicePageProps = {
         "Multi-signature governance, hardware security module enclaves, and programmatic treasury custody for enterprise protocols.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Monitoring & Incident Response", path: "/services/incident-response" }],
   ctaText: "Enable 24/7 Threat Monitoring",
   ctaLink: "/contact",
 };
 
 export default function IncidentResponsePage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "24/7 Monitoring & Incident Response",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Security Operations & Incident Response Engineering",
     description:
       "Real-time on-chain telemetry surveillance, automated circuit breaker deployment, mempool threat interception, and forensic post-mortem analysis.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Incident Response Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Real-Time On-Chain Telemetry & Anomaly Detection",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Automated Smart Contract Circuit Breakers",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Forensic Investigation & Post-Mortem Engineering",
-          },
-        },
-      ],
-    },
-  };
+    path: "/services/incident-response",
+    serviceType: "Security Operations & Incident Response Engineering",
+    offers: [
+      "Real-Time On-Chain Telemetry & Anomaly Detection",
+      "Automated Smart Contract Circuit Breakers",
+      "Forensic Investigation & Post-Mortem Engineering",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...incidentResponseData} />
     </>
   );

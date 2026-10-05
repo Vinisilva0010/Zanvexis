@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import Reveal from "@/app/components/motion/Reveal";
 import HeroParallax from "@/app/components/motion/HeroParallax";
+import Breadcrumbs from "@/app/components/Breadcrumbs";
+import type { Crumb } from "@/lib/jsonld";
 
 export interface ProcessStep {
   step: number;
@@ -82,6 +84,8 @@ export interface ServicePageProps {
   relatedArticles?: RelatedArticle[];
   ctaText?: string;
   ctaLink?: string;
+  /** Visible breadcrumb trail + BreadcrumbList JSON-LD; last item is this page. */
+  breadcrumbs?: Crumb[];
 }
 
 export default function ServicePageTemplate({
@@ -100,6 +104,7 @@ export default function ServicePageTemplate({
   relatedArticles,
   ctaText = "Talk to Our Team",
   ctaLink = "/contact",
+  breadcrumbs,
 }: ServicePageProps) {
   const capabilityIcons = [
     <svg key="c0" className="w-10 h-10 text-[#8e8ef7]" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
@@ -212,6 +217,10 @@ export default function ServicePageTemplate({
 
         {/* Hero Content */}
         <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center gap-10">
+          {breadcrumbs && (
+            <Breadcrumbs items={breadcrumbs} className="text-[#f7f3f1]/80" />
+          )}
+
           <div className="inline-block border-[3px] border-black bg-[#8e8ef7] px-4 py-1 shadow-[4px_4px_0px_#000000]">
             <span className="font-mono text-xs font-black text-black uppercase tracking-widest">
               [ ZANVEXIS // HIGH-PERFORMANCE INFRASTRUCTURE ]

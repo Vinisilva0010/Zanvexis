@@ -3,6 +3,8 @@ import { getAllPosts } from "@/lib/blog";
 import { Metadata } from "next";
 import Footer from "../components/sections/Footer";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 // SEO Dinâmico focado em indexação técnica
 export const metadata: Metadata = {
@@ -19,6 +21,12 @@ export default function BlogIndex() {
 
   return (
     <div className="flex flex-col min-h-screen bg-base">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+        ])}
+      />
       <main className="flex-grow pt-32 pb-20 px-4 md:px-12 z-20 relative">
         <div className="max-w-7xl mx-auto">
           

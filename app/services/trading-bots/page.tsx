@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -268,59 +270,28 @@ const tradingBotsData: ServicePageProps = {
         "Multi-signature governance, hardware security module enclaves, and programmatic treasury custody for enterprise protocols.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Trading Bot Development", path: "/services/trading-bots" }],
   ctaText: "Build Your Trading Engine",
   ctaLink: "/contact",
 };
 
 export default function TradingBotsPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "Trading Bot Development & Algorithmic Execution",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Algorithmic Trading & High-Frequency Systems Engineering",
     description:
       "High-frequency trading bots, sub-millisecond Rust execution engines, Jito bundle routing, and automated market making systems.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Trading Bot Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Sub-Millisecond Rust & C++ Execution Engines",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Jito Bundle MEV Routing & Arbitrage",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Automated Market Maker (AMM) Liquidity Bots",
-          },
-        },
-      ],
-    },
-  };
+    path: "/services/trading-bots",
+    serviceType: "Algorithmic Trading & High-Frequency Systems Engineering",
+    offers: [
+      "Sub-Millisecond Rust & C++ Execution Engines",
+      "Jito Bundle MEV Routing & Arbitrage",
+      "Automated Market Maker (AMM) Liquidity Bots",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...tradingBotsData} />
     </>
   );

@@ -1,7 +1,9 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, absoluteUrl } from "@/lib/seo";
+import { breadcrumbSchema, personSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -120,6 +122,20 @@ export default function ProfilePage() {
         } as React.CSSProperties
       }
     >
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Vinicius da Silva Pontual", path: "/profile-vinicius" },
+        ])}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          url: absoluteUrl("/profile-vinicius"),
+          mainEntity: personSchema,
+        }}
+      />
       {/* 1. TUNEL DE FUNDO (DESLOCADO PARA BAIXO E PARA A DIREITA) */}
       <div className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden">
         {/* Wrapper que aplica o deslocamento sem conflito com a animação */}

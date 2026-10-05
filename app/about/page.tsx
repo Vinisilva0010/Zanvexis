@@ -12,10 +12,18 @@ export const metadata: Metadata = {
   }),
 };
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export default function AboutPage() {
   return (
     <div className="flex flex-col min-h-screen bg-base">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       <main className="flex-grow pt-32 pb-20 px-4 md:px-12 z-20 relative">
         <div className="max-w-7xl mx-auto">
           

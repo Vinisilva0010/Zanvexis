@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { Inter, Fira_Code, Anton } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { siteGraph } from "@/lib/jsonld";
+import JsonLd from "./components/JsonLd";
 
 
 const inter = Inter({ 
@@ -67,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="...">
+        <JsonLd data={siteGraph()} />
         <Header />
         {children}
         <Script

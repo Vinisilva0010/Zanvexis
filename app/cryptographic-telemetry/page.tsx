@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../services/components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -233,59 +235,28 @@ const telemetryValidationData: ServicePageProps = {
         "Autonomous AI agents engineered to ingest physical telemetry, execute deterministic toolchains, and enforce zero-trust policies.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Cryptographic Telemetry Validation Engine", path: "/cryptographic-telemetry" }],
   ctaText: "Deploy Telemetry Validation Engine",
   ctaLink: "/contact",
 };
 
 export default function TelemetryValidationProjectPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "Cryptographic Telemetry Validation & Physical Data Trust Engine",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Data Integrity & IoT Cybersecurity Engineering",
     description:
       "Zero-trust telemetry validation engine enforcing cryptographic device signatures, sequence controls, physical coherence math, and quarantine routing.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Telemetry Validation Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Cryptographic Signature & DID Device Attestation",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Physical Coherence & Cross-Metric Verification",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Multi-Tier Trust Classification & Quarantine Routing",
-          },
-        },
-      ],
-    },
-  };
+    path: "/cryptographic-telemetry",
+    serviceType: "Data Integrity & IoT Cybersecurity Engineering",
+    offers: [
+      "Cryptographic Signature & DID Device Attestation",
+      "Physical Coherence & Cross-Metric Verification",
+      "Multi-Tier Trust Classification & Quarantine Routing",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...telemetryValidationData} />
     </>
   );

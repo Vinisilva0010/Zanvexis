@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -268,59 +270,28 @@ const defiProtocolsData: ServicePageProps = {
         "Multi-signature treasury governance, timelock policies, and institutional custody architectures for Web3 protocols.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "DeFi Protocol Design & Programmable Economies", path: "/services/defi-protocols" }],
   ctaText: "Architect Your DeFi Protocol",
   ctaLink: "/contact",
 };
 
 export default function DefiProtocolsPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "DeFi Protocol Design & Programmable Economies",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Decentralized Finance & Smart Contract Architecture",
     description:
       "Enterprise DeFi protocol design, automated market makers, lending pools, and programmable token economies engineered for Solana and EVM.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "DeFi Engineering Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Automated Market Maker (AMM) Engineering",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Algorithmic Lending & Liquidation Design",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "DePIN Incentive & Programmable Escrow Architecture",
-          },
-        },
-      ],
-    },
-  };
+    path: "/services/defi-protocols",
+    serviceType: "Decentralized Finance & Smart Contract Architecture",
+    offers: [
+      "Automated Market Maker (AMM) Engineering",
+      "Algorithmic Lending & Liquidation Design",
+      "DePIN Incentive & Programmable Escrow Architecture",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...defiProtocolsData} />
     </>
   );

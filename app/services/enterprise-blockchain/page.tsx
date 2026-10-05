@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -268,59 +270,28 @@ const enterpriseBlockchainData: ServicePageProps = {
         "Multi-signature governance, hardware security module enclaves, and programmatic treasury custody for enterprise protocols.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Enterprise Blockchain Infrastructure", path: "/services/enterprise-blockchain" }],
   ctaText: "Deploy Enterprise Ledger Infrastructure",
   ctaLink: "/contact",
 };
 
 export default function EnterpriseBlockchainPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "Enterprise Blockchain Infrastructure & Digital Passports",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Distributed Ledger Technology & Decentralized Identity Engineering",
     description:
       "Enterprise blockchain systems, decentralized identifiers (DIDs), verifiable credentials, digital product passports, and supply chain traceability networks.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Enterprise Blockchain Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Decentralized Identifiers & Verifiable Credentials (DIDs/VCs)",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Digital Product Passports & Circular Economy Passports",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Consortium Ledger Engineering & Telemetry Anchoring",
-          },
-        },
-      ],
-    },
-  };
+    path: "/services/enterprise-blockchain",
+    serviceType: "Distributed Ledger Technology & Decentralized Identity Engineering",
+    offers: [
+      "Decentralized Identifiers & Verifiable Credentials (DIDs/VCs)",
+      "Digital Product Passports & Circular Economy Passports",
+      "Consortium Ledger Engineering & Telemetry Anchoring",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...enterpriseBlockchainData} />
     </>
   );

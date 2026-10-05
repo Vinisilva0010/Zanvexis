@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Footer from "@/app/components/sections/Footer";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -14,6 +16,12 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <div className="flex flex-col min-h-screen bg-base">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy" },
+        ])}
+      />
       <main className="flex-grow pt-32 pb-20 px-4 md:px-12 z-20 relative">
         <section className="max-w-4xl mx-auto">
           <header className="mb-12 border-b-[8px] border-support pb-10">

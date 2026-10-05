@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Footer from "@/app/components/sections/Footer";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = pageMetadata({
@@ -13,6 +15,12 @@ export const metadata: Metadata = pageMetadata({
 export default function ContactTerminal() {
   return (
     <div className="flex flex-col min-h-screen bg-base">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       <main className="flex-grow pt-32 pb-20 px-4 md:px-12 z-20 relative">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
           

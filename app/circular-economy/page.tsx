@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../services/components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -233,59 +235,28 @@ const circularEconomyData: ServicePageProps = {
         "Autonomous AI agents engineered to ingest physical telemetry, execute deterministic toolchains, and enforce zero-trust policies.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Circular Economy & E-Waste Traceability", path: "/circular-economy" }],
   ctaText: "Deploy Circular Traceability Platform",
   ctaLink: "/contact",
 };
 
 export default function CircularEconomyProjectPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "Circular Economy, Smart Waste Bins & E-Waste Traceability Platform",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Circular Economy & Reverse Logistics Engineering",
     description:
       "Enterprise e-waste tracking platform integrating intelligent collection bins, edge computer vision, digital product passports, and blockchain chain of custody.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Circular Economy Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Smart Waste Bins & Edge Computer Vision Sorting",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Digital Product Passports & Decentralized Identifiers (DIDs)",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Cryptographic Chain of Custody & Reverse Logistics Attestation",
-          },
-        },
-      ],
-    },
-  };
+    path: "/circular-economy",
+    serviceType: "Circular Economy & Reverse Logistics Engineering",
+    offers: [
+      "Smart Waste Bins & Edge Computer Vision Sorting",
+      "Digital Product Passports & Decentralized Identifiers (DIDs)",
+      "Cryptographic Chain of Custody & Reverse Logistics Attestation",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...circularEconomyData} />
     </>
   );

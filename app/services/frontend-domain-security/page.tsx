@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -268,59 +270,28 @@ const frontendDomainSecurityData: ServicePageProps = {
         "Comprehensive smart contract auditing, zero-trust protocol architecture, and full-stack crypto security.",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Frontend & Domain Protection", path: "/services/frontend-domain-security" }],
   ctaText: "Harden Your Frontend",
   ctaLink: "/contact",
 };
 
 export default function FrontendDomainSecurityPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const jsonLd = serviceSchema({
     name: "Frontend & Domain Protection",
-    provider: {
-      "@type": "Organization",
-      name: "Zanvexis",
-      url: "https://zanvexis.com",
-    },
-    serviceType: "Application Security & Domain Infrastructure Hardening",
     description:
       "Zero-trust client-side security, anti-drainer transaction inspection, strict Content Security Policy (CSP), Subresource Integrity (SRI), and DNS/BGP defense.",
-    areaServed: "Global",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Frontend Security Capabilities",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Anti-Drainer & Pre-Sign Simulation Architecture",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Strict Content Security Policy & SRI Enforcement",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "DNSSEC, BGP Monitoring & Domain Hijacking Defense",
-          },
-        },
-      ],
-    },
-  };
+    path: "/services/frontend-domain-security",
+    serviceType: "Application Security & Domain Infrastructure Hardening",
+    offers: [
+      "Anti-Drainer & Pre-Sign Simulation Architecture",
+      "Strict Content Security Policy & SRI Enforcement",
+      "DNSSEC, BGP Monitoring & Domain Hijacking Defense",
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ServicePageTemplate {...frontendDomainSecurityData} />
     </>
   );

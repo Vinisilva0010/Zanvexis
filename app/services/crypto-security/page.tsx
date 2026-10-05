@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
 import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/jsonld";
+import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -247,8 +249,27 @@ const cryptoSecurityData: ServicePageProps = {
       slug: "/services/enterprise-blockchain",
     },
   ],
+  breadcrumbs: [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Smart Contract & Full-Stack Crypto Security", path: "/services/crypto-security" }],
 };
 
 export default function CryptoSecurityPage() {
-  return <ServicePageTemplate {...cryptoSecurityData} />;
+  const jsonLd = serviceSchema({
+    name: "Smart Contract & Full-Stack Crypto Security",
+    description:
+      "Smart contract security auditing, full-stack Web3 hardening, zero-trust protocol architecture, and real-time on-chain monitoring across Solana and EVM ecosystems.",
+    path: "/services/crypto-security",
+    serviceType: "Blockchain Security & Smart Contract Auditing",
+    offers: [
+      "Smart Contract Security Auditing & Formal Verification",
+      "Full-Stack Web3 Infrastructure & API Hardening",
+      "Key Management & Cryptographic Authentication",
+    ],
+  });
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <ServicePageTemplate {...cryptoSecurityData} />
+    </>
+  );
 }
