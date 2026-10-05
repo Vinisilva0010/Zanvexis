@@ -89,6 +89,20 @@ export default function Footer() {
 
                 <div className="flex flex-wrap justify-center gap-3 md:gap-6">
           <Link
+            href="/services"
+            className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
+          >
+            Services
+          </Link>
+
+          <Link
+            href="/blog"
+            className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
+          >
+            Blog
+          </Link>
+
+          <Link
             href="/privacy"
             className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
           >

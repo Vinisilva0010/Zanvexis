@@ -150,7 +150,6 @@ const circularEconomyData: ServicePageProps = {
       title: "Smart E-Waste Collection & Digital Passport Network",
       description:
         "Deployed 60 intelligent collection receptacles integrated with optical sorting across regional transit hubs. Processed over 80,000 verified electronic assets, generating immutable digital product passports and cutting unrecovered reverse logistics losses by 44%.",
-      link: "/case-studies/digital-product-passport-ewaste",
       metric1Value: "80,000+",
       metric1Label: "Assets Processed",
       metric2Value: "44%",
@@ -160,7 +159,6 @@ const circularEconomyData: ServicePageProps = {
       title: "Automated EPR Compliance & Chain-of-Custody Tracking",
       description:
         "Architected an end-to-end material recovery traceability system for an industrial electronics manufacturer. Provided mathematically verifiable documentation of secondary material recovery for ESG regulatory reporting across three jurisdictions.",
-      link: "/case-studies/industrial-epr-traceability",
       metric1Value: "100%",
       metric1Label: "Regulatory Compliance",
       metric2Value: "0",
@@ -189,29 +187,6 @@ const circularEconomyData: ServicePageProps = {
         "By binding recycling certificates to cryptographically signed sensor inputs, physical weight logs, and optical sorting verification from certified edge hardware, the platform prevents double-counting and ensures that environmental claims are backed by physical evidence.",
     },
   ],
-  relatedArticles: [
-    {
-      title: "Architecting Digital Product Passports for European Union DPP Compliance",
-      link: "/blog/digital-product-passports-dpp-compliance",
-      tag: "CIRCULAR ECONOMY",
-      description:
-        "A technical breakdown of token-bound accounts, W3C DIDs, and decentralized lifecycle tracking for electronics.",
-    },
-    {
-      title: "Deploying Edge Computer Vision on Embedded Smart Waste Gateways",
-      link: "/blog/edge-computer-vision-smart-waste",
-      tag: "EDGE AI & IOT",
-      description:
-        "How to optimize real-time neural network inference on low-power microprocessors for material classification.",
-    },
-    {
-      title: "Cryptographic Chain of Custody in Reverse Logistics Networks",
-      link: "/blog/cryptographic-chain-of-custody-logistics",
-      tag: "BLOCKCHAIN & SUPPLY CHAIN",
-      description:
-        "Eliminating counterparty disputes and material leakage using multi-signature handoffs and immutable ledgers.",
-    },
-  ],
   relatedServices: [
     {
       title: "Enterprise Blockchain",
@@ -222,7 +197,7 @@ const circularEconomyData: ServicePageProps = {
     },
     {
       title: "Cryptographic Telemetry Validation Engine",
-      slug: "/projects/telemetry-validation-layer",
+      slug: "/cryptographic-telemetry",
       image: "/service/pe2.png",
       description:
         "Zero-trust physical data verification engine enforcing hardware signatures and physical coherence checks.",

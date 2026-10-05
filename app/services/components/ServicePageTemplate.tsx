@@ -5,6 +5,7 @@ import Reveal from "@/app/components/motion/Reveal";
 import HeroParallax from "@/app/components/motion/HeroParallax";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import type { Crumb } from "@/lib/jsonld";
+import { relatedPostsFor } from "@/lib/related";
 
 export interface ProcessStep {
   step: number;
@@ -40,7 +41,8 @@ export interface RelatedService {
 export interface CaseStudy {
   title: string;
   description: string;
-  link: string;
+  /** Optional: only rendered when a real case study page exists. */
+  link?: string;
   image?: string;
   metric1Value?: string;
   metric1Label?: string;
@@ -106,6 +108,18 @@ export default function ServicePageTemplate({
   ctaLink = "/contact",
   breadcrumbs,
 }: ServicePageProps) {
+  // Related reading comes from real blog posts mapped to this page's path (last breadcrumb),
+  // so the section can never link to an article that does not exist.
+  const pagePath = breadcrumbs?.[breadcrumbs.length - 1]?.path;
+  const articles: RelatedArticle[] = pagePath
+    ? relatedPostsFor(pagePath).map((post) => ({
+        title: post.title,
+        link: `/blog/${post.slug}`,
+        tag: "Engineering Blog",
+        description: post.description,
+      }))
+    : relatedArticles ?? [];
+
   const capabilityIcons = [
     <svg key="c0" className="w-10 h-10 text-[#8e8ef7]" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
       <path strokeLinecap="square" strokeLinejoin="miter" d="M3 3v18h18M7 16l4-6 4 4 5-8" />
@@ -707,13 +721,15 @@ export default function ServicePageTemplate({
                     )}
                   </div>
 
-                  <Link
-                    href={study.link}
-                    className="inline-flex items-center justify-between w-full font-mono text-xs sm:text-sm font-black uppercase bg-black text-[#f7f3f1] hover:bg-[#8e8ef7] hover:text-black border-2 border-black px-6 py-3.5 rounded-xl transition-all shadow-[4px_4px_0px_#8e8ef7]"
-                  >
-                    <span>View Case Study</span>
-                    <span>→</span>
-                  </Link>
+                  {study.link && (
+                    <Link
+                      href={study.link}
+                      className="inline-flex items-center justify-between w-full font-mono text-xs sm:text-sm font-black uppercase bg-black text-[#f7f3f1] hover:bg-[#8e8ef7] hover:text-black border-2 border-black px-6 py-3.5 rounded-xl transition-all shadow-[4px_4px_0px_#8e8ef7]"
+                    >
+                      <span>View Case Study</span>
+                      <span>→</span>
+                    </Link>
+                  )}
                 </Reveal>
               ))}
             </div>
@@ -846,7 +862,7 @@ export default function ServicePageTemplate({
       </section>
 
       {/* 9. RELATED ARTICLES */}
-      {relatedArticles && relatedArticles.length > 0 && (
+      {articles.length > 0 && (
         <section className="relative w-full py-32 px-4 sm:px-6 bg-[#242628] border-b-4 border-black">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-20">
@@ -869,7 +885,7 @@ export default function ServicePageTemplate({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {relatedArticles.map((article, i) => (
+              {articles.map((article, i) => (
                 <Reveal
                   key={i}
                   y={40}

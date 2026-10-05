@@ -1,4 +1,5 @@
 import { getAllPosts } from "@/lib/blog";
+import { relatedPostsForPost, servicesForPost } from "@/lib/related";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
@@ -49,9 +50,8 @@ export default function BlogPost({
 
   const post = allPosts.find((p) => p.slug === params.slug);
 
-  const relatedPosts = allPosts
-    .filter((p) => p.slug !== params.slug)
-    .slice(0, 3);
+  const relatedPosts = relatedPostsForPost(params.slug);
+  const relatedServices = servicesForPost(params.slug);
 
   if (!post) {
     notFound();
@@ -210,12 +210,40 @@ export default function BlogPost({
               systems, intelligent platforms, and high-performance infrastructure.
             </p>
 
-            <Link
-              href="/services"
-              className="inline-flex border-[4px] border-black bg-shock px-6 py-4 font-mono text-sm font-bold uppercase tracking-wide text-black transition-all hover:-translate-y-1 hover:bg-identity hover:text-text"
-            >
-              Explore all services →
-            </Link>
+            {relatedServices.length > 0 && (
+              <ul className="mb-8 flex flex-col gap-3">
+                {relatedServices.map((service) => (
+                  <li key={service.path}>
+                    <Link
+                      href={service.path}
+                      className="group block border-l-[4px] border-shock pl-4"
+                    >
+                      <span className="font-mono text-sm font-bold uppercase text-text group-hover:text-shock md:text-base">
+                        {service.title} →
+                      </span>
+                      <span className="mt-1 block font-mono text-xs leading-relaxed text-support md:text-sm">
+                        {service.description}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="/services"
+                className="inline-flex border-[4px] border-black bg-shock px-6 py-4 font-mono text-sm font-bold uppercase tracking-wide text-black transition-all hover:-translate-y-1 hover:bg-identity hover:text-text"
+              >
+                Explore all services →
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex border-[4px] border-black bg-base px-6 py-4 font-mono text-sm font-bold uppercase tracking-wide text-text transition-all hover:-translate-y-1 hover:bg-identity"
+              >
+                Discuss your project →
+              </Link>
+            </div>
           </section>
 
           <section className="relative mt-24 border-t-[6px] border-shock pt-10">

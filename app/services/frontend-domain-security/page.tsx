@@ -165,7 +165,6 @@ const frontendDomainSecurityData: ServicePageProps = {
       title: "DeFi Exchange Frontend Hardening & Anti-Drainer Integration",
       description:
         "Re-engineered the client-side architecture of a high-throughput decentralized exchange. Implemented strict CSP with dynamic nonces, pre-sign transaction simulation hooks, and immutable IPFS mirroring, preventing three attempted supply chain injection attacks.",
-      link: "/case-studies/dex-frontend-hardening",
       image: "/service/p1.png",
       metric1Value: "100%",
       metric1Label: "Exploit Prevention Rate",
@@ -176,7 +175,6 @@ const frontendDomainSecurityData: ServicePageProps = {
       title: "Enterprise DNSSEC & BGP Routing Protection",
       description:
         "Deployed an automated domain defense suite for an institutional crypto custodian. Configured registry locks, automated certificate transparency alerts, and real-time BGP hijacking telemetry, maintaining 99.999% secure route availability.",
-      link: "/case-studies/domain-bgp-protection",
       image: "/service/p2.png",
       metric1Value: "99.999%",
       metric1Label: "Secure Route Uptime",
@@ -222,29 +220,6 @@ const frontendDomainSecurityData: ServicePageProps = {
       question: "Can decentralized frontends on IPFS completely replace centralized hosting?",
       answer:
         "Yes. We configure automated CI/CD pipelines that compile static single-page applications, pin the immutable build to IPFS and Arweave, and route traffic via decentralized ENS/SNS domains or enterprise edge gateways for maximum redundancy.",
-    },
-  ],
-  relatedArticles: [
-    {
-      title: "Eliminating Wallet Drainers with Pre-Signing State Simulation",
-      link: "/blog/eliminating-wallet-drainers-simulation",
-      tag: "FRONTEND SECURITY",
-      description:
-        "How to decode and validate transaction instruction calldata directly in the browser before triggering wallet signatures.",
-    },
-    {
-      title: "Implementing Strict Nonce-Based Content Security Policies in Next.js",
-      link: "/blog/nextjs-strict-csp-nonces",
-      tag: "NEXT.JS & APPSEC",
-      description:
-        "A practical guide to securing modern Next.js single-page applications against script injections and XSS vectors.",
-    },
-    {
-      title: "Defending Web3 Infrastructure Against BGP Hijacking and DNS Spoofing",
-      link: "/blog/bgp-hijacking-dnssec-protection",
-      tag: "NETWORK SECURITY",
-      description:
-        "Real-time route monitoring and registry lock strategies for mission-critical cryptocurrency platforms.",
     },
   ],
   relatedServices: [

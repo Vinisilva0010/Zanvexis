@@ -150,7 +150,6 @@ const smartWaterData: ServicePageProps = {
       title: "Commercial Complex Individualized Allocation & Leak Mitigation",
       description:
         "Deployed 480 smart sub-meters across a commercial high-rise. In the first 60 days, the continuous flow anomaly engine identified 14 silent toilet flapper leaks and a cracked basement branch line, reducing total monthly water expenditure by 36.2%.",
-      link: "/case-studies/commercial-water-allocation",
       metric1Value: "36.2%",
       metric1Label: "Water Bill Reduction",
       metric2Value: "480",
@@ -160,7 +159,6 @@ const smartWaterData: ServicePageProps = {
       title: "Industrial Manufacturing Process Water Audit",
       description:
         "Integrated ultrasonic flow sensors across cooling towers, industrial washing lines, and boiler feeds. Reconciled main intake discrepancies against process output, isolating 18,000 liters/day of unmetered recirculating line losses.",
-      link: "/case-studies/industrial-water-audit",
       metric1Value: "18k L/day",
       metric1Label: "Line Losses Isolated",
       metric2Value: "100%",
@@ -189,40 +187,17 @@ const smartWaterData: ServicePageProps = {
         "Yes. The platform provides automated monthly billing batch exports and RESTful API endpoints compatible with major condominium and corporate property management platforms, eliminating manual transcription errors.",
     },
   ],
-  relatedArticles: [
-    {
-      title: "Architecting Real-Time Leak Detection Algorithms on Streaming IoT Telemetry",
-      link: "/blog/realtime-leak-detection-iot",
-      tag: "IOT ARCHITECTURE",
-      description:
-        "A deep dive into continuous flow baseline analysis and minimum night-flow monitoring using TimescaleDB.",
-    },
-    {
-      title: "Transparent Water Allocation Mathematical Models for Multi-Tenant Facilities",
-      link: "/blog/multi-tenant-water-allocation-math",
-      tag: "UTILITY ENGINEERING",
-      description:
-        "How to programmatically reconcile technical line losses, common area usage, and tiered tariff structures.",
-    },
-    {
-      title: "Edge Gateways for Pulse-Output and Ultrasonic Water Meters",
-      link: "/blog/edge-gateways-water-meters",
-      tag: "EMBEDDED HARDWARE",
-      description:
-        "Designing low-power microcontrollers and MQTT bridges for high-reliability utility data acquisition.",
-    },
-  ],
   relatedServices: [
     {
       title: "Industrial Energy Telemetry Platform",
-      slug: "/projects/industrial-energy-monitoring",
+      slug: "/plataforma-industrial-dados-energeticos",
       image: "/service/pe1.png",
       description:
         "Industrial data acquisition platform integrating BACnet/IP, Modbus, and agentic AI for electrical optimization.",
     },
     {
       title: "Cryptographic Telemetry Validation Engine",
-      slug: "/projects/telemetry-validation-layer",
+      slug: "/cryptographic-telemetry",
       image: "/service/pe2.png",
       description:
         "Zero-trust physical data verification engine enforcing hardware signatures and physical coherence checks.",

@@ -165,7 +165,6 @@ const smartContractAuditsData: ServicePageProps = {
       title: "Solana Lending Protocol Security Audit ($60M TVL)",
       description:
         "Conducted a comprehensive security audit of a Solana Anchor lending protocol. Identified 8 vulnerabilities, including a critical arbitrary CPI signer exploit and a rounding-direction error in interest compounding, protecting $60M in assets.",
-      link: "/case-studies/solana-lending-audit",
       image: "/service/p1.png",
       metric1Value: "8 Issues",
       metric1Label: "Identified & Remediated",
@@ -176,7 +175,6 @@ const smartContractAuditsData: ServicePageProps = {
       title: "Foundry Invariant Fuzzing for Concentrated Liquidity AMM",
       description:
         "Engineered an automated invariant testing suite running 500,000 fuzz runs. Discovered a subtle precision-loss vector during extreme single-tick liquidity imbalances that could have enabled zero-cost liquidity extraction.",
-      link: "/case-studies/clmm-amm-invariant-audit",
       image: "/service/p2.png",
       metric1Value: "500k+",
       metric1Label: "Fuzz Sequences Run",
@@ -222,29 +220,6 @@ const smartContractAuditsData: ServicePageProps = {
       question: "What deliverables are included with the audit?",
       answer:
         "You receive an executive summary, a detailed vulnerability breakdown with CVSS severity scoring, working Proof-of-Concept exploit scripts, exact code refactoring recommendations, and a final verification certificate once fixes are verified.",
-    },
-  ],
-  relatedArticles: [
-    {
-      title: "Common Account Validation Pitfalls in Solana Anchor Programs",
-      link: "/blog/solana-anchor-account-validation-pitfalls",
-      tag: "SOLANA SECURITY",
-      description:
-        "An in-depth guide to preventing missing signer exploits, arbitrary CPI calls, and duplicate account vulnerabilities.",
-    },
-    {
-      title: "Property-Based Invariant Fuzzing with Foundry and Trident",
-      link: "/blog/property-based-invariant-fuzzing",
-      tag: "FUZZING & AUDITING",
-      description:
-        "How to design mathematical invariant tests that automatically uncover edge-case logic failures in DeFi smart contracts.",
-    },
-    {
-      title: "Mitigating Flash Loan Attack Vectors in AMM Invariant Calculations",
-      link: "/blog/flash-loan-amm-invariant-mitigation",
-      tag: "DEFI SECURITY",
-      description:
-        "Architecting flash-loan resistant pricing models, TWAP checks, and state assertions for on-chain markets.",
     },
   ],
   relatedServices: [

@@ -165,7 +165,6 @@ const walletTreasurySecurityData: ServicePageProps = {
       title: "Multi-Sig Treasury Migration for $45M DeFi Protocol",
       description:
         "Architected and executed the non-custodial treasury migration of a Solana DeFi lending protocol to Squads Protocol. Implemented a 4-of-7 multi-sig threshold with a 48-hour timelock vault, securing $45M in reserve assets against insider collusion.",
-      link: "/case-studies/defi-treasury-multisig-migration",
       image: "/service/p1.png",
       metric1Value: "$45M",
       metric1Label: "Treasury Secured",
@@ -176,7 +175,6 @@ const walletTreasurySecurityData: ServicePageProps = {
       title: "Zero-Trust MPC Enclave for High-Frequency Desk",
       description:
         "Integrated an AWS Nitro Enclave and MPC signing pipeline for an automated arbitrage trading desk. Enabled programmatic transaction signing at sub-millisecond speeds while ensuring private key material never existed in plaintext memory.",
-      link: "/case-studies/mpc-signing-enclave",
       image: "/service/p2.png",
       metric1Value: "0",
       metric1Label: "Key Exfiltrations",
@@ -222,29 +220,6 @@ const walletTreasurySecurityData: ServicePageProps = {
       question: "Can programmatic spending limits be enforced for automated trading bots and microservices?",
       answer:
         "Yes. We configure smart contract spending controllers and session key policies that allow automated bots to spend up to a strictly defined dollar or token cap per day while preventing unauthorized transfers outside pre-whitelisted destination contracts.",
-    },
-  ],
-  relatedArticles: [
-    {
-      title: "Designing Multi-Sig Governance Architectures on Solana with Squads",
-      link: "/blog/solana-multisig-squads-architecture",
-      tag: "TREASURY & GOVERNANCE",
-      description:
-        "A technical blueprint for deploying threshold vaults, timelocks, and spending limits on Solana.",
-    },
-    {
-      title: "Securing High-Velocity Trading Bots with AWS Nitro MPC Enclaves",
-      link: "/blog/mpc-enclaves-trading-bots",
-      tag: "KEY MANAGEMENT",
-      description:
-        "How to isolate cryptographic signing operations in memory-safe hardware enclaves without adding latency.",
-    },
-    {
-      title: "Best Practices for DAO Treasury Risk Management and Timelocks",
-      link: "/blog/dao-treasury-risk-management",
-      tag: "DEFI SECURITY",
-      description:
-        "Structuring multi-stakeholder governance policies to prevent rogue admin takeovers and malicious proposals.",
     },
   ],
   relatedServices: [

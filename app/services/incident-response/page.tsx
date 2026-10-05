@@ -165,7 +165,6 @@ const incidentResponseData: ServicePageProps = {
       title: "Automated Circuit Breaker Saves $22M in DeFi Lending Hack",
       description:
         "An anomalous flash-loan oracle desync triggered our custom Anchor circuit breaker within 2 blocks on Solana, pausing deposit instructions and saving $22M in user collateral from total drainage.",
-      link: "/case-studies/lending-circuit-breaker-rescue",
       image: "/service/p1.png",
       metric1Value: "$22M",
       metric1Label: "Capital Protected",
@@ -176,7 +175,6 @@ const incidentResponseData: ServicePageProps = {
       title: "Post-Mortem & Fund Recovery for Cross-Chain Bridge",
       description:
         "Conducted a comprehensive forensic bytecode reconstruction following a relayer signature exploit. Traced asset laundering pathways across three separate chains, enabling law enforcement and partner exchanges to freeze $4.5M in assets.",
-      link: "/case-studies/cross-chain-bridge-forensics",
       image: "/service/p2.png",
       metric1Value: "$4.5M",
       metric1Label: "Frozen / Recovered",
@@ -222,29 +220,6 @@ const incidentResponseData: ServicePageProps = {
       question: "What deliverables are provided in a post-incident forensic engagement?",
       answer:
         "We deliver a detailed post-mortem report containing complete transaction call traces, bytecode-level vulnerability breakdowns, financial loss reconciliation, fund tracking maps, and verified smart contract patches.",
-    },
-  ],
-  relatedArticles: [
-    {
-      title: "Designing Fail-Safe Circuit Breakers for Solana Anchor Programs",
-      link: "/blog/solana-circuit-breaker-design",
-      tag: "SMART CONTRACT OPS",
-      description:
-        "How to architect state-pausing mechanics without compromising decentralization or introducing admin keys.",
-    },
-    {
-      title: "Real-Time Mempool Monitoring and Front-Running Threat Detection",
-      link: "/blog/mempool-threat-detection",
-      tag: "THREAT INTEL",
-      description:
-        "Techniques for scanning unconfirmed transaction queues to intercept predatory arbitrage and exploit bundles.",
-    },
-    {
-      title: "Conducting Institutional-Grade Post-Mortems for Web3 Exploits",
-      link: "/blog/web3-incident-post-mortem-guide",
-      tag: "INCIDENT RESPONSE",
-      description:
-        "A structured methodology for bytecode decompilation, trace reconstruction, and transparent investor communication.",
     },
   ],
   relatedServices: [

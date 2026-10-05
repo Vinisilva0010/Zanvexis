@@ -150,7 +150,6 @@ const industrialEnergyData: ServicePageProps = {
       title: "Industrial Plant Energy Telemetry & Power Factor Correction",
       description:
         "Deployed an end-to-end BACnet/IP and Modbus acquisition platform across 140 industrial machine cells. The agentic AI diagnostic layer identified harmonic feedback from unshielded drives, optimizing capacitor bank switching and reducing peak demand penalties by 28.4%.",
-      link: "/case-studies/industrial-energy-telemetry",
       metric1Value: "28.4%",
       metric1Label: "Peak Penalty Reduction",
       metric2Value: "140",
@@ -160,7 +159,6 @@ const industrialEnergyData: ServicePageProps = {
       title: "Multi-Tenant Industrial Park Sub-Metering Network",
       description:
         "Implemented an edge gateway network processing 250,000 daily electrical telemetry points via MQTT. Replaced static manual utility splits with automated, verified cost allocation, eliminating tenant billing disputes entirely.",
-      link: "/case-studies/industrial-park-submetering",
       metric1Value: "100%",
       metric1Label: "Automated Allocation",
       metric2Value: "0",
@@ -187,29 +185,6 @@ const industrialEnergyData: ServicePageProps = {
       question: "Can this system integrate directly into our existing SCADA or ERP platforms?",
       answer:
         "Yes. The platform provides bi-directional REST APIs, gRPC streaming, and database connectors compatible with major enterprise systems, including SAP, Oracle, and established industrial historian systems.",
-    },
-  ],
-  relatedArticles: [
-    {
-      title: "Bridging BACnet/IP and Modbus Telemetry into Modern Time-Series Databases",
-      link: "/blog/bacnet-modbus-timeseries-integration",
-      tag: "IIOT ARCHITECTURE",
-      description:
-        "A practical guide to architecting sub-second industrial telemetry ingestion pipelines using MQTT and Rust.",
-    },
-    {
-      title: "Automated Power Factor Optimization Using Autonomous AI Agents",
-      link: "/blog/power-factor-ai-diagnostics",
-      tag: "ENERGY EFFICIENCY",
-      description:
-        "How machine learning and agentic systems detect harmonic anomalies and prevent peak-demand penalties.",
-    },
-    {
-      title: "Hardening IT/OT Perimeters for Industrial IoT Deployments",
-      link: "/blog/hardening-it-ot-perimeters",
-      tag: "CYBERSECURITY",
-      description:
-        "Zero-trust security, mTLS communication, and edge gateway isolation in mission-critical manufacturing facilities.",
     },
   ],
   relatedServices: [

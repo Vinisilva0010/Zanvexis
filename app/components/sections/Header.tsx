@@ -24,25 +24,25 @@ export default function Header() {
   }, [isMenuOpen]);
 
   const marketplaceLinks = [
-    
+    { name: "all services", href: "/services" },
     { name: "agentic ai", href: "/services/agentic-ai" },
     { name: "backend security", href: "/services/backend-security" },
     { name: "crypto security", href: "/services/crypto-security" },
-    { name: "defi protocol", href: "/services/defi-protocol" },
+    { name: "defi protocol", href: "/services/defi-protocols" },
     { name: "enterprise blockchain", href: "/services/enterprise-blockchain" },
     { name: "frontend domain security", href: "/services/frontend-domain-security" },
     { name: "incident response", href: "/services/incident-response" },
-    { name: "smart contracts audits", href: "/services/smart-contracts-audits" },
+    { name: "smart contracts audits", href: "/services/smart-contract-audits" },
     { name: "trading bots", href: "/services/trading-bots" },
     { name: "wallet treasury security", href: "/services/wallet-treasury-security" },
     
   ];
 
   const operacaoLinks = [
-    { name: "Industrial Energy Telemetry & Edge Acquisition Platform", href: "../plataforma-industrial-dados-energeticos" },
-    { name: "Cryptographic Telemetry Validation & Physical Data Trust Engine", href: "../cryptographic-telemetry" },
-    { name: "Smart Water Metering & Automated Allocation Platform", href: "../smart-water-metering" },
-    { name: "Circular Economy, Smart Waste Bins & E-Waste Traceability", href: "../circular-economy" },
+    { name: "Industrial Energy Telemetry & Edge Acquisition Platform", href: "/plataforma-industrial-dados-energeticos" },
+    { name: "Cryptographic Telemetry Validation & Physical Data Trust Engine", href: "/cryptographic-telemetry" },
+    { name: "Smart Water Metering & Automated Allocation Platform", href: "/smart-water-metering" },
+    { name: "Circular Economy, Smart Waste Bins & E-Waste Traceability", href: "/circular-economy" },
     { name: "STRATA", href: "https://strata.zanvexis.com/" },
     { name: "SmartFlow", href: "https://smartflow-one.vercel.app/" },
     { name: "Solana flash loan", href: "https://github.com/Vinisilva0010/bot-flash-loan.git" },
@@ -284,7 +284,7 @@ export default function Header() {
                 </li>
                 <li>
                   <Link
-                    href="/provacy"
+                    href="/privacy"
                     onClick={() => setIsMenuOpen(false)}
                     className="text-white hover:text-shock transition-colors block py-1"
                   >

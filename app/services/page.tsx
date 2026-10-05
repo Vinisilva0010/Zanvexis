@@ -6,6 +6,7 @@ import { Bot, Shield, Blocks, Box, ArrowRight, BadgeDollarSign } from "lucide-re
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/jsonld";
 import JsonLd from "@/app/components/JsonLd";
+import { SERVICE_LINKS, PROJECT_LINKS } from "@/lib/related";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -139,6 +140,60 @@ export default function ServicesPage() {
     })}
   </div>
 </section>
+
+          <section className="mb-20" aria-labelledby="service-directory">
+            <h2 id="service-directory" className="font-title text-3xl md:text-5xl uppercase text-text mb-8">
+              Service Directory
+            </h2>
+
+            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {SERVICE_LINKS.map((service) => (
+                <li key={service.path}>
+                  <Link
+                    href={service.path}
+                    className="group flex h-full flex-col justify-between border-[4px] border-text bg-base p-6 shadow-[6px_6px_0px_#000] transition-all hover:-translate-y-1"
+                  >
+                    <h3 className="font-title text-xl uppercase text-text mb-3 group-hover:text-shock">
+                      {service.title}
+                    </h3>
+                    <p className="font-body text-support text-sm leading-relaxed mb-4">
+                      {service.description}
+                    </p>
+                    <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase text-text group-hover:text-shock">
+                      View service <ArrowRight size={14} />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="mb-20" aria-labelledby="industry-platforms">
+            <h2 id="industry-platforms" className="font-title text-3xl md:text-5xl uppercase text-text mb-8">
+              Industry Platforms
+            </h2>
+
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {PROJECT_LINKS.map((project) => (
+                <li key={project.path}>
+                  <Link
+                    href={project.path}
+                    className="group flex h-full flex-col justify-between border-[4px] border-text bg-base p-6 shadow-[6px_6px_0px_#000] transition-all hover:-translate-y-1"
+                  >
+                    <h3 className="font-title text-xl uppercase text-text mb-3 group-hover:text-shock">
+                      {project.title}
+                    </h3>
+                    <p className="font-body text-support text-sm leading-relaxed mb-4">
+                      {project.description}
+                    </p>
+                    <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase text-text group-hover:text-shock">
+                      View platform <ArrowRight size={14} />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <section className="mb-20 border-[4px] border-text bg-base p-8 md:p-10 shadow-[8px_8px_0px_#000]">
             <div className="flex items-center gap-3 mb-6">

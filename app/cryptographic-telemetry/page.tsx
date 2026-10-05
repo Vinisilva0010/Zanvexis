@@ -150,7 +150,6 @@ const telemetryValidationData: ServicePageProps = {
       title: "DePIN Network Telemetry Anti-Spoofing Engine",
       description:
         "Deployed the validation engine across 4,200 decentralized physical infrastructure nodes. Identified and quarantined over 120,000 synthetic spoofed telemetry submissions attempting to farm token incentives, maintaining 100% payout integrity.",
-      link: "/case-studies/depin-telemetry-validation",
       metric1Value: "120k+",
       metric1Label: "Spoofed Packets Blocked",
       metric2Value: "100%",
@@ -160,7 +159,6 @@ const telemetryValidationData: ServicePageProps = {
       title: "Industrial Utility Telemetry Coherence Verification",
       description:
         "Integrated cross-metric validation across 350 industrial energy meters. Detected uncalibrated current transformers causing a 14% discrepancy between instantaneous active power and cumulative billing, preventing substantial overbilling disputes.",
-      link: "/case-studies/industrial-telemetry-coherence",
       metric1Value: "14%",
       metric1Label: "Discrepancy Detected",
       metric2Value: "<8ms",
@@ -187,29 +185,6 @@ const telemetryValidationData: ServicePageProps = {
       question: "Can this layer scale to millions of high-frequency sensor events per second?",
       answer:
         "Yes. The validation runtime is built in pure Rust utilizing lock-free concurrent pipelines, zero-copy packet deserialization, and multi-threaded cryptographic verification, achieving microsecond-level processing per packet at enterprise line-rates.",
-    },
-  ],
-  relatedArticles: [
-    {
-      title: "Eliminating Replay and Spoofing Attacks in Decentralized Hardware Networks",
-      link: "/blog/depin-hardware-spoofing-prevention",
-      tag: "DEPIN & SECURITY",
-      description:
-        "How to enforce cryptographic hardware key isolation and monotonic sequence validation on edge devices.",
-    },
-    {
-      title: "Cross-Metric Physical Invariant Verification for Industrial Telemetry",
-      link: "/blog/physical-invariant-validation-iot",
-      tag: "IIOT ARCHITECTURE",
-      description:
-        "Mathematical models to detect sensor calibration drift and deliberate meter tampering in real time.",
-    },
-    {
-      title: "Multi-Tier Data Trust Scoring and Quarantine Architecture",
-      link: "/blog/data-trust-scoring-quarantine",
-      tag: "SYSTEM DESIGN",
-      description:
-        "Designing zero-trust data ingestion boundaries for mission-critical enterprise backends and smart contracts.",
     },
   ],
   relatedServices: [

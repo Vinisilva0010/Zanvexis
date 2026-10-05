@@ -165,7 +165,6 @@ const enterpriseBlockchainData: ServicePageProps = {
       title: "Industrial E-Waste Digital Passport Ecosystem",
       description:
         "Architected an end-to-end digital product passport network connecting smart bins, optical sorting sensors, and recycling facilities. Recorded over 80,000 verified recycling events with complete chain-of-custody proofs on-chain.",
-      link: "/case-studies/digital-product-passport-ewaste",
       image: "/service/p1.png",
       metric1Value: "80,000+",
       metric1Label: "Verified Assets",
@@ -176,7 +175,6 @@ const enterpriseBlockchainData: ServicePageProps = {
       title: "Multi-Enterprise Utility Telemetry Anchoring",
       description:
         "Implemented a cryptographic validation layer for a consortium of industrial parks. Ingested continuous BACnet/IP and Modbus energy telemetry, anchoring cryptographic proof roots to resolve multi-tenant energy billing disputes.",
-      link: "/case-studies/utility-telemetry-anchoring",
       image: "/service/p2.png",
       metric1Value: "0",
       metric1Label: "Billing Disputes",
@@ -222,29 +220,6 @@ const enterpriseBlockchainData: ServicePageProps = {
       question: "Can this infrastructure interface directly with legacy ERP and SCADA systems?",
       answer:
         "Yes. We design secure API bridges, message brokers (MQTT/gRPC), and enterprise connector gateways that translate legacy ERP records and industrial sensor streams into ledger-compatible signed transactions in real time.",
-    },
-  ],
-  relatedArticles: [
-    {
-      title: "Architecting Digital Product Passports for Circular Economy Compliance",
-      link: "/blog/digital-product-passports-architecture",
-      tag: "BLOCKCHAIN & ESG",
-      description:
-        "How to design immutable asset lifecycles and verifiable component tracking using token-bound accounts.",
-    },
-    {
-      title: "Verifiable Credentials vs. Centralized IAM in Industrial IoT",
-      link: "/blog/verifiable-credentials-industrial-iot",
-      tag: "IDENTITY & IOT",
-      description:
-        "Replacing brittle API keys with decentralized cryptographic machine identities and W3C DIDs.",
-    },
-    {
-      title: "Off-Chain IIoT Telemetry Anchoring with Cryptographic Proofs",
-      link: "/blog/iiot-telemetry-blockchain-anchoring",
-      tag: "SYSTEM DESIGN",
-      description:
-        "Achieving line-rate sensor processing while ensuring cryptographic proof immutability on distributed ledgers.",
     },
   ],
   relatedServices: [

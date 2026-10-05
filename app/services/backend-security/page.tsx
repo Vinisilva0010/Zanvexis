@@ -165,7 +165,6 @@ const backendSecurityData: ServicePageProps = {
       title: "Zero-Trust Gateway for Financial Clearing House",
       description:
         "Architected an end-to-end memory-safe Rust API gateway processing over 45,000 requests per second. Integrated mTLS authentication, hardware-backed token verification, and automated rate-limiting to eliminate unauthorized transaction injections.",
-      link: "/case-studies/financial-gateway-hardening",
       image: "/service/p1.png",
       metric1Value: "45k req/s",
       metric1Label: "Peak Throughput",
@@ -176,7 +175,6 @@ const backendSecurityData: ServicePageProps = {
       title: "SLSA Level 3 CI/CD Attestation for Web3 Infrastructure",
       description:
         "Hardened the release engineering pipeline for a high-frequency trading bot network. Implemented Cosign artifact verification, ephemeral isolated build runners, and automated dependency SBOM scanning to block supply chain attacks.",
-      link: "/case-studies/cicd-pipeline-attestation",
       image: "/service/p2.png",
       metric1Value: "100%",
       metric1Label: "Signed Artifacts",
@@ -222,29 +220,6 @@ const backendSecurityData: ServicePageProps = {
       question: "How does the zero-trust gateway handle sudden traffic spikes during a DDoS attack?",
       answer:
         "Our gateway employs eBPF and kernel-level packet inspection combined with Envoy proxy modules to drop unauthorized payloads before they consume user-space memory, maintaining line-rate processing even under adversarial load.",
-    },
-  ],
-  relatedArticles: [
-    {
-      title: "Building High-Throughput Memory-Safe Gateways in Rust",
-      link: "/blog/high-throughput-rust-gateway",
-      tag: "INFRASTRUCTURE",
-      description:
-        "An architectural breakdown of sub-millisecond mTLS verification and token validation using Tokio and Rust.",
-    },
-    {
-      title: "Eliminating Static Secrets with Ephemeral OIDC CI/CD Runners",
-      link: "/blog/ephemeral-oidc-cicd-security",
-      tag: "DEVOPS & SECURITY",
-      description:
-        "How to enforce zero-leakage credentials across GitHub Actions and GitLab CI using HashiCorp Vault.",
-    },
-    {
-      title: "Container Sandboxing with gVisor in High-Risk Multi-Tenant Backends",
-      link: "/blog/container-sandboxing-gvisor",
-      tag: "CONTAINER SECURITY",
-      description:
-        "Hardening microservices against kernel privilege escalations and container breakout vulnerabilities.",
     },
   ],
   relatedServices: [

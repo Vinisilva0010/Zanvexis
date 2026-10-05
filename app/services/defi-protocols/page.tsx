@@ -165,7 +165,6 @@ const defiProtocolsData: ServicePageProps = {
       title: "Solana Concentrated Liquidity AMM Engine",
       description:
         "Designed and implemented a high-frequency concentrated liquidity market maker on Solana Anchor. Built custom math libraries in Rust, achieving sub-millisecond execution and reducing gas consumption per swap by 42%.",
-      link: "/case-studies/solana-clmm-amm",
       image: "/service/p1.png",
       metric1Value: "$48M+",
       metric1Label: "24h Volume",
@@ -176,7 +175,6 @@ const defiProtocolsData: ServicePageProps = {
       title: "Autonomous DePIN Telemetry & Escrow Network",
       description:
         "Architected a decentralized physical network incentive protocol. Connected 3,000+ smart water and energy meters to a Solana smart contract pipeline, distributing automated micro-rewards for cryptographically verified consumption reductions.",
-      link: "/case-studies/depin-telemetry-escrow",
       image: "/service/p2.png",
       metric1Value: "3,000+",
       metric1Label: "Verified Hardware Nodes",
@@ -222,29 +220,6 @@ const defiProtocolsData: ServicePageProps = {
       question: "Can you design custom incentive tokenomics for DePIN and hardware networks?",
       answer:
         "Yes. We specialize in programmable token economies that reward physical device operators (such as IoT gateways, sensors, and energy meters) with cryptographic proof-of-work validation, dynamic epoch distributions, and automated staking mechanisms.",
-    },
-  ],
-  relatedArticles: [
-    {
-      title: "Architecting Concentrated Liquidity Invariant Curves in Rust",
-      link: "/blog/concentrated-liquidity-rust-anchor",
-      tag: "DEFI MATH",
-      description:
-        "A technical deep dive into precision fixed-point arithmetic and tick-spacing optimization on Solana.",
-    },
-    {
-      title: "Preventing Oracle Exploits in Decentralized Lending Markets",
-      link: "/blog/oracle-manipulation-mitigation",
-      tag: "SECURITY",
-      description:
-        "How to aggregate low-latency feeds and configure fallback TWAP models to prevent cascading bad debt.",
-    },
-    {
-      title: "Designing Sybil-Resistant DePIN Incentive Schedules",
-      link: "/blog/depin-tokenomics-incentive-design",
-      tag: "TOKENOMICS",
-      description:
-        "Structuring verifiable hardware attestation and epoch-based token distributions for physical networks.",
     },
   ],
   relatedServices: [

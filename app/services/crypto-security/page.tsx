@@ -164,13 +164,11 @@ const cryptoSecurityData: ServicePageProps = {
       title: "DeFi Protocol Audit - $50M TVL",
       description:
         "Complete security audit of a Solana-based lending protocol, identifying 12 critical vulnerabilities including reentrancy and oracle manipulation vectors.",
-      link: "/case-studies/defi-protocol-audit",
     },
     {
       title: "HFT Bot Security - MEV Protection",
       description:
         "Hardened arbitrage trading bot infrastructure against front-running and sandwich attacks, achieving 99.9% exploit prevention rate.",
-      link: "/case-studies/hft-bot-security",
     },
   ],
   testimonials: [
@@ -221,28 +219,20 @@ const cryptoSecurityData: ServicePageProps = {
         "Yes. We deploy custom telemetry ingestion engines that stream on-chain transaction data, analyze invariant states in real time, and trigger automated circuit breakers or instant alerts to protocol administrators if anomalous patterns occur.",
     },
   ],
-  relatedArticles: [
-    {
-      title: "How to Secure Your Solana Smart Contract",
-      link: "/blog/secure-solana-smart-contract",
-    },
-    {
-      title: "MEV Protection Strategies for Trading Bots",
-      link: "/blog/mev-protection-trading-bots",
-    },
-    {
-      title: "Zero-Trust Architecture for Web3",
-      link: "/blog/zero-trust-web3",
-    },
-  ],
   relatedServices: [
     {
-      title: "Decentralized Digital Identity",
-      slug: "/services/decentralized-identity",
+      title: "Smart Contract Audits",
+      slug: "/services/smart-contract-audits",
+      image: "/service/im9.png",
+      description:
+        "Manual smart contract audits, invariant fuzzing, and exploit simulation for Solana and EVM protocols.",
     },
     {
-      title: "Cybersecurity for IoT & IT/OT",
-      slug: "/services/iot-cybersecurity",
+      title: "Wallet & Treasury Security",
+      slug: "/services/wallet-treasury-security",
+      image: "/service/im5.png",
+      description:
+        "Multi-sig and MPC signing, key management, and spending policies for crypto treasuries.",
     },
     {
       title: "Enterprise Blockchain Solutions",

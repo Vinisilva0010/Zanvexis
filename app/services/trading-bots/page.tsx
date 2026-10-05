@@ -165,7 +165,6 @@ const tradingBotsData: ServicePageProps = {
       title: "Sub-Millisecond Solana Arbitrage Engine with Jito Routing",
       description:
         "Architected a custom Rust trading engine connected to dedicated Geyser validator feeds. Achieved an average tick-to-trade latency of 780 microseconds, capturing over $1.4M in atomic arbitrage volume in its first 60 days with 0 failed transaction penalty costs.",
-      link: "/case-studies/solana-hft-arbitrage-engine",
       image: "/service/p1.png",
       metric1Value: "780µs",
       metric1Label: "Tick-to-Trade Latency",
@@ -176,7 +175,6 @@ const tradingBotsData: ServicePageProps = {
       title: "Automated CLMM Market Maker with Inventory Skew",
       description:
         "Engineered an automated concentrated liquidity market making bot for a major token pair. Maintained continuous tight-spread depth through automated tick rebalancing, increasing LP fee yields by 31.4% while eliminating adverse selection losses.",
-      link: "/case-studies/clmm-market-maker-bot",
       image: "/service/p2.png",
       metric1Value: "31.4%",
       metric1Label: "Fee Yield Increase",
@@ -222,29 +220,6 @@ const tradingBotsData: ServicePageProps = {
       question: "Can your trading bots interface simultaneously with CeFi and DeFi venues?",
       answer:
         "Yes. We build unified routing pipelines that interface with centralized exchange WebSockets and FIX protocols (such as Binance, Bybit, Coinbase) and on-chain DEX smart contracts, enabling seamless cross-market basis trading and statistical arbitrage.",
-    },
-  ],
-  relatedArticles: [
-    {
-      title: "Optimizing Rust Tokio Pipelines for Sub-Millisecond Solana Arbitrage",
-      link: "/blog/optimizing-rust-solana-arbitrage",
-      tag: "HFT & RUST",
-      description:
-        "A deep dive into zero-copy deserialization, lock-free ring buffers, and memory management for low-latency trading engines.",
-    },
-    {
-      title: "Mitigating MEV Sandwich Attacks Using Jito Private Bundles",
-      link: "/blog/mev-mitigation-jito-bundles",
-      tag: "SOLANA MEV",
-      description:
-        "How to design atomic transaction bundles that bypass public gossip networks and guarantee sequential execution.",
-    },
-    {
-      title: "Building Real-Time Yellowstone Geyser Ingestion Engines",
-      link: "/blog/yellowstone-geyser-ingestion",
-      tag: "INFRASTRUCTURE",
-      description:
-        "Streaming raw Solana account updates over gRPC to reconstruct decentralized order books with microsecond latency.",
     },
   ],
   relatedServices: [

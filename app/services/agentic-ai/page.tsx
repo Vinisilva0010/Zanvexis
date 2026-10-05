@@ -164,7 +164,6 @@ const agenticAiData: ServicePageProps = {
       title: "Industrial Utility Telemetry & Leak Mitigation",
       description:
         "Deployed an autonomous multi-agent monitoring layer across 1,200+ connected smart water meters and electrical sub-meters. The system automatically isolated continuous consumption anomalies, scheduled valve maintenance, and calculated accurate allocation splits.",
-      link: "/case-studies/industrial-telemetry-agents",
       image: "/service/im3.png",
       metric1Value: "34.8%",
       metric1Label: "Water Waste Reduced",
@@ -175,7 +174,6 @@ const agenticAiData: ServicePageProps = {
       title: "Automated IT/OT Edge Fleet Diagnostic Engine",
       description:
         "Architected an agentic diagnostic infrastructure for a distributed network of industrial edge gateways. Agents validate digital signatures on incoming telemetry, quarantine malfunctioning nodes, and execute automated rollback procedures.",
-      link: "/case-studies/edge-fleet-diagnostics",
       image: "/service/im3.png",
       metric1Value: "99.99%",
       metric1Label: "Verified Telemetry",
@@ -221,29 +219,6 @@ const agenticAiData: ServicePageProps = {
       question: "How is Human-in-the-Loop (HITL) supervision enforced?",
       answer:
         "We configure policy threshold engines. Low-risk queries and read-only diagnostics execute autonomously, while state-mutating actions (e.g., closing main valves, issuing funds, altering machine operating limits) enter an approval queue requiring cryptographic authorization from a designated human operator.",
-    },
-  ],
-  relatedArticles: [
-    {
-      title: "Hardening Execution Sandboxes for Multi-Agent Architectures",
-      link: "/blog/hardening-agent-sandboxes",
-      tag: "SECURITY",
-      description:
-        "A deep dive into isolating LLM tool invocation layers using gVisor and kernel-level boundary checks.",
-    },
-    {
-      title: "Bridging Industrial IIoT Telemetry and Semantic Vector Spaces",
-      link: "/blog/iiot-telemetry-semantic-vectors",
-      tag: "IIOT & AI",
-      description:
-        "How to convert high-frequency electrical and water sensor telemetry into actionable context for autonomous agents.",
-    },
-    {
-      title: "Zero-Trust RBAC for Enterprise Agent Toolchains",
-      link: "/blog/zero-trust-agent-rbac",
-      tag: "ARCHITECTURE",
-      description:
-        "Designing immutable audit trails and tokenized access limits for autonomous agent networks.",
     },
   ],
   relatedServices: [
