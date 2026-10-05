@@ -2,11 +2,16 @@ import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
 import { Metadata } from "next";
 import Footer from "../components/sections/Footer";
+import { pageMetadata } from "@/lib/seo";
 
 // SEO Dinâmico focado em indexação técnica
 export const metadata: Metadata = {
-  title: "Core Logs | Zanvexis",
-  description: "Technical articles, on-chain intelligence, and engineering logs from the Zanvexis infrastructure.",
+  ...pageMetadata({
+    title: "Blog: Rust, Go, Solana & Crypto Security",
+    description:
+      "Technical articles on Rust, Go, Solana, trading infrastructure, RWA vaults, AI agents, and crypto security from the Zanvexis engineering studio.",
+    path: "/blog",
+  }),
 };
 
 export default function BlogIndex() {
@@ -81,4 +86,4 @@ export default function BlogIndex() {
       <Footer />
     </div>
   );
-}
+}

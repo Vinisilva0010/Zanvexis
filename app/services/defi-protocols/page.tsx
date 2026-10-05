@@ -1,31 +1,24 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "DeFi Protocol Design & Programmable Economies | Zanvexis",
-  description:
-    "Engineering high-throughput decentralized finance protocols, concentrated liquidity AMMs, algorithmic lending pools, programmable escrow systems, and DePIN incentive tokenomics on Solana and EVM.",
-  keywords: [
-    "DeFi Protocol Architecture",
-    "Programmable Economies",
-    "Solana Anchor DeFi",
-    "Concentrated Liquidity AMM",
-    "Algorithmic Lending Markets",
-    "DePIN Tokenomics",
-    "Tokenized Escrow Systems",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "DeFi Protocol Design & Programmable Economies | Zanvexis",
+  ...pageMetadata({
+    title: "DeFi Protocol Design & Development",
     description:
-      "Design, model, and deploy battle-tested DeFi protocols, automated market makers, and programmable incentive layers with formal state validation.",
-    url: "https://zanvexis.com/services/defi-protocols",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/services/defi-protocols",
-  },
+      "DeFi protocol engineering on Solana and EVM: AMMs, lending pools, escrow systems, and tokenomics designed to withstand real-world attack surfaces.",
+    path: "/services/defi-protocols",
+    keywords: [
+      "DeFi Protocol Architecture",
+      "Programmable Economies",
+      "Solana Anchor DeFi",
+      "Concentrated Liquidity AMM",
+      "Algorithmic Lending Markets",
+      "DePIN Tokenomics",
+      "Tokenized Escrow Systems",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const defiProtocolsData: ServicePageProps = {

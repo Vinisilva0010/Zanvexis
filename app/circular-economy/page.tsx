@@ -1,31 +1,24 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../services/components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Circular Economy, Smart Waste Bins & E-Waste Traceability | Zanvexis",
-  description:
-    "Enterprise circular economy and reverse logistics platform integrating intelligent waste receptacles, optical computer vision sorting, digital product passports (DPPs), decentralized identity (DIDs), and blockchain chain of custody.",
-  keywords: [
-    "Circular Economy Infrastructure",
-    "Smart Waste Bins IoT",
-    "E-Waste Traceability",
-    "Digital Product Passports DPP",
-    "Reverse Logistics Blockchain",
-    "Computer Vision Material Sorting",
-    "ESG Environmental Attestation",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "Circular Economy, Smart Waste Bins & E-Waste Traceability | Zanvexis",
+  ...pageMetadata({
+    title: "Circular Economy & E-Waste Traceability Platform",
     description:
-      "Transform e-waste management and reverse logistics into cryptographically verifiable material recovery and automated ESG compliance.",
-    url: "https://zanvexis.com/projects/circular-economy-traceability",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/projects/circular-economy-traceability",
-  },
+      "Reverse logistics platform with smart waste bins, computer vision sorting, digital product passports, and blockchain chain of custody for e-waste.",
+    path: "/circular-economy",
+    keywords: [
+      "Circular Economy Infrastructure",
+      "Smart Waste Bins IoT",
+      "E-Waste Traceability",
+      "Digital Product Passports DPP",
+      "Reverse Logistics Blockchain",
+      "Computer Vision Material Sorting",
+      "ESG Environmental Attestation",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const circularEconomyData: ServicePageProps = {

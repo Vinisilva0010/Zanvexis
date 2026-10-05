@@ -1,31 +1,24 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Smart Contract Audits & Formal Verification | Zanvexis",
-  description:
-    "Comprehensive line-by-line smart contract security audits, mathematical formal verification, invariant fuzzing, and adversarial exploit simulations across Solana Anchor and EVM Solidity protocols.",
-  keywords: [
-    "Smart Contract Audit",
-    "Solana Anchor Security Audit",
-    "Solidity Smart Contract Security",
-    "Formal Verification",
-    "Invariant Fuzz Testing",
-    "Rust Smart Contract Audit",
-    "DeFi Vulnerability Assessment",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "Smart Contract Audits & Formal Verification | Zanvexis",
+  ...pageMetadata({
+    title: "Smart Contract Audits for Solana & EVM",
     description:
-      "Eliminate reentrancy, arithmetic overflows, account validation bypasses, and flash loan attack vectors before mainnet deployment.",
-    url: "https://zanvexis.com/services/smart-contract-audits",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/services/smart-contract-audits",
-  },
+      "Manual smart contract audits, invariant fuzzing, formal verification, and exploit simulation for Solana Anchor and EVM Solidity protocols.",
+    path: "/services/smart-contract-audits",
+    keywords: [
+      "Smart Contract Audit",
+      "Solana Anchor Security Audit",
+      "Solidity Smart Contract Security",
+      "Formal Verification",
+      "Invariant Fuzz Testing",
+      "Rust Smart Contract Audit",
+      "DeFi Vulnerability Assessment",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const smartContractAuditsData: ServicePageProps = {

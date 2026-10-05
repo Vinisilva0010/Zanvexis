@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import Footer from "@/app/components/sections/Footer";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Terms of Use",
-  description:
-    "Terms of Use for Zanvexis, including permitted use of content, intellectual property, disclaimers, and limitations of liability.",
-  alternates: {
-    canonical: "/terms",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  ...pageMetadata({
+    title: "Terms of Use",
+    description:
+      "Terms of Use for Zanvexis, including permitted use of content, intellectual property, disclaimers, and limitations of liability.",
+    path: "/terms",
+  }),
 };
 
 export default function TermsPage() {
@@ -183,4 +180,4 @@ export default function TermsPage() {
       <Footer />
     </div>
   );
-}
+}

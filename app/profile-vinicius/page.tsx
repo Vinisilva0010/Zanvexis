@@ -1,11 +1,18 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Vinicius da Silva Pontual | Resume & Technical Profile",
-  description:
-    "Systems Engineer specialized in Rust, Solana, Go backend systems, low-latency execution engines, and DeFi architectures.",
+  ...pageMetadata({
+    title: "Vinicius da Silva Pontual: Rust & Solana Engineer",
+    description:
+      "Resume and technical profile of Vinicius da Silva Pontual, founder of Zanvexis: Rust, Solana, Go backends, low-latency execution engines, and DeFi architecture.",
+    path: "/profile-vinicius",
+    type: "profile",
+    image: "/profile.png",
+    imageAlt: "Vinicius da Silva Pontual, founder of Zanvexis",
+  }),
 };
 
 export default function ProfilePage() {
@@ -393,4 +400,4 @@ export default function ProfilePage() {
       </div>
     </main>
   );
-}
+}

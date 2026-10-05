@@ -1,30 +1,23 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Autonomous Agentic AI & Enterprise Workflows | Zanvexis",
-  description:
-    "Production-grade autonomous AI agents engineered to ingest physical telemetry, query enterprise systems, execute authorized deterministic tools, and enforce strict zero-trust governance.",
-  keywords: [
-    "Agentic AI",
-    "Autonomous AI Agents",
-    "Enterprise AI Workflows",
-    "IIoT Telemetry AI",
-    "Human-in-the-Loop Governance",
-    "Deterministic AI Execution",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "Autonomous Agentic AI & Enterprise Workflows | Zanvexis",
+  ...pageMetadata({
+    title: "Agentic AI Development & Workflow Automation",
     description:
-      "Deploy secure, sandboxed multi-agent architectures that connect physical IoT/IIoT telemetry to corporate systems and automated execution pipelines.",
-    url: "https://zanvexis.com/services/agentic-ai",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/services/agentic-ai",
-  },
+      "Zanvexis builds production AI agents that query your systems, run authorized tools, and automate workflows under zero-trust governance and human oversight.",
+    path: "/services/agentic-ai",
+    keywords: [
+      "Agentic AI",
+      "Autonomous AI Agents",
+      "Enterprise AI Workflows",
+      "IIoT Telemetry AI",
+      "Human-in-the-Loop Governance",
+      "Deterministic AI Execution",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const agenticAiData: ServicePageProps = {
@@ -330,4 +323,4 @@ export default function AgenticAiPage() {
       <ServicePageTemplate {...agenticAiData} />
     </>
   );
-}
+}

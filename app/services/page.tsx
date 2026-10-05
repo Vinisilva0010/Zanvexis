@@ -2,18 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/app/components/sections/Footer";
 import { Bot, Shield, Blocks, Box, ArrowRight, BadgeDollarSign } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Freelance engineering services by Zanvexis: trading bots, crypto monitoring systems, backend security, dApps, and premium websites.",
-  alternates: {
-    canonical: "/services",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  ...pageMetadata({
+    title: "Crypto, Automation & Web Development Services",
+    description:
+      "Hire Zanvexis for trading bots, crypto security, smart contract audits, AI automation, dApps, and high-performance websites. Serving companies in the US and Brazil.",
+    path: "/services",
+  }),
 };
 
 const services = [
@@ -224,4 +221,4 @@ export default function ServicesPage() {
       <Footer />
     </div>
   );
-}
+}

@@ -6,6 +6,18 @@ import SystemReveal from "./components/sections/SystemReveal";
 import FaqSection from "./components/sections/FaqSection";
 import BlogPreview from "./components/sections/BlogPreview";
 import Footer from "./components/sections/Footer";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Zanvexis | Crypto Security, Trading Bots & AI Automation",
+    description:
+      "Zanvexis builds crypto security, trading bots, AI automation, and high-performance web platforms for companies in the US and Brazil. Rust, Solana, Go, Next.js.",
+    path: "/",
+  }),
+  title: { absolute: "Zanvexis | Crypto Security, Trading Bots & AI Automation" },
+};
 export default function Home() {
   return (
     <main className="flex flex-col min-h-screen bg-base">

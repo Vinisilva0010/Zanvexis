@@ -1,31 +1,24 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Backend Infrastructure Security & CI/CD Hardening | Zanvexis",
-  description:
-    "Zero-trust backend architectures, memory-safe microservices in Rust and Go, cryptographically attested CI/CD pipelines, and Hardware Security Module (HSM) secret management.",
-  keywords: [
-    "Backend Security",
-    "CI/CD Pipeline Hardening",
-    "Zero-Trust Architecture",
-    "Rust Backend Security",
-    "API Gateway Protection",
-    "HSM Key Management",
-    "Supply Chain Security",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "Backend Infrastructure Security & CI/CD Hardening | Zanvexis",
+  ...pageMetadata({
+    title: "Backend Security & CI/CD Hardening",
     description:
-      "Eliminate remote code execution, credential exfiltration, and supply chain attacks with memory-safe runtimes and cryptographic build attestations.",
-    url: "https://zanvexis.com/services/backend-security",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/services/backend-security",
-  },
+      "Backend security hardening for crypto and SaaS teams: zero-trust APIs, Rust and Go microservices, secrets management, and attested CI/CD pipelines.",
+    path: "/services/backend-security",
+    keywords: [
+      "Backend Security",
+      "CI/CD Pipeline Hardening",
+      "Zero-Trust Architecture",
+      "Rust Backend Security",
+      "API Gateway Protection",
+      "HSM Key Management",
+      "Supply Chain Security",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const backendSecurityData: ServicePageProps = {
@@ -331,4 +324,4 @@ export default function BackendSecurityPage() {
       <ServicePageTemplate {...backendSecurityData} />
     </>
   );
-}
+}

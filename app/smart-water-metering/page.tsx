@@ -1,31 +1,24 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../services/components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Smart Water Metering & Automated Allocation Platform | Zanvexis",
-  description:
-    "End-to-end commercial and industrial smart water metering infrastructure integrating digital flow sensors, pulse meters, MQTT edge gateways, automated individualized cost allocation, leak detection, and AI conservation analytics.",
-  keywords: [
-    "Smart Water Metering",
-    "Water Sub-Metering Platform",
-    "Individualized Water Allocation",
-    "IoT Leak Detection",
-    "Pulse Meter Ingestion",
-    "Ultrasonic Flow Sensors",
-    "Water Management AI",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "Smart Water Metering & Automated Allocation Platform | Zanvexis",
+  ...pageMetadata({
+    title: "Smart Water Metering & Allocation Platform",
     description:
-      "Transform water utility management with sub-meter remote telemetry, transparent multi-tenant cost splitting, and automated micro-leak detection.",
-    url: "https://zanvexis.com/projects/smart-water-management",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/projects/smart-water-management",
-  },
+      "Smart water metering for commercial and industrial sites: remote readings, individual cost allocation, real-time leak detection, and AI conservation analytics.",
+    path: "/smart-water-metering",
+    keywords: [
+      "Smart Water Metering",
+      "Water Sub-Metering Platform",
+      "Individualized Water Allocation",
+      "IoT Leak Detection",
+      "Pulse Meter Ingestion",
+      "Ultrasonic Flow Sensors",
+      "Water Management AI",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const smartWaterData: ServicePageProps = {

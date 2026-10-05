@@ -1,9 +1,14 @@
+import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Smart Contract & Full-Stack Crypto Security | Zanvexis",
-  description:
-    "Comprehensive smart contract security auditing, full-stack Web3 hardening, zero-trust protocol architecture, and real-time on-chain telemetry monitoring across Solana and EVM ecosystems.",
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Smart Contract & Full-Stack Crypto Security",
+    description:
+      "Full-stack crypto security: smart contract audits, wallet and backend hardening, frontend protection, and on-chain monitoring for Solana and EVM teams.",
+    path: "/services/crypto-security",
+  }),
 };
 
 const cryptoSecurityData: ServicePageProps = {

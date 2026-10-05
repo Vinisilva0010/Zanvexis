@@ -4,9 +4,14 @@ import Footer from "@/app/components/sections/Footer";
 import { Github, Linkedin, ExternalLink, Shield, Cpu, Zap, Code2 } from "lucide-react"; // Usando lucide-react para ícones limpos
 
 export const metadata: Metadata = {
-  title: "About | Zanvexis Architecture",
-  description: "Understanding the infrastructure, protocols, and the architect behind Zanvexis.",
+  ...pageMetadata({
+    title: "About Zanvexis: Crypto & Systems Engineering Studio",
+    description:
+      "Zanvexis is an independent engineering studio founded by Vinicius da Silva Pontual, building trading systems, crypto security, AI automation, and web platforms.",
+    path: "/about",
+  }),
 };
+import { pageMetadata } from "@/lib/seo";
 
 export default function AboutPage() {
   return (
@@ -161,4 +166,4 @@ export default function AboutPage() {
       <Footer />
     </div>
   );
-}
+}

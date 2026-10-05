@@ -1,11 +1,17 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Engineering Team | Zanvexis",
-  description:
-    "Core systems engineers, protocol architects, and infrastructure specialists building deterministic decentralized systems at Zanvexis.",
+  ...pageMetadata({
+    title: "Engineering Team",
+    description:
+      "Meet the Zanvexis engineering team: systems engineers and protocol builders specialized in Rust, Solana, Go backends, and low-latency infrastructure.",
+    path: "/team",
+    // Placeholder team data (missing surname, photo, profile page): re-enable indexing once filled in.
+    noIndex: true,
+  }),
 };
 
 export default function TeamPage() {
@@ -197,4 +203,4 @@ export default function TeamPage() {
       </div>
     </main>
   );
-}
+}

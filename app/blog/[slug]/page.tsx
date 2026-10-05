@@ -4,6 +4,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
 import { Metadata } from "next";
 import Footer from "@/app/components/sections/Footer";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const posts = getAllPosts();
@@ -21,33 +22,19 @@ export async function generateMetadata({
   const post = getAllPosts().find((p) => p.slug === params.slug);
 
   if (!post) {
-    return {
-      title: "Log Not Found | Zanvexis",
-    };
+    return { title: "Article Not Found", robots: { index: false } };
   }
 
-  return {
-    title: `${post.title} | Zanvexis Core Logs`,
+  return pageMetadata({
+    title: post.title,
     description: post.description,
-    alternates: {
-  canonical: `https://www.zanvexis.com/blog/${params.slug}`,
-},
-    openGraph: {
-  title: post.title,
-  description: post.description,
-  type: "article",
-  publishedTime: post.date,
-  modifiedTime: post.updated || post.date,
-  url: `https://www.zanvexis.com/blog/${params.slug}`,
-  images: post.image ? [`https://www.zanvexis.com${post.image}`] : [],
-},
-    twitter: {
-  card: "summary_large_image",
-  title: post.title,
-  description: post.description,
-  images: post.image ? [`https://www.zanvexis.com${post.image}`] : [],
-},
-  };
+    path: `/blog/${post.slug}`,
+    image: post.image || undefined,
+    imageAlt: post.title,
+    type: "article",
+    publishedTime: post.date,
+    modifiedTime: post.updated || post.date,
+  });
 }
 
 export default function BlogPost({

@@ -1,31 +1,24 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "High-Frequency Trading Bots & MEV Execution Engines | Zanvexis",
-  description:
-    "Engineering institutional-grade algorithmic trading systems, sub-millisecond Rust execution engines, atomic MEV arbitrage pipelines, Jito bundle routing on Solana, and automated market making infrastructure.",
-  keywords: [
-    "Trading Bot Development",
-    "High-Frequency Trading Rust",
-    "Solana MEV Bots",
-    "Jito Bundles Arbitrage",
-    "Automated Market Maker Bots",
-    "Sub-Millisecond Execution",
-    "Cross-DEX Arbitrage",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "High-Frequency Trading Bots & MEV Execution Engines | Zanvexis",
+  ...pageMetadata({
+    title: "Trading Bot Development: Rust, Solana & MEV",
     description:
-      "Deploy low-latency algorithmic trading bots, atomic arbitrage systems, and MEV-resistant liquidity pipelines engineered in Rust and C++.",
-    url: "https://zanvexis.com/services/trading-bots",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/services/trading-bots",
-  },
+      "Custom crypto trading bots: low-latency Rust execution engines, Solana arbitrage with Jito bundles, market making, and built-in risk controls.",
+    path: "/services/trading-bots",
+    keywords: [
+      "Trading Bot Development",
+      "High-Frequency Trading Rust",
+      "Solana MEV Bots",
+      "Jito Bundles Arbitrage",
+      "Automated Market Maker Bots",
+      "Sub-Millisecond Execution",
+      "Cross-DEX Arbitrage",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const tradingBotsData: ServicePageProps = {

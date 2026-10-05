@@ -1,31 +1,24 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Wallet & Treasury Security | Multi-Sig Governance & MPC Enclaves | Zanvexis",
-  description:
-    "Engineering institutional multi-signature treasury architectures, Multi-Party Computation (MPC) enclaves, Hardware Security Module (HSM) key management, timelock governance, and programmatic spending policies for DAOs and crypto protocols.",
-  keywords: [
-    "Wallet Security",
-    "Treasury Security",
-    "Multi-Sig Governance",
-    "Solana Squads Multi-Sig",
-    "Safe Gnosis Multi-Sig",
-    "MPC Key Management",
-    "Hardware Security Module HSM",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "Wallet & Treasury Security | Multi-Sig Governance & MPC Enclaves | Zanvexis",
+  ...pageMetadata({
+    title: "Wallet & Treasury Security: Multi-Sig & MPC",
     description:
-      "Eliminate single-point-of-failure private key risks with institutional multi-sig architectures, MPC enclaves, and cryptographic treasury governance.",
-    url: "https://zanvexis.com/services/wallet-treasury-security",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/services/wallet-treasury-security",
-  },
+      "Treasury security for DAOs and crypto companies: multi-sig and MPC signing, HSM key management, timelocks, and programmatic spending policies.",
+    path: "/services/wallet-treasury-security",
+    keywords: [
+      "Wallet Security",
+      "Treasury Security",
+      "Multi-Sig Governance",
+      "Solana Squads Multi-Sig",
+      "Safe Gnosis Multi-Sig",
+      "MPC Key Management",
+      "Hardware Security Module HSM",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const walletTreasurySecurityData: ServicePageProps = {

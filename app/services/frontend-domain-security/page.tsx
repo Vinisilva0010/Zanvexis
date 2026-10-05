@@ -1,31 +1,24 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Frontend & Domain Protection | Web3 UI Hardening | Zanvexis",
-  description:
-    "Zero-trust client-side security, wallet drainer defense, strict Content Security Policy (CSP) enforcement, Subresource Integrity (SRI), and DNS/BGP hijacking mitigation for decentralized applications and enterprise portals.",
-  keywords: [
-    "Frontend Security",
-    "Web3 UI Hardening",
-    "Wallet Drainer Defense",
-    "Content Security Policy CSP",
-    "Subresource Integrity SRI",
-    "DNS Hijacking Protection",
-    "Client-Side Supply Chain Security",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "Frontend & Domain Protection | Web3 UI Hardening | Zanvexis",
+  ...pageMetadata({
+    title: "Frontend & Domain Security for Web3 Apps",
     description:
-      "Eliminate client-side wallet drainers, malicious script injections, and DNS hijacking with cryptographically attested frontend architectures.",
-    url: "https://zanvexis.com/services/frontend-domain-security",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/services/frontend-domain-security",
-  },
+      "Protect your dApp and its users: wallet drainer defense, strict CSP and SRI, DNS and domain takeover prevention, and frontend integrity monitoring.",
+    path: "/services/frontend-domain-security",
+    keywords: [
+      "Frontend Security",
+      "Web3 UI Hardening",
+      "Wallet Drainer Defense",
+      "Content Security Policy CSP",
+      "Subresource Integrity SRI",
+      "DNS Hijacking Protection",
+      "Client-Side Supply Chain Security",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const frontendDomainSecurityData: ServicePageProps = {

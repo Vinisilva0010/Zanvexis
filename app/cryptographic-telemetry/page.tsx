@@ -1,31 +1,24 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../services/components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Cryptographic Telemetry Validation & Physical Data Trust Engine | Zanvexis",
-  description:
-    "Zero-trust physical data validation layer enforcing cryptographic device signatures, temporal sequence controls, physical coherence verification, and multi-tier trust scoring before on-chain or AI ingestion.",
-  keywords: [
-    "Telemetry Validation Layer",
-    "Physical Data Trust Engine",
-    "Hardware Cryptographic Signatures",
-    "Sensor Data Verification",
-    "DePIN Telemetry Attestation",
-    "Zero-Trust IoT Security",
-    "Anti-Spoofing Telemetry",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "Cryptographic Telemetry Validation & Physical Data Trust Engine | Zanvexis",
+  ...pageMetadata({
+    title: "Cryptographic Telemetry Validation Engine",
     description:
-      "Eliminate spoofed, replayed, and physically inconsistent sensor data before it reaches AI models, ERP backends, or smart contracts.",
-    url: "https://zanvexis.com/projects/telemetry-validation-layer",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/projects/telemetry-validation-layer",
-  },
+      "Zero-trust validation for IoT and industrial data: device signatures, sequence checks, physical coherence scoring, and quarantine before AI or on-chain use.",
+    path: "/cryptographic-telemetry",
+    keywords: [
+      "Telemetry Validation Layer",
+      "Physical Data Trust Engine",
+      "Hardware Cryptographic Signatures",
+      "Sensor Data Verification",
+      "DePIN Telemetry Attestation",
+      "Zero-Trust IoT Security",
+      "Anti-Spoofing Telemetry",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const telemetryValidationData: ServicePageProps = {

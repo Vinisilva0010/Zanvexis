@@ -1,31 +1,24 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "24/7 Monitoring & Incident Response | Web3 Security Ops | Zanvexis",
-  description:
-    "Real-time on-chain and infrastructure telemetry monitoring, automated smart contract circuit breakers, mempool threat interception, and rapid forensic incident response for DeFi protocols and mission-critical systems.",
-  keywords: [
-    "Incident Response",
-    "On-Chain Monitoring",
-    "Smart Contract Circuit Breakers",
-    "Mempool Threat Detection",
-    "Web3 Security Operations",
-    "Forensic Root Cause Analysis",
-    "Exploit Mitigation",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "24/7 Monitoring & Incident Response | Web3 Security Ops | Zanvexis",
+  ...pageMetadata({
+    title: "Crypto Monitoring & Incident Response",
     description:
-      "Detect anomalies, neutralize live exploits, and trigger automated circuit breakers with real-time on-chain telemetry and rapid response war-rooms.",
-    url: "https://zanvexis.com/services/incident-response",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/services/incident-response",
-  },
+      "24/7 on-chain and infrastructure monitoring, automated circuit breakers, mempool threat detection, and incident response playbooks for DeFi and crypto teams.",
+    path: "/services/incident-response",
+    keywords: [
+      "Incident Response",
+      "On-Chain Monitoring",
+      "Smart Contract Circuit Breakers",
+      "Mempool Threat Detection",
+      "Web3 Security Operations",
+      "Forensic Root Cause Analysis",
+      "Exploit Mitigation",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const incidentResponseData: ServicePageProps = {

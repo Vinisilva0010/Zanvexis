@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import Footer from "@/app/components/sections/Footer";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "Privacy Policy for Zanvexis, including contact form data handling, third-party services, cookies, and future advertising disclosures.",
-  alternates: {
-    canonical: "/privacy",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  ...pageMetadata({
+    title: "Privacy Policy",
+    description:
+      "Privacy Policy for Zanvexis, including contact form data handling, third-party services, cookies, and advertising disclosures.",
+    path: "/privacy",
+  }),
 };
 
 export default function PrivacyPage() {
@@ -198,4 +195,4 @@ export default function PrivacyPage() {
       <Footer />
     </div>
   );
-}
+}

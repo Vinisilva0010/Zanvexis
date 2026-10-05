@@ -3,6 +3,7 @@ import Header from "./components/sections/Header";
 import type { Metadata } from "next";
 import { Inter, Fira_Code, Anton } from "next/font/google";
 import "./globals.css";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 
 const inter = Inter({ 
@@ -27,16 +28,17 @@ const anton = Anton({
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.zanvexis.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Zanvexis | High-Performance Web3 & Infrastructure",
+    default: "Zanvexis | Crypto Security, Trading Bots & AI Automation",
     template: "%s | Zanvexis",
   },
   description:
-    "Engineering studio specialized in high-frequency infrastructure, Solana, and smart contract security.",
-  alternates: {
-    canonical: "/",
-  },
+    "Zanvexis is an engineering studio building crypto security, trading bots, AI automation, and high-performance web platforms for companies in the US and Brazil.",
+  applicationName: SITE_NAME,
+  authors: [{ name: "Vinicius da Silva Pontual", url: `${SITE_URL}/profile-vinicius` }],
+  creator: "Vinicius da Silva Pontual",
+  publisher: SITE_NAME,
   robots: {
     index: true,
     follow: true,
@@ -49,18 +51,14 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Zanvexis | High-Performance Web3 & Infrastructure",
-    description:
-      "Engineering studio specialized in high-frequency infrastructure, Solana, and smart contract security.",
-    url: "https://www.zanvexis.com",
-    siteName: "Zanvexis",
+    siteName: SITE_NAME,
+    locale: "en_US",
     type: "website",
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: "Zanvexis" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zanvexis | High-Performance Web3 & Infrastructure",
-    description:
-      "Engineering studio specialized in high-frequency infrastructure, Solana, and smart contract security.",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

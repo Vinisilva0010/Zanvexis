@@ -1,31 +1,24 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Enterprise Blockchain Infrastructure & Digital Passports | Zanvexis",
-  description:
-    "Architecting permissioned and public distributed ledger systems, decentralized identity networks (DIDs/VCs), digital product passports, and cryptographic supply chain traceability for multi-stakeholder consortiums.",
-  keywords: [
-    "Enterprise Blockchain",
-    "Decentralized Identifiers DIDs",
-    "Verifiable Credentials VCs",
-    "Digital Product Passports DPP",
-    "Supply Chain Traceability",
-    "Chain of Custody Blockchain",
-    "IIoT Telemetry Anchoring",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "Enterprise Blockchain Infrastructure & Digital Passports | Zanvexis",
+  ...pageMetadata({
+    title: "Enterprise Blockchain & Digital Identity",
     description:
-      "Connect physical assets, enterprise ERPs, and industrial telemetry to cryptographically verifiable, multi-party distributed ledgers.",
-    url: "https://zanvexis.com/services/enterprise-blockchain",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/services/enterprise-blockchain",
-  },
+      "Enterprise blockchain systems: permissioned and public ledgers, decentralized identity (DIDs/VCs), digital product passports, and supply chain traceability.",
+    path: "/services/enterprise-blockchain",
+    keywords: [
+      "Enterprise Blockchain",
+      "Decentralized Identifiers DIDs",
+      "Verifiable Credentials VCs",
+      "Digital Product Passports DPP",
+      "Supply Chain Traceability",
+      "Chain of Custody Blockchain",
+      "IIoT Telemetry Anchoring",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const enterpriseBlockchainData: ServicePageProps = {

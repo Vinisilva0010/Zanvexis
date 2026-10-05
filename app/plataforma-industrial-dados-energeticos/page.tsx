@@ -1,31 +1,24 @@
 import { Metadata } from "next";
 import ServicePageTemplate, { ServicePageProps } from "../services/components/ServicePageTemplate";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Industrial Energy Telemetry & Edge Acquisition Platform | Zanvexis",
-  description:
-    "Production-validated industrial energy acquisition platform integrating BACnet/IP, Modbus, MQTT edge gateways, real-time power factor analytics, and agentic AI anomaly diagnostics.",
-  keywords: [
-    "Industrial Energy Monitoring",
-    "BACnet IP Telemetry",
-    "Modbus Energy Acquisition",
-    "MQTT Edge Gateway",
-    "Power Factor Optimization",
-    "IIoT Energy Analytics",
-    "Agentic AI Diagnostics",
-    "Zanvexis",
-  ],
-  openGraph: {
-    title: "Industrial Energy Telemetry & Edge Acquisition Platform | Zanvexis",
+  ...pageMetadata({
+    title: "Industrial Energy Telemetry & Edge Platform",
     description:
-      "Transform high-frequency industrial electrical telemetry into real-time operational efficiency and predictive machine health.",
-    url: "https://zanvexis.com/projects/industrial-energy-monitoring",
-    siteName: "Zanvexis",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://zanvexis.com/projects/industrial-energy-monitoring",
-  },
+      "Industrial energy monitoring with BACnet/IP, Modbus, and MQTT edge gateways, real-time power factor analytics, and AI-driven anomaly diagnostics.",
+    path: "/plataforma-industrial-dados-energeticos",
+    keywords: [
+      "Industrial Energy Monitoring",
+      "BACnet IP Telemetry",
+      "Modbus Energy Acquisition",
+      "MQTT Edge Gateway",
+      "Power Factor Optimization",
+      "IIoT Energy Analytics",
+      "Agentic AI Diagnostics",
+      "Zanvexis",
+    ],
+  }),
 };
 
 const industrialEnergyData: ServicePageProps = {
