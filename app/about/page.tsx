@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Footer from "@/app/components/sections/Footer";
 import { Github, Linkedin, ExternalLink, Shield, Cpu, Zap, Code2 } from "lucide-react"; // Usando lucide-react para ícones limpos
 
@@ -127,9 +128,12 @@ export default function AboutPage() {
               
               {/* IMAGE SIDE */}
               <div className="lg:w-1/3 border-b-[4px] lg:border-b-0 lg:border-r-[4px] border-text overflow-hidden bg-support">
-                <img 
-                  src="/images/foto.png" // CAMINHO PARA SUA FOTO
-                  alt="Zanvexis Architect"
+                <Image
+                  src="/images/foto.png"
+                  alt="Vinicius da Silva Pontual, founder and systems architect at Zanvexis"
+                  width={828}
+                  height={1472}
+                  sizes="(max-width: 1024px) 100vw, 400px"
                   className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 aspect-square lg:aspect-auto"
                 />
               </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const BOTS = [
   { 
@@ -84,30 +85,30 @@ export default function BotsArch() {
         <div className="absolute inset-0 z-0 pointer-events-none opacity-40 overflow-hidden">
           
           {/* TOPO ESQUERDA */}
-          <img src="/images/solana.png" alt="Solana" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[5%] left-[2%] rotate-[-15deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '6s' }} />
+          <Image src="/images/solana.png" alt="Solana logo" width={598} height={521} sizes="(max-width: 768px) 120px, 280px" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[5%] left-[2%] rotate-[-15deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '6s' }} />
           
           {/* MEIO ESQUERDA */}
-          <img src="/images/raydium.png" alt="Raydium" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[40%] left-[2%] rotate-[12deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '8s', animationDelay: '1s' }} />
+          <Image src="/images/raydium.png" alt="Raydium logo" width={137} height={139} sizes="(max-width: 768px) 120px, 280px" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[40%] left-[2%] rotate-[12deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '8s', animationDelay: '1s' }} />
           
           {/* BASE ESQUERDA */}
-          <img src="/images/orca.png" alt="Orca" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[80%] left-[5%] rotate-[35deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '7s', animationDelay: '0.5s' }} />
+          <Image src="/images/orca.png" alt="Orca logo" width={138} height={136} sizes="(max-width: 768px) 120px, 280px" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[80%] left-[5%] rotate-[35deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '7s', animationDelay: '0.5s' }} />
           
           {/* TOPO DIREITA */}
-          <img src="/images/rust.png" alt="Rust" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[5%] right-[2%] rotate-[-20deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '9s', animationDelay: '2s' }} />
+          <Image src="/images/rust.png" alt="Rust logo" width={247} height={229} sizes="(max-width: 768px) 120px, 280px" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[5%] right-[2%] rotate-[-20deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '9s', animationDelay: '2s' }} />
           
           {/* MEIO DIREITA */}
-          <img src="/images/pump.png" alt="Pump" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[35%] right-[2%] rotate-[-25deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '10s', animationDelay: '1.5s' }} />
+          <Image src="/images/pump.png" alt="Pump.fun logo" width={131} height={136} sizes="(max-width: 768px) 120px, 280px" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[35%] right-[2%] rotate-[-25deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '10s', animationDelay: '1.5s' }} />
           
           {/* BASE DIREITA */}
-          <img src="/images/bingx.png" alt="BingX" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[75%] right-[5%] rotate-[22deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '6.5s', animationDelay: '0.8s' }} />
+          <Image src="/images/bingx.png" alt="BingX logo" width={358} height={149} sizes="(max-width: 768px) 120px, 280px" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[75%] right-[5%] rotate-[22deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '6.5s', animationDelay: '0.8s' }} />
           
           {/* TOPO CENTRO (Espalhados para não atrapalhar o título) */}
-          <img src="/images/anchor.png" alt="Anchor" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[2%] left-[30%] rotate-[18deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '8.5s', animationDelay: '1.2s' }} />
+          <Image src="/images/anchor.png" alt="Anchor logo" width={880} height={646} sizes="(max-width: 768px) 120px, 280px" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[2%] left-[30%] rotate-[18deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '8.5s', animationDelay: '1.2s' }} />
           
-          <img src="/images/jupiter.png" alt="Jupiter" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[8%] right-[30%] rotate-[-30deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '7.5s', animationDelay: '2.5s' }} />
+          <Image src="/images/jupiter.png" alt="Jupiter logo" width={228} height={194} sizes="(max-width: 768px) 120px, 280px" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute top-[8%] right-[30%] rotate-[-30deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '7.5s', animationDelay: '2.5s' }} />
           
           {/* BASE CENTRO (Fica visível abaixo do scrolljacking no mobile e nas beiradas do PC) */}
-          <img src="/images/ether.png" alt="Ether" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute bottom-[2%] left-[45%] rotate-[10deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '9.5s', animationDelay: '0.3s' }} />
+          <Image src="/images/ether.png" alt="Ethereum logo" width={864} height={648} sizes="(max-width: 768px) 120px, 280px" className="w-[120px] h-[120px] md:w-[280px] md:h-[280px] object-contain absolute bottom-[2%] left-[45%] rotate-[10deg] grayscale contrast-125 animate-float-brutal" style={{ animationDuration: '9.5s', animationDelay: '0.3s' }} />
 
         </div>
 
@@ -150,7 +151,7 @@ export default function BotsArch() {
               >
                 {/* IMAGEM DE FUNDO DO CARD */}
                 <div className="absolute inset-0 rounded-2xl overflow-hidden z-0">
-                  <img src={bot.image} alt={bot.name} className="w-full h-full object-cover" />
+                  <Image src={bot.image} alt={`${bot.name} trading bot interface`} width={2816} height={1536} sizes="320px" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
                 </div>
 
@@ -199,7 +200,7 @@ export default function BotsArch() {
               >
                 {/* IMAGEM DE FUNDO */}
                 <div className="absolute inset-0 rounded-2xl overflow-hidden z-0">
-                  <img src={bot.image} alt={bot.name} className="w-full h-full object-cover" />
+                  <Image src={bot.image} alt={`${bot.name} trading bot interface`} width={2816} height={1536} sizes="320px" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent"></div>
                 </div>
 

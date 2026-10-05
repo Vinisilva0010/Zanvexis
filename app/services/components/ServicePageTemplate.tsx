@@ -207,11 +207,10 @@ export default function ServicePageTemplate({
         >
           <Image
             src={heroImage}
-            alt={h1}
+            alt=""
             fill
             sizes="100vw"
             className="object-cover opacity-20"
-            priority
           />
         </HeroParallax>
 

@@ -2,6 +2,7 @@ import { getAllPosts } from "@/lib/blog";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
+import Image from "next/image";
 import { Metadata } from "next";
 import Footer from "@/app/components/sections/Footer";
 import { pageMetadata, absoluteUrl, DEFAULT_OG_IMAGE } from "@/lib/seo";
@@ -164,9 +165,13 @@ export default function BlogPost({
 
           {post.image && (
             <div className="mb-16 aspect-video h-auto w-full overflow-hidden border-[4px] border-text bg-support shadow-[8px_8px_0px_#000]">
-              <img
+              <Image
                 src={post.image}
-                alt={`Cover mapping for ${post.title}`}
+                alt={`Cover image for ${post.title}`}
+                width={1168}
+                height={784}
+                sizes="(max-width: 896px) 100vw, 896px"
+                priority
                 className="h-full w-full object-cover grayscale transition-all duration-500 hover:grayscale-0"
               />
             </div>

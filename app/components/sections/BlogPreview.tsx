@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getAllPosts } from "@/lib/blog";
 
 export default function BlogPreview() {
@@ -47,9 +48,12 @@ export default function BlogPreview() {
                 <div>
                   {post.image && (
                     <div className="w-full h-48 border-[4px] border-text bg-support mb-4 overflow-hidden relative">
-                      <img 
-                        src={post.image} 
+                      <Image
+                        src={post.image}
                         alt={`Cover image for ${post.title}`}
+                        width={1168}
+                        height={784}
+                        sizes="(max-width: 768px) 85vw, 400px"
                         className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
                       />
                     </div>

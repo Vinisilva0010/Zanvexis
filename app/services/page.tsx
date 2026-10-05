@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Footer from "@/app/components/sections/Footer";
 import { Bot, Shield, Blocks, Box, ArrowRight, BadgeDollarSign } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
@@ -49,6 +50,8 @@ const projects = [
       "A Solana vault that replicates Brazilian FIDC tranche structure on-chain with immutable waterfall logic enforced by bytecode.",
     link: "https://strata.zanvexis.com/",
     image: "/images/strata.png",
+    width: 1129,
+    height: 730,
   },
   {
     name: "SmartFlow",
@@ -56,6 +59,8 @@ const projects = [
       "Automated smart money discovery for Solana with wallet scoring, performance analysis, and real-time alerts.",
     link: "https://smartflow-one.vercel.app/",
     image: "/images/smart.png",
+    width: 1888,
+    height: 922,
   },
   {
     name: "Solana Flash Loan",
@@ -63,6 +68,8 @@ const projects = [
       "Production-grade Solana flash loan bot for atomic arbitrage across MarginFi, Raydium, and Orca using Anchor.",
     link: "https://github.com/Vinisilva0010/bot-flash-loan.git",
     image: "/images/flash.png",
+    width: 1392,
+    height: 752,
   },
   {
     name: "InvoiceChain",
@@ -70,6 +77,8 @@ const projects = [
       "On-chain invoice system for freelancers with USDC payments confirmed on Solana.",
     link: "https://invoicechain-chi.vercel.app/",
     image: "/images/invoice.png",
+    width: 1877,
+    height: 959,
   },
 ];
 
@@ -170,9 +179,12 @@ export default function ServicesPage() {
         className="border-[4px] border-text bg-base p-8 shadow-[8px_8px_0px_#000] flex flex-col"
       >
         <div className="mb-6 border-[4px] border-text bg-support overflow-hidden shadow-[6px_6px_0px_#000]">
-          <img
+          <Image
             src={project.image}
             alt={`${project.name} project preview`}
+            width={project.width}
+            height={project.height}
+            sizes="(max-width: 768px) 100vw, 600px"
             className="w-full h-56 object-cover"
           />
         </div>

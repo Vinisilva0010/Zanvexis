@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 // Gerador de strings hexadecimais falsas
 const generateHexWall = () => {
@@ -72,9 +73,12 @@ export default function SystemReveal() {
           }}
         >
           <div className="relative z-10 aspect-square h-[60vh] md:h-[80vh] flex flex-col items-center justify-center">
-            <img 
-              src="/images/z.png" 
-              alt="Zanvexis 3D Signal" 
+            <Image
+              src="/images/z.png"
+              alt="Zanvexis Z logo mark"
+              width={677}
+              height={369}
+              sizes="(max-width: 768px) 60vh, 80vh"
               className="w-full h-full object-contain drop-shadow-[0_0_20px_var(--color-shock)]"
             />
           </div>
