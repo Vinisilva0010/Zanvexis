@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // AVIF first (smallest), WebP fallback. Source images in /public are 1-9 MB.
+    formats: ['image/avif', 'image/webp'],
+    // Optimized variants of static /public images rarely change; cache them for 31 days.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: 'https',

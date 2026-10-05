@@ -22,7 +22,9 @@ export default function SystemReveal() {
     // Correção: Gera a string aleatória apenas no navegador (Client-side)
     setHexData(generateHexWall());
 
-    const handleScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       if (!containerRef.current) return;
       const { top } = containerRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
@@ -36,9 +38,17 @@ export default function SystemReveal() {
       setRevealProgress(progress);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll(); 
-    return () => window.removeEventListener("scroll", handleScroll);
+    // Throttle to one state update per animation frame; passive so scrolling never waits on JS.
+    const handleScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (

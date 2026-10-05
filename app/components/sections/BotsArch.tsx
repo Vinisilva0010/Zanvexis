@@ -48,7 +48,9 @@ export default function BotsArch() {
 
   // Lógica de Scrolljacking Horizontal para Mobile
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       if (!scrollContainerRef.current || !trackRef.current) return;
       
       const container = scrollContainerRef.current;
@@ -70,8 +72,16 @@ export default function BotsArch() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    // At most one layout read/write per animation frame; passive so scrolling never waits on JS.
+    const handleScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
