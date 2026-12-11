@@ -96,6 +96,13 @@ export default function Footer() {
           </Link>
 
           <Link
+            href="/web-services"
+            className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
+          >
+            Web services
+          </Link>
+
+          <Link
             href="/blog"
             className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
           >
