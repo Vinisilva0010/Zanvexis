@@ -129,7 +129,7 @@ export default function BotsArch() {
           </span>
           <h2 className="font-title text-[clamp(2.5rem,8vw,6rem)] leading-[0.85] tracking-tight uppercase text-text m-0">
             AUTONOMOUS <br />
-            <span className="text-transparent" style={{ WebkitTextStroke: '2px var(--color-support)' }}>
+            <span className="text-[#0e0d0d]" style={{ WebkitTextStroke: '2px var(--color-support)' }}>
               high-frequency bots
             </span>
           </h2>

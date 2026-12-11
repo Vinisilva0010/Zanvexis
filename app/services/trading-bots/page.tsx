@@ -29,9 +29,9 @@ const tradingBotsData: ServicePageProps = {
     "We engineer institutional-grade algorithmic trading systems, low-latency execution engines, atomic MEV arbitrage pipelines, and automated market making (AMM) bots in Rust and C++. Our architectures leverage private RPC routing, Jito bundle submission on Solana, and deterministic risk management to achieve sub-millisecond execution with zero toxic slippage.",
   heroImage: "/service/im10.png",
   heroMetrics: [
-    { value: "<1ms", label: "Tick-to-Trade Latency" },
-    { value: "99.99%", label: "Execution Engine Uptime" },
-    { value: "0", label: "Toxic Sandwich Losses" },
+    { value: "Rust", label: "Tokio Execution Engines" },
+    { value: "Jito", label: "Bundle Routing" },
+    { value: "24/7", label: "Telemetry & Kill-Switches" },
   ],
   capabilities: [
     {
@@ -159,46 +159,6 @@ const tradingBotsData: ServicePageProps = {
     { category: "Routing & MEV", technologies: ["Jito Block Engine", "Yellowstone Geyser", "Flashbots", "gRPC"] },
     { category: "Data & Telemetry", technologies: ["ClickHouse", "Prometheus", "Grafana", "Redis"] },
     { category: "Libraries", technologies: ["Tokio", "Raydium SDK", "Ethers-rs", "Solana SDK"] },
-  ],
-  caseStudies: [
-    {
-      title: "Sub-Millisecond Solana Arbitrage Engine with Jito Routing",
-      description:
-        "Architected a custom Rust trading engine connected to dedicated Geyser validator feeds. Achieved an average tick-to-trade latency of 780 microseconds, capturing over $1.4M in atomic arbitrage volume in its first 60 days with 0 failed transaction penalty costs.",
-      image: "/service/p1.png",
-      metric1Value: "780µs",
-      metric1Label: "Tick-to-Trade Latency",
-      metric2Value: "$1.4M+",
-      metric2Label: "Arbitrage Volume Captured",
-    },
-    {
-      title: "Automated CLMM Market Maker with Inventory Skew",
-      description:
-        "Engineered an automated concentrated liquidity market making bot for a major token pair. Maintained continuous tight-spread depth through automated tick rebalancing, increasing LP fee yields by 31.4% while eliminating adverse selection losses.",
-      image: "/service/p2.png",
-      metric1Value: "31.4%",
-      metric1Label: "Fee Yield Increase",
-      metric2Value: "99.98%",
-      metric2Label: "Active In-Range Uptime",
-    },
-  ],
-  testimonials: [
-    {
-      quote:
-        "Zanvexis engineered our high-frequency execution stack in Rust from the ground up. Their deep understanding of Solana's Sealevel runtime and Jito bundle mechanics gave us an unbeatable latency advantage.",
-      author: "Dominic Thorne",
-      role: "Managing Partner",
-      company: "Axiom Quantitative Capital",
-      image: "/service/p3.png",
-    },
-    {
-      quote:
-        "The zero-allocation architecture and fail-safe risk parameters they built into our market making bots kept our vaults fully solvent and profitable even during peak market turbulence.",
-      author: "Sergei Rostov",
-      role: "Head of Algorithmic Trading",
-      company: "Hyperion Liquidity Desk",
-      image: "/service/p4.png",
-    },
   ],
   faq: [
     {

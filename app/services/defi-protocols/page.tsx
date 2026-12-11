@@ -29,9 +29,9 @@ const defiProtocolsData: ServicePageProps = {
     "We architect, mathematically model, and deploy mission-critical decentralized finance protocols. From high-throughput AMMs and lending markets to programmable escrow networks and DePIN token economies, our architectures ensure mathematical determinism, flash loan resilience, and sub-second transaction settlement.",
   heroImage: "/service/im4.png",
   heroMetrics: [
-    { value: "$100M+", label: "Modeled Protocol Volume" },
-    { value: "<400ms", label: "Settlement Finality" },
-    { value: "0", label: "Invariant Breakages" },
+    { value: "Solana", label: "Anchor Programs" },
+    { value: "Rust", label: "Invariant Math" },
+    { value: "4–8 wks", label: "Typical Engagement" },
   ],
   capabilities: [
     {
@@ -159,46 +159,6 @@ const defiProtocolsData: ServicePageProps = {
     { category: "Oracles", technologies: ["Pyth Network", "Chainlink", "Switchboard"] },
     { category: "Data & Indexing", technologies: ["Helius", "Birdeye", "The Graph", "SubQuery"] },
     { category: "Networks", technologies: ["Solana", "Ethereum", "Arbitrum", "Base"] },
-  ],
-  caseStudies: [
-    {
-      title: "Solana Concentrated Liquidity AMM Engine",
-      description:
-        "Designed and implemented a high-frequency concentrated liquidity market maker on Solana Anchor. Built custom math libraries in Rust, achieving sub-millisecond execution and reducing gas consumption per swap by 42%.",
-      image: "/service/p1.png",
-      metric1Value: "$48M+",
-      metric1Label: "24h Volume",
-      metric2Value: "42%",
-      metric2Label: "Compute Unit Reduction",
-    },
-    {
-      title: "Autonomous DePIN Telemetry & Escrow Network",
-      description:
-        "Architected a decentralized physical network incentive protocol. Connected 3,000+ smart water and energy meters to a Solana smart contract pipeline, distributing automated micro-rewards for cryptographically verified consumption reductions.",
-      image: "/service/p2.png",
-      metric1Value: "3,000+",
-      metric1Label: "Verified Hardware Nodes",
-      metric2Value: "100%",
-      metric2Label: "Automated Settlements",
-    },
-  ],
-  testimonials: [
-    {
-      quote:
-        "Zanvexis developed our protocol's core invariant math and Anchor smart contracts from scratch. The precision of their Rust implementation ensured zero execution failures during high-volatility launches.",
-      author: "Julian Thorne",
-      role: "Founder & Lead Architect",
-      company: "Aura Finance Protocol",
-      image: "/service/p3.png",
-    },
-    {
-      quote:
-        "Their integration of low-latency Pyth oracles and automated circuit breakers protected our lending markets from two consecutive price desync events without a dollar of bad debt.",
-      author: "Mateo Rossi",
-      role: "Head of Risk Modeling",
-      company: "Kinetix Capital",
-      image: "/service/p4.png",
-    },
   ],
   faq: [
     {

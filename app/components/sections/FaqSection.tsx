@@ -62,9 +62,9 @@ export default function FaqSection() {
           <span className="font-mono text-shock text-sm uppercase tracking-widest mb-4">
             [ QUERY SYSTEM ]
           </span>
-          <h2 className="font-title text-[clamp(3rem,6vw,5rem)] leading-[0.85] tracking-tight uppercase text-text m-0 sticky top-32">
+          <h2 className="font-title text-[clamp(3rem,6vw,5rem)] leading-[0.85] tracking-tight uppercase text-text m-0 md:sticky md:top-32">
             INTELLIGENCE <br />
-            <span className="text-transparent" style={{ WebkitTextStroke: '2px var(--color-support)' }}>
+            <span className="text-[#0e0d0d]" style={{ WebkitTextStroke: '2px var(--color-support)' }}>
               BASE
             </span>
           </h2>

@@ -4,9 +4,27 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-// Seus 5 projetos reais estruturados
+// Live projects: Veymark and Agent Orchestrator first, then the deployed assets
 const PROJECTS = [
 
+  {
+    id: "10",
+    name: "Veymark",
+    desc: "Physical car parts verified by tapping your phone: an NFC chip on the part plus a passport on Solana. Three independent proofs, a 'could not verify' state instead of false accusations, and a live demo running on devnet.",
+    link: "https://www.veymark.xyz/",
+    image: "/images/veymark.png",
+    width: 448,
+    height: 557,
+  },
+  {
+    id: "11",
+    name: "Agent Orchestrator",
+    desc: "Self-hosted Rust workspace for human-supervised AI agents: provider keys isolated in a gateway vault, spending limits reserved before each model call, human approval for irreversible tools, and a hash-chained audit log.",
+    link: "https://github.com/Vinisilva0010/Agent-orchestration.",
+    image: "/images/agent-orchestrator.png",
+    width: 1200,
+    height: 600,
+  },
   {
     id: "06",
     name: "Industrial Energy Telemetry & Edge Acquisition Platform",
@@ -85,7 +103,7 @@ const PROJECTS = [
   {
     id: "05",
     name: "Kamino Finance",
-    desc: "Instead of relying on frontend SDKs for core logic, we embedded the integration at the program level to ensure trustless execution and true onchain risk management.",
+    desc: "A Solana vault that deposits USDC into Kamino Lending and puts the yield to work on prediction markets. The Anchor program talks to Kamino's lending program directly, splitting deposits 80/20 between the lending reserve and a prediction PDA.",
     link: "https://kamino-predict.vercel.app/",
     image: "/images/kamino.png",
     width: 1435,
@@ -131,7 +149,7 @@ export default function ProjectsTerminal() {
       <div className="relative max-w-[1400px] mx-auto px-4 md:px-12 mt-12 md:mt-24 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
         
         {/* LADO ESQUERDO: O MONITOR FÍSICO */}
-        <div className="w-full lg:w-3/5 flex flex-col items-center">
+        <div className="w-full lg:w-3/5 flex flex-col items-center lg:sticky lg:top-24 lg:self-start">
           {/* A Tela do Monitor */}
           <div className="relative w-full aspect-video border-[6px] border-support bg-identity shadow-hard p-2 md:p-4 transition-all duration-300">
             

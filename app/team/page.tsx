@@ -11,15 +11,25 @@ export const metadata: Metadata = {
     description:
       "Meet the Zanvexis engineering team: systems engineers and protocol builders specialized in Rust, Solana, Go backends, and low-latency infrastructure.",
     path: "/team",
-    // Placeholder team data (missing surname, photo, profile page): re-enable indexing once filled in.
+    // Andre's surname, photo and profile page are still missing: re-enable indexing once filled in.
     noIndex: true,
   }),
 };
 
+interface TeamMember {
+  name: string;
+  role: string;
+  location: string;
+  photo?: string;
+  profileUrl?: string;
+  focus: string[];
+  bio: string;
+}
+
 export default function TeamPage() {
-  const teamMembers = [
+  const teamMembers: TeamMember[] = [
     {
-      name: "Vinicius Pontual",
+      name: "Vinicius Silva Pontual",
       role: "Founder & Lead Systems Architect",
       location: "São Paulo, Brazil // Remote & Global",
       photo: "/profile.png", // Path to your photo
@@ -28,11 +38,11 @@ export default function TeamPage() {
       bio: "Computer Science graduate and Systems Engineer specialized in low-latency infrastructure, high-frequency execution engines, and DeFi smart contract architectures. Leads technical direction, protocol modeling, and zero-trust engineering across all Zanvexis deployments.",
     },
     {
-      name: "André [Last Name]",
+      name: "André",
       role: "Software Engineer & Systems Specialist",
       location: "Brazil // Remote & Global",
-      photo: "/profile-andre.png", // Path to Andre's photo (e.g. /public/profile-andre.png)
-      profileUrl: "/profile-andre",
+      // No photo or profile page yet: the card renders an initial block
+      // and no profile button until his details are added.
       focus: ["Full-Stack Architecture", "Systems Engineering", "Backend Infrastructure", "API & Integration Pipelines"],
       bio: "Software engineer specializing in high-throughput backend services, system integration, and distributed application development. Collaborates across core platform modules, security hardening, and operational execution.",
     },
@@ -142,13 +152,19 @@ export default function TeamPage() {
               <div>
                 {/* QUADRADO DA FOTO */}
                 <div className="relative mb-8 h-48 w-48 overflow-hidden rounded-2xl border-4 border-[#9286fa] bg-[#1a1a1a] shadow-[6px_6px_0px_#000000] sm:h-56 sm:w-56">
-                  <Image
-                    src={member.photo}
-                    alt={member.name}
-                    fill
-                    sizes="(max-width: 768px) 192px, 224px"
-                    className="object-cover"
-                  />
+                  {member.photo ? (
+                    <Image
+                      src={member.photo}
+                      alt={member.name}
+                      fill
+                      sizes="(max-width: 768px) 192px, 224px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <span className="flex h-full w-full items-center justify-center font-title text-7xl font-black text-[#9286fa]">
+                      {member.name.charAt(0)}
+                    </span>
+                  )}
                 </div>
 
                 {/* IDENTIFICAÇÃO */}
@@ -188,16 +204,18 @@ export default function TeamPage() {
                 </div>
               </div>
 
-              {/* BOTÃO PARA VER PERFIL COMPLETO */}
-              <div className="mt-10 pt-4">
-                <Link
-                  href={member.profileUrl}
-                  className="flex w-full items-center justify-between border-2 border-black bg-[#9286fa] px-6 py-4 font-mono text-sm font-black uppercase text-black shadow-[4px_4px_0px_#000000] transition-all hover:-translate-y-1 hover:bg-white"
-                >
-                  <span>View Full Profile</span>
-                  <span className="text-base font-bold">→</span>
-                </Link>
-              </div>
+              {/* BOTÃO PARA VER PERFIL COMPLETO (só quando a página existe) */}
+              {member.profileUrl && (
+                <div className="mt-10 pt-4">
+                  <Link
+                    href={member.profileUrl}
+                    className="flex w-full items-center justify-between border-2 border-black bg-[#9286fa] px-6 py-4 font-mono text-sm font-black uppercase text-black shadow-[4px_4px_0px_#000000] transition-all hover:-translate-y-1 hover:bg-white"
+                  >
+                    <span>View Full Profile</span>
+                    <span className="text-base font-bold">→</span>
+                  </Link>
+                </div>
+              )}
             </section>
           ))}
         </div>
