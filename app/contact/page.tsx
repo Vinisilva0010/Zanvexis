@@ -41,7 +41,7 @@ export default function ContactTerminal() {
             <div className="border-l-[4px] border-shock pl-6 flex flex-col gap-6">
               <div>
                 <span className="font-mono text-[10px] text-support uppercase block mb-1">DIRECT MAIL</span>
-                <span className="font-mono text-lg text-text font-bold">CONTACT@ZANVEXIS.COM</span>
+                <span className="font-mono text-lg text-text font-bold">ZANVEXISTECH@GMAIL.COM</span>
               </div>
               <div>
                 <span className="font-mono text-[10px] text-support uppercase block mb-1">RESPONSE TIME (SLA)</span>

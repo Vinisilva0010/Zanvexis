@@ -29,9 +29,9 @@ const enterpriseBlockchainData: ServicePageProps = {
     "We engineer production-grade distributed ledger architectures, decentralized identity registries, verifiable credential ecosystems, and digital product passports. We bridge physical assets, industrial machines, and corporate software into tamper-proof, auditable multi-organization networks.",
   heroImage: "/service/im22.png",
   heroMetrics: [
-    { value: "100%", label: "Verifiable Chain of Custody" },
-    { value: "<1s", label: "Consortium Consensus Finality" },
-    { value: "0", label: "Single Points of Failure" },
+    { value: "DIDs & VCs", label: "W3C Identity Layer" },
+    { value: "IoT", label: "Telemetry Anchoring" },
+    { value: "Rust + Go", label: "Backends & Ledgers" },
   ],
   capabilities: [
     {
@@ -159,46 +159,6 @@ const enterpriseBlockchainData: ServicePageProps = {
     { category: "Identity & ZK", technologies: ["W3C DIDs", "Verifiable Credentials", "Circom", "SnarkJS"] },
     { category: "Languages", technologies: ["Rust", "Go", "TypeScript", "Solidity"] },
     { category: "Integration", technologies: ["MQTT", "gRPC", "PostgreSQL", "Kafka"] },
-  ],
-  caseStudies: [
-    {
-      title: "Industrial E-Waste Digital Passport Ecosystem",
-      description:
-        "Architected an end-to-end digital product passport network connecting smart bins, optical sorting sensors, and recycling facilities. Recorded over 80,000 verified recycling events with complete chain-of-custody proofs on-chain.",
-      image: "/service/p1.png",
-      metric1Value: "80,000+",
-      metric1Label: "Verified Assets",
-      metric2Value: "100%",
-      metric2Label: "Audit Compliance",
-    },
-    {
-      title: "Multi-Enterprise Utility Telemetry Anchoring",
-      description:
-        "Implemented a cryptographic validation layer for a consortium of industrial parks. Ingested continuous BACnet/IP and Modbus energy telemetry, anchoring cryptographic proof roots to resolve multi-tenant energy billing disputes.",
-      image: "/service/p2.png",
-      metric1Value: "0",
-      metric1Label: "Billing Disputes",
-      metric2Value: "<500ms",
-      metric2Label: "Proof Generation",
-    },
-  ],
-  testimonials: [
-    {
-      quote:
-        "Zanvexis built a decentralized identity and product passport architecture that seamlessly integrated with our existing industrial hardware. The cryptographic proof layer completely solved our partner verification bottlenecks.",
-      author: "Henrik Lindqvist",
-      role: "Chief Digital Officer",
-      company: "Nordic Industrial Logistics",
-      image: "/service/p3.png",
-    },
-    {
-      quote:
-        "Their approach of anchoring high-frequency telemetry roots on-chain while keeping raw data off-chain gave us enterprise-grade auditability without prohibitive network fees.",
-      author: "Beatriz Mendoza",
-      role: "Head of ESG Technology",
-      company: "TerraCycle Solutions",
-      image: "/service/p4.png",
-    },
   ],
   faq: [
     {

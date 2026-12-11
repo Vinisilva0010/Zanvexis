@@ -204,7 +204,7 @@ export default function HeroSection() {
 
 
       {/* Streams de dados semanticos */}
-      <div className="absolute inset-0 z-0 pointer-events-none flex flex-col justify-between py-12 opacity-15 font-mono text-[8px] md:text-[10px] text-support">
+      <div className="absolute inset-0 z-0 pointer-events-none flex flex-col justify-between py-12 opacity-25 font-mono text-[8px] md:text-[10px] text-support">
         <div className="w-full overflow-hidden absolute top-[8%]">
           <div className="animate-marquee-left">
             {Array(3).fill(LOG_DATA_1).join("")}
@@ -315,6 +315,15 @@ export default function HeroSection() {
           </h1>
         </div>
 
+
+        {/* Tagline: what Zanvexis does, shown once the title decodes */}
+        <p
+          className={`relative z-20 mt-6 max-w-3xl px-4 text-center font-mono text-sm md:text-base font-bold uppercase tracking-widest text-[#f7f3f1] transition-opacity duration-1000 ${
+            isDecoded ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          Crypto security, trading bots &amp; AI automation
+        </p>
 
         {/* Rotulo tecnico */}
         <div

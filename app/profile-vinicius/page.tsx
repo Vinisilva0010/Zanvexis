@@ -21,23 +21,23 @@ export default function ProfilePage() {
   const socialLinks = [
     {
       name: "GitHub",
-      url: "https://github.com/", // Add your link here
-      label: "github.com/vns-pontual",
+      url: "https://github.com/Vinisilva0010",
+      label: "github.com/Vinisilva0010",
     },
     {
       name: "LinkedIn",
-      url: "https://linkedin.com/in/", // Add your link here
-      label: "linkedin.com/in/vinicius-pontual",
+      url: "https://www.linkedin.com/in/vinicius-pontual-dev",
+      label: "linkedin.com/in/vinicius-pontual-dev",
     },
     {
       name: "Discord",
-      url: "https://discord.com/", // Add your link here
-      label: "@vns.pontual",
+      url: "https://discord.com/users/vini0010",
+      label: "@vini0010",
     },
     {
       name: "Email",
-      url: "mailto:vns.pontual77@gmail.com",
-      label: "vns.pontual77@gmail.com",
+      url: "mailto:zanvexistech@gmail.com",
+      label: "zanvexistech@gmail.com",
     },
   ];
 
@@ -60,6 +60,11 @@ export default function ProfilePage() {
       category: "Testing & Security",
       skills:
         "Test-Driven Development (TDD), Smart Contract Auditing, Cryptographic Verification, Secure Application Design",
+    },
+    {
+      category: "AI Agents & Orchestration",
+      skills:
+        "Multi-Agent Orchestration, MCP, LLM Evaluation, Guardrails, Human-in-the-Loop, Tool Calling",
     },
   ];
 
@@ -106,7 +111,25 @@ export default function ProfilePage() {
       description:
         "Built a real-time smart money tracker for the Solana ecosystem, ingesting and parsing complex transactional data streams via Helius RPC and Birdeye APIs. Optimized data filtering algorithms in Python to extract wallet movement signals with minimal processing delay.",
       technologies: "Python · Helius RPC · Birdeye API · WebSockets",
-      link: "https://smartflow-one.vercel.app/", // Add link here
+      link: "https://smartflow-one.vercel.app/",
+    },
+    {
+      title: "Veymark",
+      role: "Co-founder",
+      badge: "RWA & Physical Trust",
+      description:
+        "Physical car parts verified by tapping a phone: an NFC chip on the part plus a passport on Solana. Three independent proofs, a 'could not verify' state instead of false accusations, and a live demo running on devnet.",
+      technologies: "Solana · NFC · Compressed NFTs · Rust",
+      link: "https://www.veymark.xyz/",
+    },
+    {
+      title: "Agent Orchestrator",
+      role: "Core Developer",
+      badge: "Agentic AI & Guardrails",
+      description:
+        "Self-hosted Rust workspace for human-supervised AI agents: provider keys isolated in a gateway vault, spending limits reserved before each model call, human approval for irreversible tools, and a hash-chained audit log. 20,152 lines, 135 tests.",
+      technologies: "Rust · PostgreSQL · MCP · LLM Evaluation",
+      link: "https://github.com/Vinisilva0010/Agent-orchestration.",
     },
   ];
 
@@ -218,7 +241,7 @@ export default function ProfilePage() {
                   textShadow: "4px 4px 0px #000000",
                 }}
               >
-                Vinicius Pontual
+                Vinicius Silva Pontual
               </h1>
               <p className="mt-3 font-mono text-lg font-black uppercase text-white sm:text-xl">
                 Rust, Solana & Go Backend Specialist

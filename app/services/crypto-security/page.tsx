@@ -19,9 +19,9 @@ const cryptoSecurityData: ServicePageProps = {
     "Comprehensive smart contract auditing, zero-trust protocol architecture, and full-stack Web3 security. We secure high-throughput decentralized protocols, state machines, and off-chain infrastructure against flash loan exploits, reentrancy, cryptographic vulnerabilities, and key management failures across Solana and EVM environments.",
   heroImage: "/service/im1.png",
   heroMetrics: [
-    { value: "10+", label: "Audits Completed" },
-    { value: "100%", label: "Zero Exploits" },
-    { value: "24/7", label: "Monitoring" },
+    { value: "Rust", label: "Anchor & Solidity Audits" },
+    { value: "Solana + EVM", label: "Chains Covered" },
+    { value: "1–3 wks", label: "Typical Audit" },
   ],
   capabilities: [
     {
@@ -157,34 +157,6 @@ const cryptoSecurityData: ServicePageProps = {
     {
       category: "Security Tools",
       technologies: ["Slither", "Mythril", "Manticore", "Helius", "Birdeye"],
-    },
-  ],
-  caseStudies: [
-    {
-      title: "DeFi Protocol Audit - $50M TVL",
-      description:
-        "Complete security audit of a Solana-based lending protocol, identifying 12 critical vulnerabilities including reentrancy and oracle manipulation vectors.",
-    },
-    {
-      title: "HFT Bot Security - MEV Protection",
-      description:
-        "Hardened arbitrage trading bot infrastructure against front-running and sandwich attacks, achieving 99.9% exploit prevention rate.",
-    },
-  ],
-  testimonials: [
-    {
-      quote:
-        "Zanvexis identified critical vulnerabilities in our protocol that other auditors missed. Their deep understanding of Solana and Anchor is unmatched.",
-      author: "Carlos Silva",
-      role: "CTO",
-      company: "DeFi Protocol XYZ",
-    },
-    {
-      quote:
-        "The continuous monitoring service caught an anomaly within hours of deployment. Their response time saved us from a potential exploit.",
-      author: "Ana Rodriguez",
-      role: "Head of Security",
-      company: "Trading Firm ABC",
     },
   ],
   faq: [
