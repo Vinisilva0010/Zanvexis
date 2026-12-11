@@ -8,16 +8,12 @@ import { siteGraph } from "@/lib/jsonld";
 import JsonLd from "./components/JsonLd";
 
 
-// NOTE: these font variables are not applied anywhere yet (<body className="..."> below),
-// so font-title / font-mono / font-body currently fall back to the browser default font.
-// Preloading is disabled so pages stop downloading ~3 unused font files at high priority.
-// To actually use the fonts, set the body className to
-// `${inter.variable} ${firaCode.variable} ${anton.variable}` and remove `preload: false`.
+// Fonts are applied on <body> below, so font-title / font-mono / font-body
+// render with Anton, Fira Code and Inter.
 const inter = Inter({ 
   subsets: ["latin"],
   variable: "--font-inter",
   weight: ["400", "500", "600", "700"],
-  preload: false,
 });
 
 
@@ -25,7 +21,6 @@ const firaCode = Fira_Code({
   subsets: ["latin"],
   variable: "--font-fira-code",
   weight: ["400", "500", "700"],
-  preload: false,
 });
 
 
@@ -33,7 +28,6 @@ const anton = Anton({
   subsets: ["latin"],
   variable: "--font-anton",
   weight: ["400"],
-  preload: false,
 });
 
 
@@ -76,7 +70,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="...">
+      <body className={`${inter.variable} ${firaCode.variable} ${anton.variable}`}>
         <JsonLd data={siteGraph()} />
         <Header />
         {children}
