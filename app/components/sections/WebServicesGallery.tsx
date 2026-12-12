@@ -43,6 +43,28 @@ const ITEMS: WebItem[] = [
     category: "websites",
     external: true,
   },
+  {
+    id: "03",
+    name: "Scheduling for clinics",
+    desc: "The scheduling and finance system, set up for a clinic: appointments and a real-time ledger, so bookings and billing stay in one place.",
+    image: "/images/web-services-clinic.png",
+    width: 1920,
+    height: 1280,
+    link: "/contact",
+    linkLabel: "Start a project →",
+    category: "apps",
+  },
+  {
+    id: "04",
+    name: "Scheduling for shops",
+    desc: "The scheduling and finance system, set up for a shop: bookings, sales and a ledger that updates in real time.",
+    image: "/images/web-services-shop.png",
+    width: 1920,
+    height: 1280,
+    link: "/contact",
+    linkLabel: "Start a project →",
+    category: "apps",
+  },
 ];
 
 const FILTERS = [
@@ -77,11 +99,10 @@ export default function WebServicesGallery() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {visible.map((item, idx) => (
+        {visible.map((item) => (
           <article
             key={item.id}
-            className="animate-reveal-both group bg-white rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.18)] flex flex-col"
-            style={{ animationDelay: `${idx * 100}ms` }}
+            className="group bg-white rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.18)] flex flex-col"
           >
             <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#f3e8f0]">
               <Image
@@ -117,10 +138,7 @@ export default function WebServicesGallery() {
         ))}
 
         {/* CTA card, always visible */}
-        <article
-          className="animate-reveal-both group bg-[#0e0d0d] rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.18)] flex flex-col p-6"
-          style={{ animationDelay: `${visible.length * 100}ms` }}
-        >
+        <article className="group bg-[#0e0d0d] rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.18)] flex flex-col p-6">
           <span className="font-mono text-xs text-shock uppercase tracking-widest">
             [ Your project ]
           </span>
