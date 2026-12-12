@@ -41,15 +41,15 @@ export default function HowItWorks() {
           {steps.map((step) => (
             <article
               key={step.id}
-              className="flex flex-col gap-4 border-[4px] border-support bg-identity/40 p-8 shadow-hard"
+              className="group flex flex-col gap-4 bg-white rounded-[24px] p-8 shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.18)]"
             >
               <span className="font-mono text-shock text-sm font-bold">
                 [ STEP {step.id} ]
               </span>
-              <h3 className="font-title text-3xl uppercase text-text m-0 leading-tight">
+              <h3 className="font-title text-3xl uppercase text-[#0e0d0d] m-0 leading-tight">
                 {step.title}
               </h3>
-              <p className="font-body text-support text-base leading-relaxed m-0">
+              <p className="font-body text-[#625b68] text-base leading-relaxed m-0">
                 {step.desc}
               </p>
             </article>
