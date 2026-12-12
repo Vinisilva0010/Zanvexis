@@ -25,6 +25,7 @@ export default function Header() {
 
   const marketplaceLinks = [
     { name: "all services", href: "/services" },
+    { name: "web services", href: "/web-services" },
     { name: "agentic ai", href: "/services/agentic-ai" },
     { name: "backend security", href: "/services/backend-security" },
     { name: "crypto security", href: "/services/crypto-security" },

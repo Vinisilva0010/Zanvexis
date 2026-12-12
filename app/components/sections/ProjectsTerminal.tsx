@@ -1,12 +1,8 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
 // Live projects: Veymark and Agent Orchestrator first, then the deployed assets
 const PROJECTS = [
-
   {
     id: "10",
     name: "Veymark",
@@ -79,8 +75,7 @@ const PROJECTS = [
     width: 1392,
     height: 752,
   },
-
-    {
+  {
     id: "09",
     name: "Circular Economy, Smart Waste Bins & E-Waste Traceability",
     desc: "Enterprise circular economy and reverse logistics platform integrating intelligent waste receptacles, optical computer vision sorting, digital product passports (DPPs), decentralized identity (DIDs), and blockchain chain of custody.",
@@ -89,8 +84,6 @@ const PROJECTS = [
     width: 2752,
     height: 1536,
   },
-
-
   {
     id: "04",
     name: "InvoiceChain",
@@ -109,36 +102,16 @@ const PROJECTS = [
     width: 1435,
     height: 875,
   },
-  
 ];
 
 export default function ProjectsTerminal() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
-
-  // Detecta se é mobile para ativar o autoplay
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  // Lógica do Autoplay para Celular
-  useEffect(() => {
-    if (!isMobile) return;
-    
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % PROJECTS.length);
-    }, 3000); // Roda a cada 3 segundos
-
-    return () => clearInterval(interval);
-  }, [isMobile]);
-
   return (
-    <section className="relative w-full bg-base py-24 border-b-[4px] md:border-b-[8px] border-support overflow-hidden z-20">
-      
-      {/* TÍTULO EM MOVIMENTO CONTÍNUO (Esteira Brutalista) */}
+    <section className="relative w-full bg-[#f9d3ea] py-24 border-b-[4px] md:border-b-[8px] border-support overflow-hidden z-20">
+      {/* Soft blobs, Gemini Labs style */}
+      <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-[#f7a8d8] opacity-60 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 -right-40 w-[560px] h-[560px] rounded-full bg-[#f9b8e0] opacity-50 blur-3xl pointer-events-none" />
+
+      {/* Moving title */}
       <div className="absolute top-10 left-0 w-full overflow-hidden opacity-10 pointer-events-none select-none">
         <div className="animate-marquee-title font-title text-[15vw] leading-none text-transparent whitespace-nowrap" style={{ WebkitTextStroke: '2px var(--color-support)' }}>
           <span>DEPLOYED_ASSETS // PRODUCTION_ENV // DEPLOYED_ASSETS // PRODUCTION_ENV // </span>
@@ -146,96 +119,56 @@ export default function ProjectsTerminal() {
         </div>
       </div>
 
-      <div className="relative max-w-[1400px] mx-auto px-4 md:px-12 mt-12 md:mt-24 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
-        
-        {/* LADO ESQUERDO: O MONITOR FÍSICO */}
-        <div className="w-full lg:w-3/5 flex flex-col items-center lg:sticky lg:top-24 lg:self-start">
-          {/* A Tela do Monitor */}
-          <div className="relative w-full aspect-video border-[6px] border-support bg-identity shadow-hard p-2 md:p-4 transition-all duration-300">
-            
-            {/* Ruído da tela do monitor */}
-            <div className="absolute inset-0 z-10 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(var(--color-support) 1px, transparent 1px)', backgroundSize: '4px 4px' }}></div>
-            
-            <div className="relative w-full h-full bg-base border-2 border-support overflow-hidden">
-              {PROJECTS.map((proj, idx) => (
-                <div 
-                  key={proj.id}
-                  className={`absolute inset-0 bg-base transition-opacity duration-500 ease-in-out ${activeIndex === idx ? "opacity-100" : "opacity-0"}`}
-                >
-                  <Image
-                    src={proj.image}
-                    alt={`${proj.name} project screenshot`}
-                    width={proj.width}
-                    height={proj.height}
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-
-            {/* LED de Status do Monitor */}
-            <div className="absolute bottom-1 right-4 w-2 h-2 bg-shock animate-pulse"></div>
-          </div>
-          
-          {/* A Base do Monitor */}
-          <div className="w-1/3 h-8 border-x-[6px] border-support bg-identity"></div>
-          <div className="w-1/2 h-4 border-[6px] border-support bg-base shadow-hard"></div>
+      <div className="relative max-w-[1400px] mx-auto px-4 md:px-12">
+        <div className="mb-10">
+          <span className="font-mono text-shock text-sm uppercase tracking-widest block mb-2">
+            [ DIRECTORY ]
+          </span>
+          <h2 className="font-title text-5xl uppercase text-[#0e0d0d] m-0">
+            Live Assets
+          </h2>
+          <p className="font-body text-[#625b68] text-lg leading-relaxed mt-4 max-w-2xl">
+            Projects and systems running live.
+          </p>
         </div>
 
-        {/* LADO DIREITO: LISTA DE PROJETOS TÁTICA */}
-        <div className="w-full lg:w-2/5 flex flex-col gap-4 z-10">
-          <div className="mb-6">
-            <span className="font-mono text-shock text-sm uppercase tracking-widest block mb-2">
-              [ DIRECTORY ]
-            </span>
-            <h2 className="font-title text-5xl uppercase text-text m-0">
-              Live Assets
-            </h2>
-          </div>
-
-          <div className="flex flex-col border-t-[4px] border-support pt-4">
-            {PROJECTS.map((proj, idx) => {
-              const isActive = activeIndex === idx;
-              return (
-                <div 
-                  key={proj.id}
-                  onMouseEnter={() => !isMobile && setActiveIndex(idx)}
-                  className={`group relative flex flex-col gap-2 p-4 border-b-2 border-support/30 transition-all duration-150 ${
-                    isActive ? "bg-identity border-l-[6px] border-l-shock" : "bg-transparent border-l-[6px] border-l-transparent hover:bg-identity/50"
-                  }`}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {PROJECTS.map((proj, idx) => (
+            <article
+              key={proj.id}
+              className="animate-reveal-both group bg-white rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.18)] flex flex-col"
+              style={{ animationDelay: `${(idx % 3) * 100}ms` }}
+            >
+              <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#f3e8f0]">
+                <Image
+                  src={proj.image}
+                  alt={`${proj.name} project screenshot`}
+                  width={proj.width}
+                  height={proj.height}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-col gap-3 p-6 flex-1">
+                <span className="font-mono text-xs text-shock uppercase tracking-widest">
+                  [ {proj.id} ]
+                </span>
+                <h3 className="font-title text-2xl uppercase text-[#0e0d0d] m-0 leading-tight">
+                  {proj.name}
+                </h3>
+                <p className="font-body text-[#625b68] text-sm leading-relaxed m-0 flex-1">
+                  {proj.desc}
+                </p>
+                <Link
+                  href={proj.link}
+                  className="font-mono text-sm text-[#0e0d0d] font-bold hover:text-shock transition-colors"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <span className={`font-mono text-xs ${isActive ? "text-shock" : "text-support"}`}>
-                        {proj.id}
-                      </span>
-                      <h3 className={`font-title text-2xl uppercase m-0 ${isActive ? "text-text" : "text-support"}`}>
-                        {proj.name}
-                      </h3>
-                    </div>
-                    {/* Link só aparece/fica clicável no item ativo */}
-                    <Link 
-                      href={proj.link} 
-                      className={`font-mono text-xs border border-support px-2 py-1 transition-all ${
-                        isActive ? "opacity-100 hover:bg-shock hover:text-base hover:border-shock" : "opacity-0 pointer-events-none"
-                      }`}
-                    >
-                      [ ACCESS ]
-                    </Link>
-                  </div>
-                  
-                  <div className={`overflow-hidden transition-all duration-300 ${isActive ? "max-h-[200px] opacity-100 mt-2" : "max-h-0 opacity-0"}`}>
-                    <p className="font-body text-support text-sm leading-relaxed">
-                      {proj.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                  Visit →
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
-
       </div>
     </section>
   );
