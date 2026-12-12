@@ -31,7 +31,7 @@ export default function BlogPreview() {
         </div>
       </div>
 
-      {/* CARROSSEL BRUTALISTA (CSS NATIVO) */}
+      {/* CARROSSEL (CSS NATIVO) */}
       <div className="max-w-7xl mx-auto">
         {posts.length === 0 ? (
           <p className="font-mono text-support text-sm uppercase pr-4 md:pr-12">[ NO LOGS FOUND IN DIRECTORY ]</p>
@@ -43,18 +43,18 @@ export default function BlogPreview() {
             {posts.map((post) => (
               <article 
                 key={post.slug}
-                className="w-[85vw] md:w-[400px] flex-shrink-0 snap-start border-[4px] border-text bg-base p-6 flex flex-col justify-between shadow-[6px_6px_0px_#000] relative group hover:-translate-y-1 transition-all"
+                className="w-[85vw] md:w-[400px] flex-shrink-0 snap-start bg-white rounded-[24px] p-6 flex flex-col justify-between shadow-[0_8px_30px_rgba(0,0,0,0.12)] relative group hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.18)] transition-all"
               >
                 <div>
                   {post.image && (
-                    <div className="w-full h-48 border-[4px] border-text bg-support mb-4 overflow-hidden relative">
+                    <div className="w-full h-48 rounded-[16px] bg-[#f3e8f0] mb-4 overflow-hidden relative">
                       <Image
                         src={post.image}
                         alt={`Cover image for ${post.title}`}
                         width={1168}
                         height={784}
                         sizes="(max-width: 768px) 85vw, 400px"
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
                   )}
@@ -63,19 +63,19 @@ export default function BlogPreview() {
                     // DEPLOYED: {post.date}
                   </span>
                   
-                  <h3 className="font-title text-xl md:text-2xl uppercase text-text mb-3 leading-tight font-black">
+                  <h3 className="font-title text-xl md:text-2xl uppercase text-[#0e0d0d] mb-3 leading-tight font-black">
                     <Link href={`/blog/${post.slug}`} className="hover:underline before:absolute before:inset-0">
                       {post.title}
                     </Link>
                   </h3>
                   
-                  <p className="font-body text-support text-sm mb-6 leading-relaxed">
+                  <p className="font-body text-[#625b68] text-sm mb-6 leading-relaxed">
                     {post.description}
                   </p>
                 </div>
 
-                <div className="font-mono text-xs font-bold text-text uppercase flex items-center justify-between w-full border-t-[2px] border-support/30 pt-4 group-hover:text-shock transition-colors relative z-10">
-                  <span>EXECUTE_READ</span>
+                <div className="font-mono text-xs font-bold text-[#0e0d0d] uppercase flex items-center justify-between w-full border-t-[2px] border-support/30 pt-4 group-hover:text-shock transition-colors relative z-10">
+                  <span>Read</span>
                   <span className="text-shock group-hover:translate-x-1 transition-transform">{"->"}</span>
                 </div>
               </article>
