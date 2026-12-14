@@ -1,0 +1,139 @@
+---
+title: "When rustls deprecated ring: moving a Rust service to post-quantum TLS"
+date: "2026-12-13"
+description: "rustls deprecated its ring provider. How we moved three Rust services to aws-lc-rs with post-quantum X25519MLKEM768 key exchange."
+image: "/images/60.png"
+---
+
+The pull request looked routine: Dependabot bumping a group of Rust crates by a patch or minor version. It failed in CI, and the reason was one line from Clippy:
+
+```text
+error: use of deprecated function `rustls::crypto::ring::default_provider`:
+no support for post-quantum algorithms
+```
+
+Our services treat warnings as errors (`cargo clippy -- -D warnings`), so a new deprecation in a dependency stops the build. That is on purpose. This post is about what that warning meant, the two ways to make it go away, and why we took the longer one.
+
+## What changed
+
+rustls does not do cryptography itself. It asks a *crypto provider* for ciphers, key exchange and signatures. For years there were two main providers: `ring` and `aws-lc-rs`. Our services (an API gateway that calls model providers, a web API, and an agent engine) all used `ring`, installed at startup:
+
+```rust
+// reqwest is built without a bundled crypto backend.
+let _ = rustls::crypto::ring::default_provider().install_default();
+```
+
+In a recent 0.23 release (our failing update moved rustls from 0.23.46 to 0.23.48), rustls marked the ring provider deprecated, because ring has no post-quantum algorithms. The aws-lc-rs provider supports the hybrid key exchange `X25519MLKEM768`: a classical X25519 exchange and an ML-KEM-768 exchange done together, so the connection stays safe as long as either one holds.
+
+Why it matters even for an ordinary HTTPS client: traffic recorded today could be decrypted later by someone with a large enough quantum computer ("harvest now, decrypt later"). For our gateway, that traffic includes prompts and model answers with company data. Key exchange is the part that protects against that, and it is the part ring cannot do.
+
+## The two options
+
+**Option 1: silence it.** Add `#[allow(deprecated)]` above the four calls. The build passes in two minutes, and the services keep negotiating classical key exchange only. It also leaves the project on a provider its own TLS library has stopped recommending, which means the next rustls release may make the move mandatory at a worse moment.
+
+**Option 2: move to aws-lc-rs.** Change the rustls features and the four calls. More to verify, but the services end up where the library is going, with post-quantum key exchange preferred.
+
+We took option 2, and checked three things before trusting it.
+
+## The change itself
+
+In the workspace `Cargo.toml`:
+
+```toml
+# before
+rustls = { version = "0.23.46", default-features = false,
+           features = ["ring", "std", "tls12"] }
+# after
+rustls = { version = "0.23.49", default-features = false,
+           features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12"] }
+```
+
+`prefer-post-quantum` puts `X25519MLKEM768` first in the list of key exchange groups the client offers. If a server does not support it, the handshake falls back to X25519, so nothing breaks against older servers.
+
+And in each service, one line:
+
+```rust
+let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+```
+
+## Check 1: does it build everywhere we deploy?
+
+aws-lc-rs wraps AWS-LC, which is C code. Older versions of its build needed CMake, and that is exactly the kind of thing that passes on a developer machine and fails in a slim Docker image. Current `aws-lc-sys` builds on Linux with the `cc` crate by default, so a C compiler is enough. We confirmed the build path in the crate's build script instead of assuming it, and our targets are only `x86_64` and `aarch64` Linux.
+
+## Check 2: do the licenses and advisories still pass?
+
+We run `cargo deny` in CI with an explicit license allow-list. A new C dependency is the classic way to bring in a license nobody approved. `cargo deny check` passed: advisories, bans, licenses and sources. If it had not, the right answer would have been a conscious decision about the license, not a quick edit to the allow-list.
+
+## Check 3: did anything else change?
+
+The database driver (sqlx) still uses its own ring-based TLS setting for PostgreSQL connections. That is a separate decision: the deprecation is inside sqlx's code, not ours, and the database runs on the same private network. We wrote that down in the pull request instead of mixing two changes into one.
+
+Then the usual: formatting, Clippy with warnings as errors, and the full test suite, including the tests that call fake model providers through the same HTTP client and the sandbox tests that run in CI.
+
+## What we took from it
+
+- **Treat deprecations in security libraries as information, not noise.** "No support for post-quantum algorithms" is the library telling you where it is going.
+- **Keep warnings as errors.** It turned a silent weakness into a red build on the day it appeared.
+- **Do the migration on purpose, in its own pull request.** We folded Dependabot's version bumps into the same change so there was one thing to review, and wrote down what we deliberately did not change.
+
+---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why is the rustls ring provider deprecated?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      rustls marked it deprecated because ring has no post-quantum algorithms. The aws-lc-rs provider supports the hybrid X25519MLKEM768 key exchange.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do you enable post-quantum key exchange in rustls?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Enable the aws_lc_rs and prefer-post-quantum features and install rustls::crypto::aws_lc_rs::default_provider(). The client then offers X25519MLKEM768 first and falls back to X25519 with servers that do not support it.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Does aws-lc-rs need CMake to build?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Recent aws-lc-sys versions build on Linux with the cc crate by default, so a C compiler is enough. Check the build script of the version you use and build in the same image you deploy.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Is it enough to add allow(deprecated) to the ring calls?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      It makes the build pass, but the services keep classical key exchange only and stay on a provider the library no longer recommends. Moving to aws-lc-rs fixes the cause.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis review the TLS and dependency setup of a Rust service?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis reviews and hardens Rust services: crypto providers, dependency policy with cargo deny, CI that treats warnings as errors, and migrations done as reviewed, tested changes.
+    </div>
+  </div>
+</section>
+
+If you need help hardening the off-chain side of your project (services,
+dependencies, TLS or incident response), you can request a security-focused
+engagement through the [Services](/services) page or reach out directly via
+the [Contact](/contact) terminal.
