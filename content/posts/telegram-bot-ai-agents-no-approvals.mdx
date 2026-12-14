@@ -1,0 +1,135 @@
+---
+title: "A Telegram bot for AI agents should never be where approvals happen"
+date: "2026-12-13"
+description: "Connecting AI agents to Telegram without a side door: one process holds the token, one-time link codes, and approvals stay in the app."
+image: "/images/59.png"
+---
+
+People want to talk to their AI agents from their phone, and in Brazil and much of the world that means Telegram or WhatsApp. A bot is quick to build: a token from BotFather, a loop that reads messages, a call to the agent. It is also the fastest way to give your platform a second front door with none of the locks of the first one.
+
+When we added Telegram to our self-hosted agent workspace, we treated the bot as what it is: another client of the platform that happens to live in a chat app. Every decision below comes from one question: **what can someone do through the bot that they could not do through the web interface?** The answer has to be "nothing".
+
+## The token lives in one process and nowhere else
+
+The bot token is a credential: whoever has it can read every message sent to the bot and send messages as it. So the bot runs as its own process, `server telegram`, and it is the only process that receives the token. The web server and the agent engine check their environment when they start and refuse to run if `TELEGRAM_BOT_TOKEN` is there. A leak in the web server, which faces the internet, does not leak the bot.
+
+The Bot API puts the token in every URL (`/bot<token>/sendMessage`), which makes it easy to leak by accident: HTTP client errors usually print the URL. Our client strips the URL from every error before it is logged, its debug output shows `[hidden]` instead of the token, and a test sends requests to a fake Bot API, makes them fail, and checks that the error text does not contain the token.
+
+## Linking a chat to a person: one-time codes, made in the web app
+
+A chat ID is not an identity. The bot only acts for a chat that a signed-in person linked on purpose:
+
+1. In **My account**, the person creates a code: 8 characters from an alphabet without look-alike symbols (no 0/O, no 1/I), which is 40 bits.
+2. They send `/vincular CODE` to the bot.
+3. The bot checks the code against its SHA-256 hash (the code itself is never stored), marks it used and links the chat.
+
+A code works once, expires in 10 minutes, and a newer code cancels the older one. A chat gets five wrong codes per hour. Linking and unlinking go into the audit log. A disabled account stops working on Telegram on the next message, because the bot checks the account every time, not only at linking.
+
+Chats that are not linked get the help text for `/start` and nothing else. Group chats are ignored completely. The bot logs that it ignored a message, never the message.
+
+## Every message goes through the same functions as the web app
+
+This is the decision that removes most of the risk. The bot does not have its own idea of who may do what. Starting a task from Telegram calls the same Rust function the web route calls:
+
+```rust
+request_task(
+    &pool,
+    &format!("user:{} via telegram", person.id),
+    person.id,
+    &person.role,
+    &agent.id,
+    text,
+    None,
+    Some(chat_id),
+).await?;
+```
+
+That function checks the agent permission, whether the agent is archived, the text length, the budget and the limit of pending tasks per person, all inside one transaction. The only Telegram-specific part is the last argument, which records the chat so the bot can report back. Continuing a conversation by replying to an agent's answer calls the same function the web app's reply box uses.
+
+The result is that the web app and the bot cannot disagree. A test links a chat, removes the person's permission on the agent, and checks that the next Telegram message is refused. Another checks that the limit of five waiting tasks per person applies on Telegram exactly as it does on the web, because it is the same count in the same table.
+
+## Approvals stay in the workspace
+
+Our agents stop before any irreversible action and wait for a person. It is tempting to put "Approve" and "Reject" buttons in the Telegram message. We decided not to, for three reasons:
+
+- **The approval card is the product.** In the web app it shows what the tool will do (written by developers, never by the model), the exact input, and a red label for actions that cannot be undone. A chat bubble is a worse place to read that, on a smaller screen, often in a hurry.
+- **Chats get forwarded and phones get borrowed.** An approval button in a chat is a button anyone holding the phone can press.
+- **Approval fatigue is real.** If approving is one tap in a notification, people approve without reading.
+
+So when a task waits for an approval or for more budget, the bot sends one sentence and a link to the approvals page. The person decides there, signed in, with the full card in front of them.
+
+## Plain text only, and news only for the person who asked
+
+Agent answers are written by a model, and the model may have read a web page or a document that tried to steer it. The bot sends everything as plain text, never Markdown or HTML, so a model's output cannot turn into a convincing link or bold text that looks like it came from the platform.
+
+The bot also tells only the chat that started the task, and only while that chat is still linked to the same person. If someone unlinks Telegram, the answers to their earlier tasks stop going there.
+
+## What it looks like for the person
+
+None of this makes the bot harder to use. After linking, the person sends `/agentes`, picks one with `/agente 1`, and types requests as normal messages. When the agent finishes, the bot sends the answer; replying to that message continues the same conversation, with the same budget and history. If there is only one agent they may use, the bot picks it for them.
+
+## The general rule
+
+A chat integration is a client, not a shortcut. Give it its own credential and its own process, link it to a real account, run every request through the same code as your main app, and keep the decisions that cannot be undone in the place built for them.
+
+---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Where should a Telegram bot token be stored?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Only in the process that runs the bot. Other services should refuse to start if the token is in their environment, and the bot's HTTP client should keep the token out of error messages and logs, since the Bot API puts it in every URL.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do you link a Telegram chat to a user account safely?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Create a short one-time code in the signed-in web app, store only its hash, make it expire in minutes, accept it once, and limit wrong attempts per chat. The user sends the code to the bot, which links that chat to the account.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Should AI agent approvals be possible from Telegram?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      For irreversible actions, it is safer not to. Send a link to the approval page instead, where the person sees the full description, the exact input and a clear warning, while signed in to the workspace.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why send AI answers to Telegram as plain text?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Model output can be influenced by the content the model read. Plain text keeps that output from becoming formatted links or styled messages that look like they came from the platform itself.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis connect AI agents to Telegram or other chat apps?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis builds chat integrations for agent platforms with separate credentials, account linking, the same permission checks as the main app, and approvals kept in the workspace.
+    </div>
+  </div>
+</section>
+
+If you want your team to talk to AI agents from Telegram without opening a
+side door into your platform, you can request a scoped build through the
+[Services](/services) page or send your requirements through the
+[Contact](/contact) form.
