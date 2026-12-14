@@ -1,0 +1,122 @@
+---
+title: "Dependabot can break the tests your CI never runs"
+date: "2026-12-13"
+description: "A green Dependabot update that would have broken our browser tests, and the one-line rule that keeps a package and its Docker image in step."
+image: "/images/61.png"
+---
+
+A green check on a dependency pull request means one thing: the jobs that ran, passed. It says nothing about the tests that did not run. We found a clear case of this in our own agent platform, and the fix was one rule in a config file.
+
+## The update that looked safe
+
+Dependabot opened a grouped pull request for the web interface: Next.js, Tailwind, some type packages, and `@playwright/test` from 1.64.1 to 1.66.0. CI was green: lint, unit tests, `npm audit` and a production build all passed.
+
+But our browser tests are not part of that CI job. They start the whole stack (Rust gateway, API server, agent engine, PostgreSQL and the web app) with a mock model provider, then run Playwright. To keep browsers and system libraries off the host, Playwright runs inside its official Docker image, pinned by digest:
+
+```bash
+IMAGE="mcr.microsoft.com/playwright:v1.64.1-noble@sha256:2f05f8a7..."
+```
+
+The `@playwright/test` package and the browsers in that image are made for each other. Each Playwright version expects its own browser builds. Move the package to 1.66.0 and keep the 1.64.1 image, and the test runner looks for browsers that are not there. The next person to run the browser tests would get a failure that had nothing to do with their change, and probably lose an hour finding out why.
+
+The update was green because the one place it would break was outside CI.
+
+## Why pinning by digest makes this more likely, not less
+
+Pinning the image by digest is the right call: the same bytes run every time, and a compromised tag cannot swap the image under you. The cost is that the pin is invisible to tools that only read `package.json`. Dependabot saw a package with a newer version. It had no way to know that a shell script in another folder pins the other half of that package.
+
+Any project with this shape has the same trap:
+
+- a test runner package and a container image with its browsers or drivers;
+- a database client and a pinned server image used only in integration tests;
+- a code generator in `package.json` and a pinned binary in a build script.
+
+## The fix: tell Dependabot that the two move together
+
+We did three things in one pull request.
+
+**1. Took the safe part of the update.** Next.js, eslint-config-next, Tailwind and the type packages went in. We ran lint, unit tests, typecheck and the build, then ran the browser tests against the full stack to confirm nothing else depended on the old versions.
+
+**2. Held Playwright at the version of the pinned image.**
+
+**3. Told Dependabot not to propose it on its own again:**
+
+```yaml
+ignore:
+  # The browser tests run inside the official Playwright image pinned by
+  # digest in scripts/e2e.sh. The package and the image must move
+  # together, by hand, or the tests run against the wrong browsers.
+  - dependency-name: "@playwright/test"
+```
+
+The comment matters as much as the rule. Six months from now someone will wonder why Playwright never gets updated, and the answer is right there, with the file to change at the same time.
+
+## Why not just update the image too?
+
+That is the better final state, and it is what we will do when we update Playwright on purpose: change the version in `package.json`, change the image tag and digest in the script, run the browser tests, merge both together. What we would not do is let an automated pull request change one half and leave the other for whoever trips over it.
+
+## The general rule
+
+When a tool updates your dependencies, ask what it cannot see. Anything pinned outside the manifest it reads (images, binaries, scripts, other repositories) is a place where a green update can still break something. For each of those, either let the tool update both halves, or tell it to leave the pair alone and write down why.
+
+---
+
+<section className="mt-24 border-[4px] border-black bg-base p-8 shadow-[8px_8px_0px_#000] md:p-12">
+  <div className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-shock">
+    Knowledge Base / FAQ
+  </div>
+
+  <h2 className="mb-10 font-title text-4xl uppercase leading-tight text-text md:text-6xl">
+    Frequently Asked Questions
+  </h2>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Why does a Playwright update break tests that run in Docker?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Each Playwright version expects its own browser builds. If the package is updated but the pinned Playwright Docker image is not, the test runner looks for browsers the image does not have.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      How do you stop Dependabot from updating one package?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Add an ignore entry with the dependency name under that package ecosystem in dependabot.yml, with a comment that explains what it is pinned with and which file to change together.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Does a green Dependabot pull request mean the update is safe?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      It means the jobs that ran passed. Tests outside CI, and versions pinned outside the manifest Dependabot reads, are not covered by that green check.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black py-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Should Docker images in test scripts be pinned by digest?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes, so the same bytes run every time and a changed tag cannot swap the image. Then keep a written rule that the image and any package that depends on it are updated together.
+    </div>
+  </div>
+
+  <div className="border-t-[3px] border-black pt-6">
+    <h3 className="mb-3 font-title text-2xl uppercase leading-tight text-shock">
+      Can Zanvexis set up CI and dependency policy for a project?
+    </h3>
+    <div className="font-mono leading-relaxed text-text">
+      Yes. Zanvexis sets up CI with linting, tests, dependency audits, cargo deny and npm audit, pinned images, and update rules that keep automated pull requests from breaking what CI does not cover.
+    </div>
+  </div>
+</section>
+
+If you want help setting up the build, test and release side of your
+platform so updates stop surprising your team, you can start a project from
+the [Services](/services) page or send your requirements through the
+[Contact](/contact) form.
