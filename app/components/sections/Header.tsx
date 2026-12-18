@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import LanguageSwitcher from "@/app/components/i18n/LanguageSwitcher";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -140,6 +141,8 @@ export default function Header() {
               team
             </Link>
 
+            <LanguageSwitcher />
+
             {/* CTA BUTTON */}
             <Link
               href="/blog"
@@ -160,16 +163,19 @@ export default function Header() {
             </button>
           </div>
 
-          {/* MOBILE 3 BARRAS */}
-          <button
-            onClick={() => setIsMenuOpen(true)}
-            className="md:hidden border-[4px] border-white p-3 bg-shock text-base shadow-[4px_4px_0px_#000000]"
-            aria-label="Abrir Menu"
-          >
-            <div className="w-7 h-1 bg-white mb-1.5"></div>
-            <div className="w-7 h-1 bg-white mb-1.5"></div>
-            <div className="w-5 h-1 bg-white"></div>
-          </button>
+          {/* MOBILE: idioma + 3 barras */}
+          <div className="flex items-center gap-3 md:hidden">
+            <LanguageSwitcher />
+            <button
+              onClick={() => setIsMenuOpen(true)}
+              className="border-[4px] border-white p-3 bg-shock text-base shadow-[4px_4px_0px_#000000]"
+              aria-label="Abrir Menu"
+            >
+              <div className="w-7 h-1 bg-white mb-1.5"></div>
+              <div className="w-7 h-1 bg-white mb-1.5"></div>
+              <div className="w-5 h-1 bg-white"></div>
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -347,6 +353,7 @@ export default function Header() {
           <div className="max-w-7xl mx-auto w-full pt-8 border-t-[4px] border-white flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-xs md:text-sm font-black text-white">
             <span>© 2024 zanvexis</span>
             <span>FULL DIRECTORY // zanvexis</span>
+            <LanguageSwitcher />
           </div>
         </div>
       )}
