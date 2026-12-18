@@ -6,6 +6,7 @@ import "./globals.css";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { siteGraph } from "@/lib/jsonld";
 import JsonLd from "./components/JsonLd";
+import LanguageProvider from "./components/i18n/LanguageProvider";
 
 
 // Fonts are applied on <body> below, so font-title / font-mono / font-body
@@ -72,8 +73,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={`${inter.variable} ${firaCode.variable} ${anton.variable}`}>
         <JsonLd data={siteGraph()} />
-        <Header />
-        {children}
+        <LanguageProvider>
+          <Header />
+          {children}
+        </LanguageProvider>
         <Script
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1429963021988092"
           crossOrigin="anonymous"
