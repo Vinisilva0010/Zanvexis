@@ -9,6 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/app/components/i18n/LanguageProvider";
 import styles from "./PulsoApp.module.css";
+import AnalysisChart from "./AnalysisChart";
 
 const S = styles as Record<string, string>;
 type Lang = "pt" | "en";
@@ -138,136 +139,6 @@ function useQueryState(key: string, initial: string) {
   return [value, set] as const;
 }
 
-type Candle = [number, number, number, number, number];
-
-function Chart({
-  lang, candles, ema, levels, height = 340,
-}: {
-  lang: Lang;
-  candles: Candle[];
-  ema?: ([number | null, number | null])[];
-  levels?: { label: string; value: number; color: string; dash?: boolean }[];
-  height?: number;
-}) {
-  const [period, setPeriod] = useState(126);
-  const [hover, setHover] = useState<number | null>(null);
-  const [asTable, setAsTable] = useState(false);
-  const data = candles.slice(-period);
-  const emaData = ema ? ema.slice(-period) : undefined;
-  const W = 1100;
-  const H = height;
-  const padR = 92;
-  const padL = 8;
-  const padT = 14;
-  const padB = 26;
-  const prices = data.flatMap((c) => [c[2], c[3]]);
-  (levels ?? []).forEach((l) => prices.push(l.value));
-  const min = Math.min(...prices);
-  const max = Math.max(...prices);
-  const span = max - min || 1;
-  const y = (v: number) => padT + ((max - v) / span) * (H - padT - padB);
-  const step = (W - padL - padR) / Math.max(data.length, 1);
-  const x = (i: number) => padL + step * (i + 0.5);
-  const line = (idx: 0 | 1) =>
-    emaData
-      ? emaData
-          .map((e, i) => (e[idx] == null ? null : `${x(i).toFixed(1)},${y(e[idx] as number).toFixed(1)}`))
-          .filter(Boolean)
-          .join(" ")
-      : "";
-  const hoverCandle = hover != null ? data[hover] : data[data.length - 1];
-  const hoverEma = hover != null ? emaData?.[hover] : emaData?.[emaData.length - 1];
-  if (!data.length) return <div className={S.empty}>{lang === "pt" ? "Sem candles para desenhar." : "No candles to draw."}</div>;
-  return (
-    <div className={S.chartbox}>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
-        {[[63, "3m"], [126, "6m"], [252, "1a"], [10000, lang === "pt" ? "tudo" : "all"]].map(([n, label]) => (
-          <button key={label as string} type="button" className={`${S.fbtn} ${period === n ? S.on : ""}`}
-            style={{ minHeight: 40 }} onClick={() => { setPeriod(n as number); setHover(null); }}>
-            {label as string}
-          </button>
-        ))}
-        <button type="button" className={S.fbtn} style={{ minHeight: 40 }} onClick={() => setAsTable(!asTable)}>
-          {lang === "pt" ? "Ver como tabela" : "View as table"}
-        </button>
-        <span aria-live="polite" style={{ marginLeft: "auto", fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>
-          {hoverCandle
-            ? `${fmtDate(lang, hoverCandle[0])} · O ${fmt(lang, hoverCandle[1])} H ${fmt(lang, hoverCandle[2])} L ${fmt(lang, hoverCandle[3])} C ${fmt(lang, hoverCandle[4])}` +
-              (hoverEma ? ` · EMA8 ${fmt(lang, hoverEma[0])} · EMA80 ${fmt(lang, hoverEma[1])}` : "")
-            : ""}
-        </span>
-      </div>
-      {asTable ? (
-        <div className={S.tablewrap}>
-          <table className={S.plain}>
-            <thead><tr><th>{lang === "pt" ? "Data" : "Date"}</th><th>O</th><th>H</th><th>L</th><th>C</th><th>EMA8</th><th>EMA80</th></tr></thead>
-            <tbody>
-              {data.slice(-30).map((c, i) => {
-                const e = emaData?.[data.length - Math.min(30, data.length) + i];
-                return (
-                  <tr key={c[0]}><td>{fmtDate(lang, c[0])}</td><td>{fmt(lang, c[1])}</td><td>{fmt(lang, c[2])}</td>
-                    <td>{fmt(lang, c[3])}</td><td>{fmt(lang, c[4])}</td><td>{fmt(lang, e?.[0])}</td><td>{fmt(lang, e?.[1])}</td></tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" tabIndex={0}
-          aria-label={lang === "pt" ? "Gráfico de candles com médias de 8 e 80" : "Candle chart with 8 and 80 averages"}
-          onMouseLeave={() => setHover(null)}
-          onMouseMove={(ev) => {
-            const rect = (ev.currentTarget as SVGSVGElement).getBoundingClientRect();
-            const px = ((ev.clientX - rect.left) / rect.width) * W;
-            const i = Math.floor((px - padL) / step);
-            setHover(Math.max(0, Math.min(data.length - 1, i)));
-          }}
-          onKeyDown={(ev) => {
-            if (ev.key === "ArrowLeft") setHover(Math.max(0, (hover ?? data.length - 1) - 1));
-            if (ev.key === "ArrowRight") setHover(Math.min(data.length - 1, (hover ?? data.length - 1) + 1));
-          }}>
-          {[0.25, 0.5, 0.75].map((f) => (
-            <line key={f} x1={padL} x2={W - padR} y1={padT + f * (H - padT - padB)} y2={padT + f * (H - padT - padB)} stroke="#f0c9a8" strokeWidth="1" />
-          ))}
-          {data.map((c, i) => {
-            const up = c[4] >= c[1];
-            const color = up ? "#0e7a4d" : "#c62f2f";
-            const bw = Math.max(1.5, step * 0.62);
-            return (
-              <g key={c[0]}>
-                <line x1={x(i)} x2={x(i)} y1={y(c[2])} y2={y(c[3])} stroke={color} strokeWidth="1.4" />
-                <rect x={x(i) - bw / 2} y={y(Math.max(c[1], c[4]))} width={bw}
-                  height={Math.max(1.5, Math.abs(y(c[1]) - y(c[4])))} fill={color} />
-              </g>
-            );
-          })}
-          {emaData && <polyline points={line(1)} fill="none" stroke="#7a5a44" strokeWidth="2.6" />}
-          {emaData && <polyline points={line(0)} fill="none" stroke="#e85d04" strokeWidth="3" />}
-          {(levels ?? []).map((l) => (
-            <g key={l.label}>
-              <line x1={padL} x2={W - padR} y1={y(l.value)} y2={y(l.value)} stroke={l.color}
-                strokeWidth="2.4" strokeDasharray={l.dash ? "8 6" : undefined} />
-              <text x={W - padR + 8} y={y(l.value) + 5} fill={l.color} fontSize="15" fontWeight="800">
-                {l.label} {fmt(lang, l.value)}
-              </text>
-            </g>
-          ))}
-          {hover != null && <line x1={x(hover)} x2={x(hover)} y1={padT} y2={H - padB} stroke="#2b1608" strokeWidth="1" strokeDasharray="4 4" />}
-          <text x={padL} y={H - 6} fill="#7a5a44" fontSize="13" fontWeight="700">{fmtDate(lang, data[0][0])}</text>
-          <text x={W - padR - 90} y={H - 6} fill="#7a5a44" fontSize="13" fontWeight="700">{fmtDate(lang, data[data.length - 1][0])}</text>
-        </svg>
-      )}
-      <div className={S.legend}>
-        <span><i style={{ background: "#e85d04" }} />{lang === "pt" ? "média de 8 (EMA8)" : "8 average (EMA8)"}</span>
-        <span><i style={{ background: "#7a5a44" }} />{lang === "pt" ? "média de 80 (EMA80)" : "80 average (EMA80)"}</span>
-        <span>{lang === "pt"
-          ? "alta = preço acima da média de 8, e a de 8 acima da de 80"
-          : "uptrend = price above the 8 average, and the 8 above the 80"}</span>
-      </div>
-    </div>
-  );
-}
-
 function PullbackMark() {
   return (
     <svg className={S.mark} width="54" height="38" viewBox="0 0 54 38" aria-hidden="true">
@@ -305,18 +176,6 @@ function Bar({ label, points, weight, lang }: { label: string; points: number; w
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
-
-function signalLevels(lang: Lang, t: Dict, item: Any) {
-  const trigger = item.signal_trigger ?? item.trigger;
-  const risk = Math.abs(trigger - item.stop);
-  const limit = item.side === "long" ? trigger + 0.5 * risk : trigger - 0.5 * risk;
-  return [
-    { label: t.trigger, value: trigger, color: "#a16207" },
-    { label: t.limit, value: limit, color: "#a16207", dash: true },
-    { label: t.stop, value: item.stop, color: "#c62f2f" },
-    { label: t.target, value: item.target, color: "#0e7a4d" },
-  ];
-}
 
 function SignalRow({ lang, t, asset, item, showObs }: { lang: Lang; t: Dict; asset: Any; item: Any; showObs: boolean }) {
   const [open, setOpen] = useState(false);
@@ -378,7 +237,7 @@ function SignalRow({ lang, t, asset, item, showObs }: { lang: Lang; t: Dict; ass
             </div>
           )}
           {asset?.daily && (
-            <Chart lang={lang} candles={asset.daily} ema={asset.ema_daily} levels={signalLevels(lang, t, item)} height={300} />
+            <AnalysisChart lang={lang} symbol={asset.symbol} name={asset.name} item={item} fallback={asset.daily} height={380} />
           )}
           {asset?.symbol && (
             <p>
@@ -610,12 +469,9 @@ function MercadosView({ lang, t, data, defaultGroup }: { lang: Lang; t: Dict; da
 }
 
 function MercadoDetail({ lang, t, data, symbol, showObs }: { lang: Lang; t: Dict; data: Any; symbol: string; showObs: boolean }) {
-  const [tf, setTf] = useState<"1d" | "1w" | "1m">("1d");
   const asset = (data.markets.assets ?? []).find((a: Any) => a.symbol === symbol)
     ?? (data.crypto.assets ?? []).find((a: Any) => a.symbol === symbol || a.name === symbol);
   if (!asset) return <div className={S.empty}><b>{symbol}</b> — {lang === "pt" ? "não está na lista pública atual." : "is not in the current public list."}</div>;
-  const candles = tf === "1d" ? asset.daily : tf === "1w" ? asset.weekly : asset.monthly;
-  const ema = tf === "1d" ? asset.ema_daily : tf === "1w" ? asset.ema_weekly : undefined;
   const live = (asset.stormer ?? []).find((i: Any) => i.status === "sinal" || i.status === "aberto");
   const closed = (asset.stormer ?? []).filter((i: Any) => ["alvo", "stop", "prazo"].includes(i.status));
   return (
@@ -624,13 +480,7 @@ function MercadoDetail({ lang, t, data, symbol, showObs }: { lang: Lang; t: Dict
         {asset.group ?? "Cripto"} · {t.price} {fmt(lang, asset.price)} · {t.day} {fmtPct(lang, asset.change_day)} ·{" "}
         {t.trend} {trendWord(t, asset.trend)} · {t.lastCandle} {fmtDate(lang, asset.last_candle_ms)}
       </p>
-      <div style={{ display: "flex", gap: 8 }}>
-        {([["1d", t.daily], ["1w", t.weekly], ["1m", lang === "pt" ? "mensal" : "monthly"]] as const).map(([v, label]) => (
-          <button key={v} type="button" className={`${S.fbtn} ${tf === v ? S.on : ""}`} onClick={() => setTf(v)}>{label}</button>
-        ))}
-      </div>
-      <Chart lang={lang} candles={candles ?? []} ema={ema} levels={live ? signalLevels(lang, t, live) : undefined} />
-      {tf === "1m" && <p className={S.muted} style={{ fontWeight: 700 }}>{lang === "pt" ? "Mensal derivado do semanal, sem médias desenhadas." : "Monthly derived from weekly, averages not drawn."}</p>}
+      <AnalysisChart lang={lang} symbol={asset.symbol} name={asset.name} item={live} fallback={asset.daily} height={460} />
       {asset.long && (
         <Section title={lang === "pt" ? "Visão longa" : "Long view"}>
           <div className={S.grid2}>
@@ -750,7 +600,7 @@ function SinaisView({ lang, t, data, showObs }: { lang: Lang; t: Dict; data: Any
 
 function GraficoView({ lang, t, data, showObs, defaultTf }: { lang: Lang; t: Dict; data: Any; showObs: boolean; defaultTf: string }) {
   const [ativo, setAtivo] = useQueryState("ativo", "BTC");
-  const [tf, setTf] = useState<"1d" | "1w">(defaultTf === "1w" ? "1w" : "1d");
+  void defaultTf;
   const options = [
     ...(data.crypto.assets ?? []).map((a: Any) => ({ symbol: a.name, label: `${a.name} (cripto)` })),
     ...(data.markets.assets ?? []).map((a: Any) => ({ symbol: a.symbol, label: `${a.symbol} — ${a.name}` })),
@@ -768,20 +618,13 @@ function GraficoView({ lang, t, data, showObs, defaultTf }: { lang: Lang; t: Dic
           aria-label={lang === "pt" ? "Ativo" : "Asset"} onChange={(e) => setAtivo(e.target.value)}>
           {options.map((o) => <option key={o.symbol} value={o.symbol}>{o.label}</option>)}
         </select>
-        {([["1d", t.daily], ["1w", t.weekly]] as const).map(([v, label]) => (
-          <button key={v} type="button" className={`${S.fbtn} ${tf === v ? S.on : ""}`} onClick={() => setTf(v)}>{label}</button>
-        ))}
-        <span className={S.muted} style={{ fontWeight: 700 }}>
-          {lang === "pt" ? "1h/4h não entram: a coleta pública é diária, só candle fechado." : "No 1h/4h: the public collection is daily, closed candles only."}
-        </span>
+        <span className={S.muted} style={{ fontWeight: 700 }}>{lang === "pt" ? "Preço ao vivo no gráfico; sinal continua no candle diário fechado." : "Live price in the chart; signal stays on the closed daily candle."}</span>
       </div>
       <p className={S.freshline}>
         <b style={{ color: "#2b1608", fontSize: 20 }}>{asset.symbol}</b> {asset.name} · {t.price} {fmt(lang, asset.price)} ·{" "}
         {t.trend} {trendWord(t, asset.trend)} · {t.lastCandle} {fmtDate(lang, asset.last_candle_ms)}
       </p>
-      <Chart lang={lang} candles={tf === "1d" ? asset.daily : asset.weekly}
-        ema={tf === "1d" ? asset.ema_daily : asset.ema_weekly}
-        levels={live ? signalLevels(lang, t, live) : undefined} height={420} />
+<AnalysisChart lang={lang} symbol={asset.symbol} name={asset.name} item={live} fallback={asset.daily} height={520} />
       {isCrypto && (
         <Section title={lang === "pt" ? "Leitura de ciclo (derivada)" : "Cycle reading (derived)"}>
           <div className={S.kv}><span>{lang === "pt" ? "tendência diária / semanal" : "daily / weekly trend"}</span>
