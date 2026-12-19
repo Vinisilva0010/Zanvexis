@@ -1,37 +1,36 @@
 {
- "generatedAt": "2026-12-18T23:57:32.695Z",
+ "generatedAt": "2026-12-19T15:01:53.471Z",
  "schedule": "daily via .github/workflows/mcp-fiscal-daily.yml (runs on the default branch after merge)",
  "honesty": "Discovery is not inspection. Pending servers have no seal and unknown custody. Seals come from an automated evidence scan of README/docs (guarded = docs claim a control) plus a few human inspections; neither is a code audit.",
  "sources": [
   {
    "kind": "official-registry",
    "label": "Official MCP Registry",
-   "queriedAt": "2026-12-18T23:57:32.695Z",
-   "found": 1941,
-   "kept": 1390,
+   "queriedAt": "2026-12-19T15:01:53.471Z",
+   "found": 1960,
+   "kept": 1409,
    "error": null
   },
   {
    "kind": "npm",
    "label": "npm registry",
-   "queriedAt": "2026-12-18T23:57:32.695Z",
+   "queriedAt": "2026-12-19T15:01:53.471Z",
    "found": 3689,
-   "kept": 3255,
+   "kept": 3251,
    "error": null
   },
   {
    "kind": "github",
    "label": "GitHub repository search",
-   "queriedAt": "2026-12-18T23:57:32.695Z",
-   "found": 652,
-   "kept": 647,
-   "error": "HTTP 403 (source stopped early; partial records kept)",
-   "partial": true
+   "queriedAt": "2026-12-19T15:01:53.471Z",
+   "found": 1253,
+   "kept": 1247,
+   "error": null
   },
   {
    "kind": "crates.io",
    "label": "crates.io (Rust)",
-   "queriedAt": "2026-12-18T23:57:32.695Z",
+   "queriedAt": "2026-12-19T15:01:53.471Z",
    "found": 196,
    "kept": 63,
    "error": null
@@ -39,7 +38,7 @@
   {
    "kind": "awesome-lists",
    "label": "Awesome MCP lists (punkpeye, hive-intel, metatool-ai, wong2, appcypher)",
-   "queriedAt": "2026-12-18T23:57:32.695Z",
+   "queriedAt": "2026-12-19T15:01:53.471Z",
    "found": 653,
    "kept": 653,
    "error": null
@@ -47,7 +46,7 @@
   {
    "kind": "pypi",
    "label": "PyPI recent releases (name-filtered)",
-   "queriedAt": "2026-12-18T23:57:32.695Z",
+   "queriedAt": "2026-12-19T15:01:53.471Z",
    "found": 0,
    "kept": 0,
    "error": null
@@ -55,26 +54,26 @@
   {
    "kind": "curated-universe",
    "label": "Curated universe seed (807 deduped, evidence-scanned)",
-   "queriedAt": "2026-12-18T23:57:32.695Z",
+   "queriedAt": "2026-12-19T15:01:53.471Z",
    "found": 807,
    "kept": 807,
    "error": null
   }
  ],
  "coverage": {
-  "total": 4200,
+  "total": 4552,
   "inspected": 355,
-  "discovered": 3845,
-  "executes": 1078,
-  "custody": 61,
-  "payment": 1835,
-  "adjacent": 1226,
-  "missing": 0,
+  "discovered": 4197,
+  "executes": 1146,
+  "custody": 62,
+  "payment": 2087,
+  "adjacent": 1257,
+  "missing": 14,
   "seals": {
    "guarded": 123,
    "elevated": 22,
    "high": 210,
-   "pending": 3845
+   "pending": 4197
   },
   "curated": {
    "total": 807,
@@ -85,49 +84,240 @@
   "rawPrivateKeyAmongInspected": 249,
   "spendLimitDocumentedAmongInspected": 0,
   "networks": {
-   "aptos": 1,
-   "arbitrum": 108,
+   "aptos": 2,
+   "arbitrum": 114,
    "avalanche": 3,
-   "base": 381,
-   "bitcoin": 333,
-   "bnb-chain": 79,
+   "base": 412,
+   "bitcoin": 347,
+   "bnb-chain": 81,
    "cardano": 1,
    "cosmos": 1,
-   "ethereum": 598,
+   "ethereum": 625,
    "exchange-account": 225,
-   "hyperliquid": 248,
+   "hyperliquid": 307,
    "multichain": 36,
    "near": 1,
-   "offchain-payment": 377,
+   "offchain-payment": 451,
    "optimism": 3,
-   "polygon": 95,
-   "solana": 869,
+   "polygon": 102,
+   "solana": 889,
    "sui": 8,
-   "tron": 46,
+   "tron": 47,
    "unknown": 255,
-   "xrp": 31
+   "xrp": 34
   },
   "categories": {
-   "bridge": 20,
+   "bridge": 23,
    "defi": 37,
-   "dex": 263,
+   "dex": 273,
    "exchange": 168,
    "infra": 1,
-   "other": 653,
-   "payments": 2016,
+   "other": 655,
+   "payments": 2293,
    "stake": 14,
    "swap": 120,
-   "trading": 518,
-   "wallet": 357,
+   "trading": 569,
+   "wallet": 366,
    "yield": 33
   }
  },
  "recentChanges": [
   {
-   "at": "2026-12-18T23:57:32.695Z",
-   "type": "baseline",
-   "count": 4200,
-   "inspected": 355
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "radarbg-radar-mcp-server-035046b530",
+   "name": "@martinpython/radar-mcp-x402",
+   "fromVersion": "1.3.4",
+   "toVersion": "1.3.5",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "coriolislabs-walletcap-7e39b46ff8",
+   "name": "coriolislabs/WalletCap",
+   "fromVersion": "0.5.0",
+   "toVersion": "0.5.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "nirholas-ethereum-wallet-toolkit-6e456d029b",
+   "name": "nirholas/ethereum-wallet-toolkit",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.0.0",
+   "fromSeal": "high",
+   "toSeal": "high"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "whoyoujoshin-aether-c5359d1c6c",
+   "name": "aether-chain-client",
+   "fromVersion": "1.0.21",
+   "toVersion": "1.0.23",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "andrei0181-solana-ai-swarm-agent-b990c4cdcd",
+   "name": "io.github.Andrei0181/polymarket-x402-kelly-oracle",
+   "fromVersion": "1.2.0",
+   "toVersion": "1.2.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "nirholas-three-ws-2416ef9a3d",
+   "name": "@three-ws/avatar-agent",
+   "fromVersion": "0.2.7",
+   "toVersion": "0.2.7",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "solana-foundation-pay-a20efd7472",
+   "name": "Pay",
+   "fromVersion": "0.2.0",
+   "toVersion": "0.2.0",
+   "fromSeal": "high",
+   "toSeal": "high"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "xgbtxy-solana-perps-funding-guard-b6bd7e6ffa",
+   "name": "xgbtxy/solana-perps-funding-guard",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.0.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "algovaultlabs-crypto-quant-signal-mcp-dd7a9d1cb0",
+   "name": "algovaultlabs/crypto-quant-signal-mcp",
+   "fromVersion": "1.37.0",
+   "toVersion": "1.37.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "new",
+   "id": "david-porto-baraldes-viveka-web-33fe6f8ba3",
+   "name": "Homo Universalis — Wing III Sovereign Commerce: x402 v2, Stripe/Tempo MPP, Escrow & Pacioli",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "qweewqqwe221-zero-payment-guard-4178202251",
+   "name": "qweewqqwe221/zero-payment-guard",
+   "fromVersion": "1.5.1",
+   "toVersion": "1.5.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "base-buzz-paystage-8bab0c966b",
+   "name": "@paystage/mcp",
+   "fromVersion": "0.5.2",
+   "toVersion": "0.5.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "evidai-agent-payment-mcp-4993a93e90",
+   "name": "agent-payment-mcp",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.0.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "dextradingapp-dextrading-skills-225e63c78b",
+   "name": "DexTradingApp/dextrading-skills",
+   "fromVersion": null,
+   "toVersion": "1.3.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "com-onrender-trading-ai-t7k1-ai-passive-income-91b9070078",
+   "name": "Agent Services",
+   "fromVersion": "0.1.5",
+   "toVersion": "0.1.6",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "com-secondsight-trading-secondsight-19b02c7b4c",
+   "name": "SecondSight",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.0.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "lumen-founder-omx-hyperliquid-mcp-ca38b5eceb",
+   "name": "Lumen-Founder/omx-hyperliquid-mcp",
+   "fromVersion": "0.1.9",
+   "toVersion": "0.1.9",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "btb-finance-btbfrontend-b1bc6d4165",
+   "name": "btb-finance/BTBFrontend",
+   "fromVersion": "1.2.1",
+   "toVersion": "1.2.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "onchainproof-dev-trust-9066bb5bfe",
+   "name": "DeFi Capital Flow-Price Gap",
+   "fromVersion": "1.0.10",
+   "toVersion": "1.0.11",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-19T15:01:53.471Z",
+   "type": "changed",
+   "id": "shahnazsantamariaeboc-del-mcp-x402-agent-auditor-2af7adca23",
+   "name": "shahnazsantamariaeboc-del/mcp-x402-agent-auditor",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.0.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
   }
  ],
  "featuredRecords": [
@@ -193,7 +383,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "c0698eaec5"
   },
@@ -257,7 +447,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "1d9b356dd1"
   },
@@ -324,7 +514,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "667e21e4b6"
   },
@@ -389,7 +579,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "7dd301493a"
   },
@@ -460,7 +650,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "33a526bf6b"
   },
@@ -522,9 +712,154 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "0ce7b9e830"
+  },
+  {
+   "name": "nirholas/solana-wallet-toolkit",
+   "maker": "nirholas",
+   "description": "Solana keypair and vanity address generator in Rust, TypeScript and shell, with an MCP server for signing and verifying messages. Includes browser tools. Source-available, all rights reserved. [address-generator claude-code-plugin cli crypto-wallet ed25519 keypair mcp mcp-server model-context-protocol private-key rust solana solana-keygen solana-vanity-address solana-wallet typescript vanity-addre",
+   "registryName": null,
+   "repo": "nirholas/solana-wallet-toolkit",
+   "packageName": "solana-wallet-toolkit-mcp",
+   "version": "0.1.1",
+   "website": "https://github.com/nirholas/solana-wallet-toolkit/tree/main/mcp-server#readme",
+   "updatedAt": "2026-12-19T09:05:36Z",
+   "tier": "executes",
+   "category": "wallet",
+   "networks": [
+    "solana"
+   ],
+   "actions": [
+    "sign",
+    "custody"
+   ],
+   "sources": [
+    {
+     "kind": "npm",
+     "url": "https://www.npmjs.com/package/solana-wallet-toolkit-mcp"
+    },
+    {
+     "kind": "github",
+     "url": "https://github.com/nirholas/solana-wallet-toolkit"
+    }
+   ],
+   "id": "nirholas-solana-wallet-toolkit-e69a4c6e0d",
+   "stars": 32,
+   "curated": true,
+   "popularity": 31,
+   "status": "inspected",
+   "seal": "guarded",
+   "evidence": {
+    "kind": "automated-evidence-scan",
+    "custody": "raw private key",
+    "checkedDate": "2026-12-18",
+    "url": "https://github.com/nirholas/solana-wallet-toolkit",
+    "snippet": "lease # Find an address that starts with \"Sol\" (case-insensitive), saved as a Solana CLI keypair file ./target/release/solana-vanity --prefix Sol --ignore-case ``` Use it from an AI assistan",
+    "guardSnippet": ", or fitness for any purpose. **ALWAYS:** - Audit the code yourself before any use - Use hardware wallets for significant funds - Understand that vanity address generation has inherent risks - Generate ke"
+   },
+   "firstSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
+   "missingSince": null,
+   "fingerprint": "15bb0d093b"
+  },
+  {
+   "name": "viper402-mcp",
+   "maker": "viper402",
+   "description": "MCP server for the Viper402 x402 Solana + Base pre-trade safety API: 10 tools (5 Solana + 5 Base) for preflight, batch preflight, holder-risk, pre-sign transaction firewall & safe-swap",
+   "registryName": null,
+   "repo": "viper402dev/viper402",
+   "packageName": "viper402-mcp",
+   "version": "0.6.0",
+   "website": "https://viper402.dev",
+   "updatedAt": "2026-12-19T03:41:12Z",
+   "tier": "executes",
+   "category": "swap",
+   "networks": [
+    "solana",
+    "ethereum",
+    "exchange-account"
+   ],
+   "actions": [
+    "sign",
+    "swap",
+    "trade",
+    "pay"
+   ],
+   "sources": [
+    {
+     "kind": "npm",
+     "url": "https://www.npmjs.com/package/viper402-mcp"
+    },
+    {
+     "kind": "github",
+     "url": "https://github.com/viper402dev/viper402"
+    }
+   ],
+   "id": "viper402dev-viper402-65890646cf",
+   "stars": 0,
+   "curated": true,
+   "popularity": 1561,
+   "status": "inspected",
+   "seal": "guarded",
+   "evidence": {
+    "kind": "automated-evidence-scan",
+    "custody": "raw private key",
+    "checkedDate": "2026-12-18",
+    "url": "https://github.com/viper402dev/viper402",
+    "snippet": "T API](https://api.viper402.dev/.well-known/x402), or run the local stdio MCP below with `SOLANA_PRIVATE_KEY` set. - Discovery: [`https://api.viper402.dev/.well-known/mcp.json`](https://api.viper402",
+    "guardSnippet": "const fw = await viper.simulateTx({ transaction: unsignedTxBase64, maxSolOut: 0.5 }); // never sign when fw.verdict === \"BLOCK\" const b = await viper.basePreflight({ address: \"0x940181a94A3"
+   },
+   "firstSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
+   "missingSince": null,
+   "fingerprint": "c7fbb6a4e4"
+  },
+  {
+   "name": "nirholas/x402-bridge",
+   "maker": "nirholas",
+   "description": "MCP stdio bridge that turns x402-paid HTTP endpoints into agent tools with automatic payment and spend caps. [claude-code-plugin mcp mcp-server model-context-protocol payments solana usdc x402]",
+   "registryName": null,
+   "repo": "nirholas/x402-bridge",
+   "packageName": null,
+   "version": null,
+   "website": "https://nirholas.github.io/x402-bridge/",
+   "updatedAt": "2026-12-18T23:27:29Z",
+   "tier": "executes",
+   "category": "payments",
+   "networks": [
+    "solana",
+    "polygon"
+   ],
+   "actions": [
+    "pay",
+    "bridge"
+   ],
+   "sources": [
+    {
+     "kind": "github",
+     "url": "https://github.com/nirholas/x402-bridge"
+    }
+   ],
+   "id": "nirholas-x402-bridge-eadfd0f971",
+   "stars": 9,
+   "curated": true,
+   "popularity": 9,
+   "status": "inspected",
+   "seal": "guarded",
+   "evidence": {
+    "kind": "automated-evidence-scan",
+    "custody": "raw private key",
+    "checkedDate": "2026-12-18",
+    "url": "https://github.com/nirholas/x402-bridge",
+    "snippet": "p in your tool list. ## Quick start Claude Code: ```bash claude mcp add x402-bridge -e MCP_BRIDGE_SVM_PRIVATE_KEY=... -- npx -y @three-ws/mcp-bridge ``` Use `-e MCP_BRIDGE_EVM_PRIVATE_KEY=0x...` instead",
+    "guardSnippet": "x402 v2 seller + the official facilitator over a # simulated Base USDC ledger (real signatures, no funds) npm run test:smoke # live: boots against the real Bazaar and asserts the"
+   },
+   "firstSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
+   "missingSince": null,
+   "fingerprint": "28b0a5f535"
   },
   {
    "name": "hifriendbot/agentwallet-mcp",
@@ -585,61 +920,59 @@
     "guardSnippet": "a spend policy that approval is sent under the payment's own reservation, made before the approval is broadcast, so the pair is one ledger line and nothing is broadcast for a payment the budget refuses, since 1.14.17). An `upto`"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "ba13beeb9b"
   },
   {
-   "name": "viper402-mcp",
-   "maker": "viper402",
-   "description": "MCP server for the Viper402 x402 Solana + Base pre-trade safety API: 10 tools (5 Solana + 5 Base) for preflight, batch preflight, holder-risk, pre-sign transaction firewall & safe-swap",
+   "name": "@quidli/connect-mcp",
+   "maker": "GitHub Actions",
+   "description": "Open payments for multiplayer agents. Pay anyone, person or agent, by social handle: resolve it to a wallet, check onchain reputation and trust, and send tokens on 12 chains. [agent agent-payments agentic-payments ai-agent ai-agents farcaster identity identity-resolution mcp mcp-server model-context-protocol reputation usdc wallet web3 x402]",
    "registryName": null,
-   "repo": "viper402dev/viper402",
-   "packageName": "viper402-mcp",
-   "version": "0.6.0",
-   "website": "https://viper402.dev",
-   "updatedAt": "2026-12-18T20:37:38Z",
+   "repo": "quidli/connect-mcp",
+   "packageName": "@quidli/connect-mcp",
+   "version": "0.6.59",
+   "website": "https://connect.quidli.xyz",
+   "updatedAt": "2026-12-18T16:58:25.026Z",
    "tier": "executes",
-   "category": "swap",
+   "category": "payments",
    "networks": [
     "solana",
     "ethereum",
-    "exchange-account"
+    "unknown"
    ],
    "actions": [
-    "sign",
-    "swap",
-    "trade",
-    "pay"
+    "pay",
+    "transfer"
    ],
    "sources": [
     {
      "kind": "npm",
-     "url": "https://www.npmjs.com/package/viper402-mcp"
+     "url": "https://www.npmjs.com/package/@quidli/connect-mcp"
     },
     {
      "kind": "github",
-     "url": "https://github.com/viper402dev/viper402"
+     "url": "https://github.com/Quidli/connect-mcp"
     }
    ],
-   "id": "viper402dev-viper402-65890646cf",
-   "stars": 0,
+   "id": "quidli-connect-mcp-7ea55f28b2",
+   "stars": 9,
    "curated": true,
-   "popularity": 1561,
+   "popularity": 8836,
    "status": "inspected",
-   "seal": "guarded",
+   "seal": "high",
    "evidence": {
     "kind": "automated-evidence-scan",
     "custody": "raw private key",
     "checkedDate": "2026-12-18",
-    "url": "https://github.com/viper402dev/viper402",
-    "snippet": "T API](https://api.viper402.dev/.well-known/x402), or run the local stdio MCP below with `SOLANA_PRIVATE_KEY` set. - Discovery: [`https://api.viper402.dev/.well-known/mcp.json`](https://api.viper402",
-    "guardSnippet": "const fw = await viper.simulateTx({ transaction: unsignedTxBase64, maxSolOut: 0.5 }); // never sign when fw.verdict === \"BLOCK\" const b = await viper.basePreflight({ address: \"0x940181a94A3"
+    "url": "https://github.com/Quidli/connect-mcp",
+    "snippet": "nstall; try without a key; always on Quidli infrastructure | Wallet private key never leaves your machine; pay per call with USDC instead of an API key; always runs the",
+    "guardSnippet": null
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
-   "fingerprint": "0e09e60d79"
+   "fingerprint": "37e368e0d9"
   },
   {
    "name": "@rushr/mcp",
@@ -681,7 +1014,7 @@
     "guardSnippet": null
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "190b8bae40"
   },
@@ -709,7 +1042,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "curated": true,
    "popularity": 530,
    "status": "inspected",
@@ -749,7 +1082,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "curated": true,
    "popularity": 286,
    "status": "inspected",
@@ -796,7 +1129,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "curated": true,
    "popularity": 2109,
    "status": "inspected",
@@ -836,7 +1169,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "curated": true,
    "popularity": null,
    "status": "inspected",
@@ -876,7 +1209,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "curated": true,
    "popularity": 126,
    "status": "inspected",
@@ -931,7 +1264,7 @@
     "guardSnippet": "coin's picture never breaks when the original disappears. ## Safety model - **Prepare, never sign.** Every money tool creates an *intent* and shows a card. Signing happens only through `c"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "fe647c6f17"
   },
@@ -983,7 +1316,7 @@
     "guardSnippet": null
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "5f7cdfd877"
   },
@@ -1031,7 +1364,7 @@
     "guardSnippet": "wn Fere wallets, always after you confirm. ### Do I need API keys or a private key? No. You sign in to Fere once through OAuth in your browser. The plugin stores no keys or secrets. ###"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "2a373f00ba"
   },
@@ -1095,7 +1428,7 @@
     "guardSnippet": "payment settles; a listed payer gets 451 and is never charged. EVM, Solana, Algorand, XRP Ledger, no dependencies. `npm i presign-guard-payer-screen` - **[privy-sanctions-sync](privy-sanctions-sync)**: for **Privy** age"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "d4c06c7c48"
   },
@@ -1139,7 +1472,7 @@
     "guardSnippet": null
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "d1fa6c0ba8"
   },
@@ -1203,57 +1536,9 @@
     "guardSnippet": null
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "d86fa38a48"
-  },
-  {
-   "name": "nirholas/solana-wallet-toolkit",
-   "maker": "nirholas",
-   "description": "Solana keypair and vanity address generator in Rust, TypeScript and shell, with an MCP server for signing and verifying messages. Includes browser tools. Source-available, all rights reserved. [address-generator claude-code-plugin cli crypto-wallet ed25519 keypair mcp mcp-server model-context-protocol private-key rust solana solana-keygen solana-vanity-address solana-wallet typescript vanity-addre",
-   "registryName": null,
-   "repo": "nirholas/solana-wallet-toolkit",
-   "packageName": "solana-wallet-toolkit-mcp",
-   "version": "0.1.1",
-   "website": "https://github.com/nirholas/solana-wallet-toolkit/tree/main/mcp-server#readme",
-   "updatedAt": "2026-12-14T06:08:04Z",
-   "tier": "executes",
-   "category": "wallet",
-   "networks": [
-    "solana"
-   ],
-   "actions": [
-    "sign",
-    "custody"
-   ],
-   "sources": [
-    {
-     "kind": "npm",
-     "url": "https://www.npmjs.com/package/solana-wallet-toolkit-mcp"
-    },
-    {
-     "kind": "github",
-     "url": "https://github.com/nirholas/solana-wallet-toolkit"
-    }
-   ],
-   "id": "nirholas-solana-wallet-toolkit-e69a4c6e0d",
-   "stars": 31,
-   "curated": true,
-   "popularity": 31,
-   "status": "inspected",
-   "seal": "guarded",
-   "evidence": {
-    "kind": "automated-evidence-scan",
-    "custody": "raw private key",
-    "checkedDate": "2026-12-18",
-    "url": "https://github.com/nirholas/solana-wallet-toolkit",
-    "snippet": "lease # Find an address that starts with \"Sol\" (case-insensitive), saved as a Solana CLI keypair file ./target/release/solana-vanity --prefix Sol --ignore-case ``` Use it from an AI assistan",
-    "guardSnippet": ", or fitness for any purpose. **ALWAYS:** - Audit the code yourself before any use - Use hardware wallets for significant funds - Understand that vanity address generation has inherent risks - Generate ke"
-   },
-   "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
-   "missingSince": null,
-   "fingerprint": "e431140912"
   },
   {
    "name": "@dimcool/mcp",
@@ -1295,103 +1580,9 @@
     "guardSnippet": "ource gas. Verify executable status, minimum output, fees and expiry. Only after separate owner approval and with a trusted external sender ready, use `dim_prepare_wallet_swap`. Verify and broadcast the unsigned step in the wal"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-19T15:01:53.471Z",
    "missingSince": null,
    "fingerprint": "5438babd43"
-  },
-  {
-   "name": "solana-token-launchpad-mcp",
-   "maker": "io.dedyn.tokensafety",
-   "description": "MCP server for AI agents to launch, buy, and sell Solana memecoins on the Sendoff token launchpad. Unsigned transactions only. Creators earn 0.4% of every trade; LP locks at graduation. A Pump.fun alternative on Meteora DBC.",
-   "registryName": "io.dedyn.tokensafety/solana-token-launchpad-mcp",
-   "repo": "rustymotor87-pixel/solana-token-launchpad-mcp",
-   "packageName": "solana-token-launchpad-mcp",
-   "version": "1.0.1",
-   "website": "https://tokensafety.dedyn.io/agent/",
-   "updatedAt": "2026-12-14T01:10:44Z",
-   "tier": "executes",
-   "category": "wallet",
-   "networks": [
-    "solana"
-   ],
-   "actions": [
-    "trade"
-   ],
-   "sources": [
-    {
-     "kind": "official-registry",
-     "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.dedyn.tokensafety%2Fsolana-token-launchpad-mcp&version=latest"
-    },
-    {
-     "kind": "npm",
-     "url": "https://www.npmjs.com/package/solana-token-launchpad-mcp"
-    },
-    {
-     "kind": "github",
-     "url": "https://github.com/rustymotor87-pixel/solana-token-launchpad-mcp"
-    }
-   ],
-   "id": "rustymotor87-pixel-solana-token-launchpad-mcp-4051e8fa05",
-   "stars": 0,
-   "curated": true,
-   "popularity": null,
-   "status": "inspected",
-   "seal": "guarded",
-   "evidence": {
-    "kind": "automated-evidence-scan",
-    "custody": "unknown",
-    "checkedDate": "2026-12-18",
-    "url": "https://www.npmjs.com/package/solana-token-launchpad-mcp",
-    "snippet": "eora Dynamic Bonding Curve. Every trade transaction this server returns is **unsigned**. You sign with your own wallet and submit it yourself. The server never sees private keys. - Flat",
-    "guardSnippet": null
-   },
-   "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
-   "missingSince": null,
-   "fingerprint": "abbd136daf"
-  },
-  {
-   "name": "@carbium/mcp",
-   "maker": "GitHub Actions",
-   "description": "MCP server for Carbium's Solana services: RPC and DAS reads, quotes and prices, unsigned swap and DCA transactions, the account API, the token API and a docs search",
-   "registryName": null,
-   "repo": "carbium-sh/carbium-js",
-   "packageName": "@carbium/mcp",
-   "version": "0.1.7",
-   "website": "https://github.com/carbium-sh/carbium-js/tree/main/packages/mcp#readme",
-   "updatedAt": "2026-12-14T00:30:29.439Z",
-   "tier": "executes",
-   "category": "swap",
-   "networks": [
-    "solana"
-   ],
-   "actions": [
-    "swap"
-   ],
-   "sources": [
-    {
-     "kind": "npm",
-     "url": "https://www.npmjs.com/package/@carbium/mcp"
-    }
-   ],
-   "id": "carbium-sh-carbium-js-aa9c76a714",
-   "stars": null,
-   "curated": true,
-   "popularity": 1911,
-   "status": "inspected",
-   "seal": "guarded",
-   "evidence": {
-    "kind": "automated-evidence-scan",
-    "custody": "raw private key",
-    "checkedDate": "2026-12-18",
-    "url": "https://github.com/carbium-sh/carbium-js",
-    "snippet": "/sdk/mcp ``` Each package has its own version and its own releases. Nothing here holds a private key, signs or sends: swap and DCA builds return an unsigned transaction for your own wallet.",
-    "guardSnippet": "releases. Nothing here holds a private key, signs or sends: swap and DCA builds return an unsigned transaction for your own wallet. ## Development ```sh pnpm install pnpm build pnpm test ``` `pnpm"
-   },
-   "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-18T23:57:32.695Z",
-   "missingSince": null,
-   "fingerprint": "e7f7af12ba"
   }
  ],
  "fullRegistryUrl": "/mcp-fiscal-registry.json"
