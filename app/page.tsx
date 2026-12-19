@@ -7,7 +7,7 @@ import FaqSection from "./components/sections/FaqSection";
 import BlogPreview from "./components/sections/BlogPreview";
 import Footer from "./components/sections/Footer";
 import HowItWorks from "./components/sections/HowItWorks";
-import McpFiscalTool from "./components/mcp-fiscal/McpFiscalTool";
+import McpFiscalHome from "./components/mcp-fiscal/McpFiscalHome";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
@@ -24,9 +24,9 @@ export default function Home() {
   return (
     <main className="flex flex-col min-h-screen bg-base">
       <HeroSection />
+      <McpFiscalHome />
       <HowItWorks />
       <ExpertiseSection />
-      <McpFiscalTool compact />
       <BotsArch />
       <SystemReveal />
       <FaqSection />
