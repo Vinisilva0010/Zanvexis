@@ -4,6 +4,7 @@
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import ServicesCarousel from "./ServicesCarousel";
 
 
 const TARGET_TEXT = "ZANVEXIS";
@@ -377,74 +378,9 @@ export default function HeroSection() {
         </header>
 
 
-        {/* Grid de 4 cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start">
-          {/* Coluna esquerda */}
-          <div className="flex flex-col gap-12 md:gap-16">
-            {FEATURED_GUIDES.slice(0, 2).map((guide: GuideItem, idx: number) => (
-              <article key={guide.slug} className="group flex flex-col gap-4">
-                <div className="relative w-full h-[400px] sm:h-[500px] rounded-2xl overflow-hidden border-[6px] border-[#9286fa] shadow-[0_0_30px_rgba(146,134,250,0.6)] hover:border-[#f84a1a] hover:shadow-[0_0_40px_rgba(248,74,26,0.8)] transition-all duration-300">
-                  <Image
-                    src={guide.image}
-                    alt={guide.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <Link href={guide.slug}>
-                    <h3
-                      className="font-title text-3xl sm:text-4xl font-black text-white uppercase leading-tight hover:text-shock transition-colors"
-                      style={{ WebkitTextStroke: "1px #f84a1a" }}
-                    >
-                      {guide.title}
-                    </h3>
-                  </Link>
-                  <p
-                    className="font-sans text-lg sm:text-xl font-black text-white leading-snug"
-                    style={{ WebkitTextStroke: "0.5px #f84a1a" }}
-                  >
-                    {guide.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-
-          {/* Coluna direita (deslocada) */}
-          <div className="flex flex-col gap-12 md:gap-16 md:translate-y-16">
-            {FEATURED_GUIDES.slice(2, 4).map((guide: GuideItem, idx: number) => (
-              <article key={guide.slug} className="group flex flex-col gap-4">
-                <div className="relative w-full h-[400px] sm:h-[500px] rounded-2xl overflow-hidden border-[6px] border-[#9286fa] shadow-[0_0_30px_rgba(146,134,250,0.6)] hover:border-[#f84a1a] hover:shadow-[0_0_40px_rgba(248,74,26,0.8)] transition-all duration-300">
-                  <Image
-                    src={guide.image}
-                    alt={guide.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <Link href={guide.slug}>
-                    <h3
-                      className="font-title text-3xl sm:text-4xl font-black text-white uppercase leading-tight hover:text-shock transition-colors"
-                      style={{ WebkitTextStroke: "1px #f84a1a" }}
-                    >
-                      {guide.title}
-                    </h3>
-                  </Link>
-                  <p
-                    className="font-sans text-lg sm:text-xl font-black text-white leading-snug"
-                    style={{ WebkitTextStroke: "0.5px #f84a1a" }}
-                  >
-                    {guide.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+        {/* Carrossel de serviços (cards grandes lado a lado, arrastar/swipe) */}
+        <div className="relative left-1/2 w-screen -translate-x-1/2">
+          <ServicesCarousel services={FEATURED_GUIDES} />
         </div>
       </div>
 
