@@ -11,7 +11,7 @@
   --red:var(--danger);--grey:var(--muted);--rule:var(--line);
   background:var(--bg);color:var(--ink);
   font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:14px;line-height:1.45;
-  padding-top:96px;min-height:100vh;color-scheme:light;
+  padding-top:96px;min-height:100vh;color-scheme:light;overflow-x:clip;max-width:100vw;
 }
 .root *{box-sizing:border-box}
 .root button,.root input,.root select{font:inherit;color:inherit}
@@ -81,7 +81,7 @@ h1.view-title{font-family:Archivo,sans-serif;font-size:1.55rem;font-weight:900;m
 .execbox{border:2px dashed var(--accent);background:var(--panel2);padding:.8rem;margin:.7rem 0;font-weight:700;border-radius:6px;line-height:1.5}
 .obsbox{border:2px dashed var(--line);background:var(--panel);padding:.8rem;margin:.7rem 0;font-weight:700;border-radius:6px;line-height:1.5}
 .controls{position:sticky;top:150px;z-index:30;background:var(--bg);padding:.6rem 0;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
-.search{flex:1 1 220px;min-height:42px;background:var(--panel);border:2px solid var(--line);border-radius:6px;color:var(--ink);font-weight:700;padding:0 .7rem}
+.search{flex:1 1 220px;min-width:0;max-width:100%;min-height:42px;background:var(--panel);border:2px solid var(--line);border-radius:6px;color:var(--ink);font-weight:700;padding:0 .7rem}
 .search:focus{outline:none;border-color:var(--accent)}
 .fbtn{min-height:42px;background:var(--panel);border:2px solid var(--line);border-radius:999px;color:var(--ink);font-weight:800;font-size:.86rem;padding:.3rem .8rem;cursor:pointer}
 .fbtn:hover{border-color:var(--accent)}
@@ -167,3 +167,5 @@ table.plain a:hover{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){
   .root *, .root *::before, .root *::after{animation-duration:.001s!important;transition-duration:.001s!important}
 }
+
+.wrap>*{min-width:0;max-width:100%}.controls>*{min-width:0}.banner,.lede,.freshline{overflow-wrap:anywhere}
