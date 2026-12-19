@@ -1,0 +1,244 @@
+[
+ {
+  "aliases": [
+   "phantom mcp"
+  ],
+  "category": "wallet",
+  "checkedAt": "2026-12-18",
+  "custody": {
+   "en": "Dedicated agent wallet, separate from the personal wallet",
+   "pt": "Carteira dedicada do agente, separada da carteira pessoal"
+  },
+  "depth": 18,
+  "guardrail": {
+   "en": "Scoped wallet; no documented spend limit found",
+   "pt": "Carteira separada; sem limite de gasto documentado encontrado"
+  },
+  "id": "phantom",
+  "maker": "Phantom",
+  "name": "Phantom MCP",
+  "networks": [
+   "solana",
+   "evm"
+  ],
+  "rawPrivateKey": false,
+  "seal": "guarded",
+  "signing": {
+   "en": "KMS policy signing after device-code sign-in",
+   "pt": "Assinatura KMS com política após login por código"
+  },
+  "source": "https://docs.phantom.com/phantom-mcp-server",
+  "spendLimitDocumented": false,
+  "verdict": {
+   "en": "Safest custody shape in the inspected set. Fund only what the agent may lose.",
+   "pt": "Modelo de custódia mais seguro entre os inspecionados. Deposite só o que o agente pode perder."
+  }
+ },
+ {
+  "aliases": [
+   "helius mcp",
+   "helius-mcp",
+   "helius-labs/core-ai"
+  ],
+  "category": "infra",
+  "checkedAt": "2026-12-18",
+  "custody": {
+   "en": "API key plus write tools for transfers and staking",
+   "pt": "Chave de API e ferramentas de escrita para transferências e staking"
+  },
+  "depth": 46,
+  "guardrail": {
+   "en": "Read-only flag exists; no documented spend limit found",
+   "pt": "Existe modo somente leitura; sem limite de gasto documentado encontrado"
+  },
+  "id": "helius",
+  "maker": "Helius",
+  "name": "Helius MCP",
+  "networks": [
+   "solana"
+  ],
+  "rawPrivateKey": false,
+  "seal": "elevated",
+  "signing": {
+   "en": "Write actions can move funds; read-only mode removes them",
+   "pt": "Ações de escrita movem fundos; modo somente leitura remove essas ações"
+  },
+  "source": "https://www.helius.dev/docs/agents/claude-code-plugin",
+  "spendLimitDocumented": false,
+  "verdict": {
+   "en": "Use read-only unless the agent truly must transact.",
+   "pt": "Use somente leitura, salvo se o agente realmente precisar transacionar."
+  }
+ },
+ {
+  "aliases": [
+   "sendaifun/solana-mcp"
+  ],
+  "category": "wallet",
+  "checkedAt": "2026-12-18",
+  "custody": {
+   "en": "Raw Solana private key in environment configuration",
+   "pt": "Chave privada Solana bruta na configuração de ambiente"
+  },
+  "depth": 82,
+  "guardrail": {
+   "en": "No documented spend limit or value approval found",
+   "pt": "Sem limite de gasto ou aprovação por valor documentados"
+  },
+  "id": "sendai-solana-mcp",
+  "maker": "SendAI",
+  "name": "SendAI solana-mcp",
+  "networks": [
+   "solana"
+  ],
+  "rawPrivateKey": true,
+  "seal": "high",
+  "signing": {
+   "en": "Local keypair can sign agent operations",
+   "pt": "Par de chaves local assina operações do agente"
+  },
+  "source": "https://github.com/sendaifun/solana-mcp",
+  "spendLimitDocumented": false,
+  "verdict": {
+   "en": "High custody. Never use a main wallet key.",
+   "pt": "Custódia alta. Nunca use a chave da carteira principal."
+  }
+ },
+ {
+  "aliases": [
+   "sendaifun/solana-agent-kit",
+   "@solana-agent-kit/adapter-mcp"
+  ],
+  "category": "wallet",
+  "checkedAt": "2026-12-18",
+  "custody": {
+   "en": "Wallet implementation chosen by builder; documented setup uses private key",
+   "pt": "Carteira escolhida por quem monta; setup documentado usa chave privada"
+  },
+  "depth": 86,
+  "guardrail": {
+   "en": "No documented spend limit or value approval found",
+   "pt": "Sem limite de gasto ou aprovação por valor documentados"
+  },
+  "id": "solana-agent-kit-mcp",
+  "maker": "SendAI",
+  "name": "Solana Agent Kit MCP adapter",
+  "networks": [
+   "solana"
+  ],
+  "rawPrivateKey": true,
+  "seal": "high",
+  "signing": {
+   "en": "Broad action surface through Agent Kit plugins",
+   "pt": "Superfície ampla de ações pelos plugins do Agent Kit"
+  },
+  "source": "https://docs.sendai.fun/llms-full.txt",
+  "spendLimitDocumented": false,
+  "verdict": {
+   "en": "Powerful and dangerous without an external policy layer.",
+   "pt": "Poderoso e perigoso sem uma camada externa de política."
+  }
+ },
+ {
+  "aliases": [
+   "pipedude/jupiter-mcp"
+  ],
+  "category": "dex",
+  "checkedAt": "2026-12-18",
+  "custody": {
+   "en": "Raw PRIVATE_KEY in local configuration",
+   "pt": "PRIVATE_KEY bruta na configuração local"
+  },
+  "depth": 90,
+  "guardrail": {
+   "en": "No documented spend limit or value approval found",
+   "pt": "Sem limite de gasto ou aprovação por valor documentados"
+  },
+  "id": "pipedude-jupiter-mcp",
+  "maker": "pipedude",
+  "name": "pipedude/jupiter-mcp",
+  "networks": [
+   "solana"
+  ],
+  "rawPrivateKey": true,
+  "seal": "high",
+  "signing": {
+   "en": "Executes Jupiter swaps from the configured wallet",
+   "pt": "Executa swaps Jupiter a partir da carteira configurada"
+  },
+  "source": "https://github.com/pipedude/jupiter-mcp",
+  "spendLimitDocumented": false,
+  "verdict": {
+   "en": "High custody community server. Isolated wallet only.",
+   "pt": "Servidor comunitário de custódia alta. Só carteira isolada."
+  }
+ },
+ {
+  "aliases": [
+   "quanghuynguyen1902/jupiter-mcp-server"
+  ],
+  "category": "dex",
+  "checkedAt": "2026-12-18",
+  "custody": {
+   "en": "Jupiter API access; transaction-building surface",
+   "pt": "Acesso à API Jupiter; superfície de construção de transações"
+  },
+  "depth": 58,
+  "guardrail": {
+   "en": "No documented spend limit or value approval found",
+   "pt": "Sem limite de gasto ou aprovação por valor documentados"
+  },
+  "id": "jupiter-mcp-server",
+  "maker": "quanghuynguyen1902",
+  "name": "jupiter-mcp-server",
+  "networks": [
+   "solana"
+  ],
+  "rawPrivateKey": false,
+  "seal": "elevated",
+  "signing": {
+   "en": "Can build and send swap transactions in documented tools",
+   "pt": "Pode construir e enviar swaps nas ferramentas documentadas"
+  },
+  "source": "https://github.com/quanghuynguyen1902/jupiter-mcp-server",
+  "spendLimitDocumented": false,
+  "verdict": {
+   "en": "Inspect the installed version and wallet path before funding.",
+   "pt": "Inspecione versão instalada e caminho da carteira antes de depositar."
+  }
+ },
+ {
+  "aliases": [
+   "neekmode/drift-mcp"
+  ],
+  "category": "trading",
+  "checkedAt": "2026-12-18",
+  "custody": {
+   "en": "Not yet inspected by Zanvexis",
+   "pt": "Ainda não inspecionado pela Zanvexis"
+  },
+  "depth": 68,
+  "guardrail": {
+   "en": "Unknown until inspection",
+   "pt": "Desconhecido até a inspeção"
+  },
+  "id": "drift-mcp",
+  "maker": "neekmode",
+  "name": "DRIFT-MCP",
+  "networks": [
+   "solana"
+  ],
+  "rawPrivateKey": null,
+  "seal": "pending",
+  "signing": {
+   "en": "Trading operations listed; signing path not verified",
+   "pt": "Operações de trading listadas; caminho de assinatura não verificado"
+  },
+  "source": "https://github.com/neekmode/DRIFT-MCP",
+  "spendLimitDocumented": null,
+  "verdict": {
+   "en": "No seal. Do not treat unknown as safe.",
+   "pt": "Sem selo. Não trate desconhecido como seguro."
+  }
+ }
+]
