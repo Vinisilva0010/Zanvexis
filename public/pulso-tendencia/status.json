@@ -1,0 +1,37 @@
+{
+  "generated_ms": 1797691386166,
+  "generated_at": "2026-12-19T14:43:06.166Z",
+  "expected_next_ms": 1797726600000,
+  "freshness": {
+    "state": "degraded",
+    "age_ms": 0,
+    "reasons": [
+      "2/227 source fetches failed"
+    ]
+  },
+  "counts": {
+    "attempted": 227,
+    "market_assets_shown": 54,
+    "market_assets_loaded": 108,
+    "crypto_assets": 3,
+    "live_market_signals": 19,
+    "live_crypto_signals": 1,
+    "alerts": 11,
+    "ipos_upcoming": 0,
+    "ipos_recent": 1,
+    "collection_signals": 1,
+    "errors": 2
+  },
+  "errors": [
+    {
+      "source": "rss",
+      "symbol": "www.coindesk.com",
+      "error": "HTTP 429 for www.coindesk.com"
+    },
+    {
+      "source": "rss",
+      "symbol": "decrypt.co",
+      "error": "The operation was aborted due to timeout"
+    }
+  ]
+}
