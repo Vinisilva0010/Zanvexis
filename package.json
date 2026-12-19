@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node test-middleware.js"
+    "test": "node test-middleware.js",
+    "collect:mcp-fiscal": "node scripts/collect-mcp-fiscal.mjs",
+    "test:mcp-fiscal": "node --test scripts/collect-mcp-fiscal.test.mjs"
   },
   "dependencies": {
     "@clerk/nextjs": "^6.30.0",

@@ -20,6 +20,7 @@ const STATIC_ROUTES = [
   "/cryptographic-telemetry",
   "/smart-water-metering",
   "/circular-economy",
+  "/mcp-fiscal",
   "/blog",
   "/about",
   "/profile-vinicius",

@@ -1,0 +1,54 @@
+name: Fiscal de MCP — coleta diária
+
+# Scheduled workflows only run from the default branch, so the daily
+# collection starts after this change is merged. workflow_dispatch lets
+# anyone with write access run it by hand before that.
+# The bot commits generated data files only (allowlist checked below);
+# seals change only through the curated seed / human inspections in a PR.
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mcp-fiscal-daily
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Test the collector rules
+        run: node --test scripts/collect-mcp-fiscal.test.mjs
+      - name: Collect money-touching MCP servers
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/collect-mcp-fiscal.mjs
+      - name: Refuse changes outside the generated data files
+        run: |
+          changed=$(git status --porcelain | awk '{print $2}')
+          for path in $changed; do
+            case "$path" in
+              public/mcp-fiscal-registry.json|app/components/mcp-fiscal/summary.json|app/components/mcp-fiscal/history.json) ;;
+              *) echo "Unexpected changed path: $path"; exit 1 ;;
+            esac
+          done
+      - name: Commit registry and history when they changed
+        run: |
+          if git diff --quiet -- public/mcp-fiscal-registry.json app/components/mcp-fiscal/summary.json app/components/mcp-fiscal/history.json; then
+            echo "No registry changes today."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/mcp-fiscal-registry.json app/components/mcp-fiscal/summary.json app/components/mcp-fiscal/history.json
+          git commit -m "chore(mcp-fiscal): daily registry collection"
+          git push
