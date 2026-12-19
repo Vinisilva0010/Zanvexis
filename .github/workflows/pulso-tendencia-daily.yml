@@ -1,0 +1,53 @@
+name: Pulso de Tendência — coleta diária
+
+# Scheduled workflows only run from the default branch, so the daily
+# collection starts after this change is merged. workflow_dispatch lets
+# anyone with write access run it by hand before that.
+# 00:30 UTC = 21:30 Brasília: after the US close and the crypto daily close,
+# so every candle in the snapshot is a closed candle.
+# The bot commits generated public data files only (allowlist checked below).
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pulso-tendencia-daily
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Test the collector rules
+        run: node --test scripts/pulso-tendencia/collect.test.mjs
+      - name: Collect public trend readings
+        run: node scripts/pulso-tendencia/collect.mjs
+      - name: Refuse changes outside the generated data files
+        run: |
+          changed=$(git status --porcelain | awk '{print $2}')
+          for path in $changed; do
+            case "$path" in
+              public/pulso-tendencia/snapshot.json|public/pulso-tendencia/history.json|public/pulso-tendencia/status.json|public/pulso-tendencia/collection.json) ;;
+              *) echo "Unexpected changed path: $path"; exit 1 ;;
+            esac
+          done
+      - name: Commit snapshot, history, status and collection when they changed
+        run: |
+          if git diff --quiet -- public/pulso-tendencia/; then
+            echo "No data changes today."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/pulso-tendencia/snapshot.json public/pulso-tendencia/history.json public/pulso-tendencia/status.json public/pulso-tendencia/collection.json
+          git commit -m "chore(pulso-tendencia): daily public collection"
+          git push

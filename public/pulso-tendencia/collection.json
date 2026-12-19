@@ -1,0 +1,34 @@
+{
+  "started_ms": 1797690698695,
+  "updated_ms": 1797691386166,
+  "records": {
+    "TMO|1d|trap|long|1797431400000": {
+      "key": "TMO|1d|trap|long|1797431400000",
+      "symbol": "TMO",
+      "name": "Thermo Fisher",
+      "signal_ms": 1797431400000,
+      "trigger": 701.2899780273438,
+      "stop": 651.9099731445312,
+      "target": 800.0499877929688,
+      "limit": 725.97998046875,
+      "in_window": false,
+      "seen_ms": 1797690698695,
+      "seen_status": "aberto",
+      "counted": false,
+      "status": "aberto",
+      "result_r": null,
+      "practical": {
+        "decided": true,
+        "filled": true,
+        "limit": 725.97998046875,
+        "entry": 712.4099731445312,
+        "entry_ms": 1797604200000,
+        "status": "aberto",
+        "exit": null,
+        "exit_ms": null,
+        "r": null
+      },
+      "last_seen_ms": 1797691386166
+    }
+  }
+}
