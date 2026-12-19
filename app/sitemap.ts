@@ -21,6 +21,7 @@ const STATIC_ROUTES = [
   "/smart-water-metering",
   "/circular-economy",
   "/mcp-fiscal",
+  "/pulso-tendencia",
   "/blog",
   "/about",
   "/profile-vinicius",

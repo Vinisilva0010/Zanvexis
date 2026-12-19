@@ -14,12 +14,13 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Zanvexis | Crypto Security, Trading Bots & AI Automation",
+    title: "Zanvexis | AI Agents, Crypto Security & Trading Systems",
     description:
-      "Zanvexis builds crypto security, trading bots, AI automation, and high-performance web platforms for companies in the US and Brazil. Rust, Solana, Go, Next.js.",
+      "Zanvexis builds AI agents, crypto security and trading systems in Rust, Solana, Python and TypeScript — including the Fiscal de MCP custody inspector and Pulso de Tendência (Trend Pulse). Short projects and consulting: zanvexistech@gmail.com.",
     path: "/",
+    keywords: ["AI agent engineering", "crypto security", "Solana", "Rust", "MCP custody inspector", "Fiscal de MCP", "Pulso de Tendência", "Trend Pulse", "Zanvexis"],
   }),
-  title: { absolute: "Zanvexis | Crypto Security, Trading Bots & AI Automation" },
+  title: { absolute: "Zanvexis | AI Agents, Crypto Security & Trading Systems" },
 };
 export default function Home() {
   return (

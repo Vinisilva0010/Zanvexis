@@ -35,11 +35,11 @@ const anton = Anton({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Zanvexis | Crypto Security, Trading Bots & AI Automation",
+    default: "Zanvexis | AI Agents, Crypto Security & Trading Systems",
     template: "%s | Zanvexis",
   },
   description:
-    "Zanvexis is an engineering studio building crypto security, trading bots, AI automation, and high-performance web platforms for companies in the US and Brazil.",
+    "Zanvexis is an engineering studio building AI agents, crypto security and trading systems — including the Fiscal de MCP custody inspector and Pulso de Tendência (Trend Pulse).",
   applicationName: SITE_NAME,
   authors: [{ name: "Vinicius da Silva Pontual", url: `${SITE_URL}/profile-vinicius` }],
   creator: "Vinicius da Silva Pontual",

@@ -53,6 +53,11 @@ h1.view-title{font-family:Archivo,sans-serif;font-size:1.55rem;font-weight:900;m
 .lede{color:var(--muted);font-size:.92rem;max-width:820px;margin:0 0 .7rem;font-weight:600}
 .freshline{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);font-weight:600;margin:0 0 .7rem}
 .banner{border:2px solid var(--warn);color:var(--ink);padding:.7rem .9rem;margin:.7rem 0;font-weight:700;background:var(--panel);border-radius:6px}
+.hire-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.1rem;margin:.7rem 0;padding:.7rem .9rem;border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--panel);border-radius:6px}
+.hire-cta p{margin:0;flex:1 1 300px;font-weight:700;line-height:1.45}
+.hire-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
+.hire-btn{display:inline-flex;align-items:center;min-height:48px;background:var(--accent);color:#fff;padding:.7rem 1rem;font-weight:900;text-decoration:none;border-radius:6px}
+.hire-mail{display:inline-flex;align-items:center;min-height:48px;color:var(--accent);font-weight:800;overflow-wrap:anywhere}
 .banner-red{border-color:var(--danger)}
 .section{margin:0 0 .9rem;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.9rem}
 .section-head{display:flex;align-items:baseline;gap:.6rem;border-bottom:2px solid var(--line);padding-bottom:.45rem;margin-bottom:.4rem;flex-wrap:wrap}
