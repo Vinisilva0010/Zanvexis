@@ -16,17 +16,17 @@ export type PulsoView =
   | "inicio" | "acoes" | "mercados" | "avisos" | "sinais"
   | "grafico" | "crash" | "coleta" | "eventos" | "config";
 
-const VIEWS: { id: PulsoView; path: string; pt: string; en: string }[] = [
-  { id: "inicio", path: "/pulso-tendencia", pt: "Início", en: "Home" },
-  { id: "acoes", path: "/pulso-tendencia/acoes", pt: "Ações", en: "Stocks" },
-  { id: "mercados", path: "/pulso-tendencia/mercados", pt: "Mercados", en: "Markets" },
-  { id: "sinais", path: "/pulso-tendencia/sinais", pt: "Sinais", en: "Signals" },
-  { id: "grafico", path: "/pulso-tendencia/grafico", pt: "Gráfico", en: "Chart" },
-  { id: "crash", path: "/pulso-tendencia/crash", pt: "Crash", en: "Crash" },
-  { id: "coleta", path: "/pulso-tendencia/coleta", pt: "Coleta", en: "Collection" },
-  { id: "eventos", path: "/pulso-tendencia/eventos", pt: "Eventos", en: "Events" },
-  { id: "config", path: "/pulso-tendencia/config", pt: "Config", en: "Settings" },
-  { id: "avisos", path: "/pulso-tendencia/avisos", pt: "Avisos", en: "Alerts" },
+const VIEWS: { id: PulsoView; path: string; pt: string; en: string; ic: string }[] = [
+  { id: "inicio", path: "/pulso-tendencia", pt: "Início", en: "Home", ic: "⌂" },
+  { id: "acoes", path: "/pulso-tendencia/acoes", pt: "Ações", en: "Stocks", ic: "▦" },
+  { id: "mercados", path: "/pulso-tendencia/mercados", pt: "Mercados", en: "Markets", ic: "◈" },
+  { id: "sinais", path: "/pulso-tendencia/sinais", pt: "Sinais", en: "Signals", ic: "▤" },
+  { id: "grafico", path: "/pulso-tendencia/grafico", pt: "Gráfico", en: "Chart", ic: "⌁" },
+  { id: "crash", path: "/pulso-tendencia/crash", pt: "Crash", en: "Crash", ic: "▽" },
+  { id: "coleta", path: "/pulso-tendencia/coleta", pt: "Coleta", en: "Collection", ic: "◎" },
+  { id: "eventos", path: "/pulso-tendencia/eventos", pt: "Eventos", en: "Events", ic: "◷" },
+  { id: "config", path: "/pulso-tendencia/config", pt: "Config", en: "Settings", ic: "⚙" },
+  { id: "avisos", path: "/pulso-tendencia/avisos", pt: "Avisos", en: "Alerts", ic: "!" },
 ];
 const MORE: PulsoView[] = ["crash", "eventos", "coleta", "sinais", "grafico", "config"];
 
@@ -227,11 +227,11 @@ function Chart({
             if (ev.key === "ArrowRight") setHover(Math.min(data.length - 1, (hover ?? data.length - 1) + 1));
           }}>
           {[0.25, 0.5, 0.75].map((f) => (
-            <line key={f} x1={padL} x2={W - padR} y1={padT + f * (H - padT - padB)} y2={padT + f * (H - padT - padB)} stroke="#262626" strokeWidth="1" />
+            <line key={f} x1={padL} x2={W - padR} y1={padT + f * (H - padT - padB)} y2={padT + f * (H - padT - padB)} stroke="#c4d2dc" strokeWidth="1" />
           ))}
           {data.map((c, i) => {
             const up = c[4] >= c[1];
-            const color = up ? "#2fbf71" : "#e5484d";
+            const color = up ? "#0e7a4d" : "#c62f2f";
             const bw = Math.max(1.5, step * 0.62);
             return (
               <g key={c[0]}>
@@ -241,8 +241,8 @@ function Chart({
               </g>
             );
           })}
-          {emaData && <polyline points={line(1)} fill="none" stroke="#a8a49a" strokeWidth="2.6" />}
-          {emaData && <polyline points={line(0)} fill="none" stroke="#51c3fc" strokeWidth="3" />}
+          {emaData && <polyline points={line(1)} fill="none" stroke="#5a6d7a" strokeWidth="2.6" />}
+          {emaData && <polyline points={line(0)} fill="none" stroke="#0b5fa5" strokeWidth="3" />}
           {(levels ?? []).map((l) => (
             <g key={l.label}>
               <line x1={padL} x2={W - padR} y1={y(l.value)} y2={y(l.value)} stroke={l.color}
@@ -252,14 +252,14 @@ function Chart({
               </text>
             </g>
           ))}
-          {hover != null && <line x1={x(hover)} x2={x(hover)} y1={padT} y2={H - padB} stroke="#f4f1ea" strokeWidth="1" strokeDasharray="4 4" />}
-          <text x={padL} y={H - 6} fill="#a8a49a" fontSize="13" fontWeight="700">{fmtDate(lang, data[0][0])}</text>
-          <text x={W - padR - 90} y={H - 6} fill="#a8a49a" fontSize="13" fontWeight="700">{fmtDate(lang, data[data.length - 1][0])}</text>
+          {hover != null && <line x1={x(hover)} x2={x(hover)} y1={padT} y2={H - padB} stroke="#12202b" strokeWidth="1" strokeDasharray="4 4" />}
+          <text x={padL} y={H - 6} fill="#5a6d7a" fontSize="13" fontWeight="700">{fmtDate(lang, data[0][0])}</text>
+          <text x={W - padR - 90} y={H - 6} fill="#5a6d7a" fontSize="13" fontWeight="700">{fmtDate(lang, data[data.length - 1][0])}</text>
         </svg>
       )}
       <div className={S.legend}>
-        <span><i style={{ background: "#51c3fc" }} />{lang === "pt" ? "média de 8 (EMA8)" : "8 average (EMA8)"}</span>
-        <span><i style={{ background: "#a8a49a" }} />{lang === "pt" ? "média de 80 (EMA80)" : "80 average (EMA80)"}</span>
+        <span><i style={{ background: "#0b5fa5" }} />{lang === "pt" ? "média de 8 (EMA8)" : "8 average (EMA8)"}</span>
+        <span><i style={{ background: "#5a6d7a" }} />{lang === "pt" ? "média de 80 (EMA80)" : "80 average (EMA80)"}</span>
         <span>{lang === "pt"
           ? "alta = preço acima da média de 8, e a de 8 acima da de 80"
           : "uptrend = price above the 8 average, and the 8 above the 80"}</span>
@@ -271,8 +271,8 @@ function Chart({
 function PullbackMark() {
   return (
     <svg className={S.mark} width="54" height="38" viewBox="0 0 54 38" aria-hidden="true">
-      <path d="M2 34 L18 12 L26 22 L52 4" fill="none" stroke="#f4f1ea" strokeWidth="5" strokeLinejoin="round" />
-      <path d="M2 36 L20 20 L28 27 L52 12" fill="none" stroke="#51c3fc" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M2 34 L18 12 L26 22 L52 4" fill="none" stroke="#12202b" strokeWidth="5" strokeLinejoin="round" />
+      <path d="M2 36 L20 20 L28 27 L52 12" fill="none" stroke="#0b5fa5" strokeWidth="3" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -311,10 +311,10 @@ function signalLevels(lang: Lang, t: Dict, item: Any) {
   const risk = Math.abs(trigger - item.stop);
   const limit = item.side === "long" ? trigger + 0.5 * risk : trigger - 0.5 * risk;
   return [
-    { label: t.trigger, value: trigger, color: "#f0b90b" },
-    { label: t.limit, value: limit, color: "#f0b90b", dash: true },
-    { label: t.stop, value: item.stop, color: "#e5484d" },
-    { label: t.target, value: item.target, color: "#2fbf71" },
+    { label: t.trigger, value: trigger, color: "#c77400" },
+    { label: t.limit, value: limit, color: "#c77400", dash: true },
+    { label: t.stop, value: item.stop, color: "#c62f2f" },
+    { label: t.target, value: item.target, color: "#0e7a4d" },
   ];
 }
 
@@ -382,7 +382,7 @@ function SignalRow({ lang, t, asset, item, showObs }: { lang: Lang; t: Dict; ass
           )}
           {asset?.symbol && (
             <p>
-              <Link href={`/pulso-tendencia/grafico?ativo=${encodeURIComponent(asset.symbol)}`} style={{ color: "#51c3fc", fontWeight: 800 }}>
+              <Link href={`/pulso-tendencia/grafico?ativo=${encodeURIComponent(asset.symbol)}`} style={{ color: "#0b5fa5", fontWeight: 800 }}>
                 {t.viewChart} →
               </Link>
             </p>
@@ -484,7 +484,7 @@ function InicioView({ lang, t, data, showObs }: { lang: Lang; t: Dict; data: Any
         {data.crash_risk && (
           <p style={{ fontWeight: 800 }}>
             {lang === "pt" ? "Termômetro de crash" : "Crash thermometer"}: {fmt(lang, data.crash_risk.score, 0)}/100 ({data.crash_risk.band}) —{" "}
-            <Link href="/pulso-tendencia/crash" style={{ color: "#51c3fc" }}>{lang === "pt" ? "ver a página Crash" : "see the Crash page"}</Link>
+            <Link href="/pulso-tendencia/crash" style={{ color: "#0b5fa5" }}>{lang === "pt" ? "ver a página Crash" : "see the Crash page"}</Link>
             {" "}({t.observation})
           </p>
         )}
@@ -700,9 +700,9 @@ function AvisosView({ lang, t, data }: { lang: Lang; t: Dict; data: Any }) {
             <span className={S.chip}>{a.market === "acoes" ? (lang === "pt" ? "ações" : "stocks") : (lang === "pt" ? "cripto" : "crypto")}</span>{" "}
             <span className={S.chip}>{a.asset}</span>{" "}
             {a.link
-              ? <a href={a.link} target="_blank" rel="noreferrer" style={{ color: "#f4f1ea", fontWeight: 800 }}>{a.title}</a>
+              ? <a href={a.link} target="_blank" rel="noreferrer" style={{ color: "#12202b", fontWeight: 800 }}>{a.title}</a>
               : <b>{a.title}</b>}
-            <div style={{ fontWeight: 600, color: "#d8d3c8" }}>{a.text}</div>
+            <div style={{ fontWeight: 600, color: "#12202b" }}>{a.text}</div>
             <div className={S.muted} style={{ fontSize: 14, fontWeight: 700 }}>{ago(lang, a.ms)} · {fmtDateTime(lang, a.ms)} (Brasília)</div>
           </div>
         ))}
@@ -776,7 +776,7 @@ function GraficoView({ lang, t, data, showObs, defaultTf }: { lang: Lang; t: Dic
         </span>
       </div>
       <p className={S.freshline}>
-        <b style={{ color: "#f4f1ea", fontSize: 20 }}>{asset.symbol}</b> {asset.name} · {t.price} {fmt(lang, asset.price)} ·{" "}
+        <b style={{ color: "#12202b", fontSize: 20 }}>{asset.symbol}</b> {asset.name} · {t.price} {fmt(lang, asset.price)} ·{" "}
         {t.trend} {trendWord(t, asset.trend)} · {t.lastCandle} {fmtDate(lang, asset.last_candle_ms)}
       </p>
       <Chart lang={lang} candles={tf === "1d" ? asset.daily : asset.weekly}
@@ -889,18 +889,18 @@ function CrashView({ lang, t, data }: { lang: Lang; t: Dict; data: Any }) {
             {[30, 50, 70].map((v) => (
               <g key={v}>
                 <line x1={padL} x2={W - padR} y1={y(v)} y2={y(v)} stroke="#333" strokeDasharray="5 5" />
-                <text x={W - padR + 4} y={y(v) + 5} fill="#a8a49a" fontSize="13" fontWeight="800">{v}</text>
+                <text x={W - padR + 4} y={y(v) + 5} fill="#5a6d7a" fontSize="13" fontWeight="800">{v}</text>
               </g>
             ))}
-            <polyline points={lineFor(2)} fill="none" stroke="#51c3fc" strokeWidth="2.4" />
-            <polyline points={lineFor(1)} fill="none" stroke="#f0b90b" strokeWidth="2.8" />
-            {hover != null && <line x1={x(hover)} x2={x(hover)} y1={padT} y2={H - padB} stroke="#f4f1ea" strokeDasharray="4 4" />}
-            <text x={padL} y={H - 8} fill="#a8a49a" fontSize="13" fontWeight="700">{hist[0] ? fmtDate(lang, hist[0][0]) : ""}</text>
-            <text x={W - padR - 90} y={H - 8} fill="#a8a49a" fontSize="13" fontWeight="700">{hist.length ? fmtDate(lang, hist[hist.length - 1][0]) : ""}</text>
+            <polyline points={lineFor(2)} fill="none" stroke="#0b5fa5" strokeWidth="2.4" />
+            <polyline points={lineFor(1)} fill="none" stroke="#c77400" strokeWidth="2.8" />
+            {hover != null && <line x1={x(hover)} x2={x(hover)} y1={padT} y2={H - padB} stroke="#12202b" strokeDasharray="4 4" />}
+            <text x={padL} y={H - 8} fill="#5a6d7a" fontSize="13" fontWeight="700">{hist[0] ? fmtDate(lang, hist[0][0]) : ""}</text>
+            <text x={W - padR - 90} y={H - 8} fill="#5a6d7a" fontSize="13" fontWeight="700">{hist.length ? fmtDate(lang, hist[hist.length - 1][0]) : ""}</text>
           </svg>
           <div className={S.legend}>
-            <span><i style={{ background: "#f0b90b" }} />{lang === "pt" ? "risco de crash" : "crash risk"}</span>
-            <span><i style={{ background: "#51c3fc" }} />{lang === "pt" ? "pânico de venda" : "selling panic"}</span>
+            <span><i style={{ background: "#c77400" }} />{lang === "pt" ? "risco de crash" : "crash risk"}</span>
+            <span><i style={{ background: "#0b5fa5" }} />{lang === "pt" ? "pânico de venda" : "selling panic"}</span>
             <span>50–60 = {lang === "pt" ? "meio da queda, não aviso" : "middle of the fall, not a warning"}</span>
           </div>
         </div>
@@ -1022,7 +1022,7 @@ function EventosView({ lang, t, data }: { lang: Lang; t: Dict; data: Any }) {
             ? "Em 87 FOMC e 129 CPI de 2016 a 2026, o dia do evento mexeu parecido com um dia normal. Nas compras do setup diário, dentro da janela foram 322 trades a +0,30R em média e fora 156 a +0,42R — pular eventos descartaria cerca de 2/3 do setup sem prova de ganho. Observação apenas."
             : "Across 87 FOMC and 129 CPI releases from 2016 to 2026, event days moved much like normal days. Daily-setup buys inside the window: 322 trades at +0.30R average; outside: 156 at +0.42R — skipping events would discard about 2/3 of the setup with no proven gain. Observation only."}
         </p>
-        <p><Link href="/pulso-tendencia/coleta" style={{ color: "#51c3fc", fontWeight: 800 }}>
+        <p><Link href="/pulso-tendencia/coleta" style={{ color: "#0b5fa5", fontWeight: 800 }}>
           {lang === "pt" ? "Ver dentro/fora na coleta desta página →" : "See inside/outside in this page's collection →"}
         </Link></p>
       </Section>
@@ -1321,23 +1321,72 @@ export default function PulsoApp({ view, symbol, notFound }: { view: PulsoView; 
                   : `${t.updated} ${ago(lang, data.generated_ms)}`}
               </span>
             )}
+            <Link href="/pulso-tendencia/avisos" className={S["avisos-btn"]}
+              aria-current={view === "avisos" && !symbol ? "page" : undefined}>
+              <span className={S.dot} aria-hidden="true" />
+              {lang === "pt" ? "AVISOS" : "ALERTS"}
+              {unread > 0 && <span>{unread > 9 ? "9+" : unread}</span>}
+            </Link>
           </div>
         </div>
-        <nav className={S.nav} aria-label={t.title}>
-          {VIEWS.map((v) => (
-            <Link key={v.id} href={v.path}
-              className={`${view === v.id && !symbol ? S.active : ""} ${v.id === "avisos" ? S.avisos : ""}`}
-              aria-current={view === v.id && !symbol ? "page" : undefined}>
-              {lang === "pt" ? v.pt : v.en}
-              {v.id === "avisos" && unread > 0 && (
-                <span className={S.dot} aria-label={lang === "pt" ? `${unread} avisos novos` : `${unread} new alerts`}>
-                  {unread > 9 ? "9+" : unread}
-                </span>
-              )}
-            </Link>
-          ))}
-        </nav>
       </div>
+
+      <div className={S.shell}>
+        <aside className={S.sidebar} aria-label={t.title}>
+          <nav>
+            <div className={S["nav-label"]}>App</div>
+            <div className={S.nav}>
+              {(["inicio", "acoes", "mercados", "avisos"] as PulsoView[]).map((id) => {
+                const v = VIEWS.find((x) => x.id === id)!;
+                return (
+                  <Link key={id} href={v.path}
+                    className={view === id && !symbol ? S.active : ""}
+                    aria-current={view === id && !symbol ? "page" : undefined}>
+                    <span className={S.ic} aria-hidden="true">{v.ic}</span>
+                    {lang === "pt" ? v.pt : v.en}
+                    {id === "avisos" && unread > 0 && (
+                      <span className={S.dot} aria-label={lang === "pt" ? `${unread} avisos novos` : `${unread} new alerts`}>
+                        {unread > 9 ? "9+" : unread}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+          <nav>
+            <div className={S["nav-label"]}>{lang === "pt" ? "Ferramentas" : "Tools"}</div>
+            <div className={S.nav}>
+              {(["sinais", "grafico", "crash", "coleta", "eventos", "config"] as PulsoView[]).map((id) => {
+                const v = VIEWS.find((x) => x.id === id)!;
+                return (
+                  <Link key={id} href={v.path}
+                    className={view === id && !symbol ? S.active : ""}
+                    aria-current={view === id && !symbol ? "page" : undefined}>
+                    <span className={S.ic} aria-hidden="true">{v.ic}</span>
+                    {lang === "pt" ? v.pt : v.en}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+          <div className={S["side-status"]}>
+            <b>{lang === "pt" ? "Estado" : "Status"}</b>
+            {data ? (
+              <>
+                {t.updated} {ago(lang, data.generated_ms)}<br />
+                {data.counts?.market_assets_shown} {lang === "pt" ? "mercados" : "markets"} ·{" "}
+                {data.counts?.live_market_signals}+{data.counts?.live_crypto_signals}{" "}
+                {lang === "pt" ? "sinais vivos" : "live signals"}<br />
+              </>
+            ) : null}
+            <span className={S.muted}>
+              {lang === "pt"
+                ? "Sem chave de corretora. Nenhuma ordem é enviada."
+                : "No broker key. No order is ever sent."}
+            </span>
+          </div>
+        </aside>
 
       <main className={S.wrap}>
         <h1 className={S["view-title"]}>{symbol ? title : view === "inicio" ? t.title : title}</h1>
@@ -1390,6 +1439,7 @@ export default function PulsoApp({ view, symbol, notFound }: { view: PulsoView; 
           </>
         )}
       </main>
+      </div>
 
       {moreOpen && (
         <div className={S.sheet} role="menu" aria-label={t.more}>
@@ -1407,14 +1457,17 @@ export default function PulsoApp({ view, symbol, notFound }: { view: PulsoView; 
         {(["inicio", "acoes", "mercados", "avisos"] as PulsoView[]).map((id) => {
           const v = VIEWS.find((x) => x.id === id)!;
           return (
-            <Link key={id} href={v.path} className={view === id && !symbol ? S.active : ""}
+            <Link key={id} href={v.path}
+              className={`${view === id && !symbol ? S.active : ""} ${id === "avisos" ? S["avisos-link"] : ""}`}
               aria-current={view === id && !symbol ? "page" : undefined} onClick={() => setMoreOpen(false)}>
+              <span aria-hidden="true">{v.ic}</span>
               {lang === "pt" ? v.pt : v.en}
               {id === "avisos" && unread > 0 && <span className={S.dot}>{unread > 9 ? "9+" : unread}</span>}
             </Link>
           );
         })}
         <button type="button" aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}>
+          <span aria-hidden="true">≡</span>
           {moreOpen ? t.close : t.more}
         </button>
       </nav>
