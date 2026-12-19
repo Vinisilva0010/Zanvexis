@@ -1,12 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap");
 /* Pulso de Tendência — variedade TERMINAL quantitativo aprovada (nota 9).
    Mesma paleta/tipografia/densidade da prévia trend-pullback-3-variedades:
-   bg #eef2f5, panel #fff, panel2 #e6edf2, ink #12202b, muted #5a6d7a,
-   line #c4d2dc, accent #0b5fa5, ok #0e7a4d, warn #c77400, danger #c62f2f,
+   bg #fff4ec, panel #fff, panel2 #ffe8d6, ink #2b1608, muted #7a5a44,
+   line #f0c9a8, accent #c2410c, ok #0e7a4d, warn #a16207, danger #c62f2f,
    radius 6px, Archivo + IBM Plex Mono, sidebar 204px, topbar 54px. */
 .root{
-  --bg:#eef2f5;--panel:#fff;--panel2:#e6edf2;--ink:#12202b;--muted:#5a6d7a;
-  --line:#c4d2dc;--accent:#0b5fa5;--ok:#0e7a4d;--warn:#c77400;--danger:#c62f2f;
+  --bg:#fff4ec;--panel:#fff;--panel2:#ffe8d6;--ink:#2b1608;--muted:#7a5a44;
+  --line:#f0c9a8;--accent:#c2410c;--ok:#0e7a4d;--warn:#a16207;--danger:#c62f2f;
   --bone:var(--ink);--sky:var(--accent);--amber:var(--warn);--green:var(--ok);
   --red:var(--danger);--grey:var(--muted);--rule:var(--line);
   background:var(--bg);color:var(--ink);
@@ -152,7 +152,7 @@ table.plain a:hover{color:var(--accent)}
   .bottombar a.active{color:var(--accent)}
   .bottombar a.avisos-link{color:var(--danger)}
   .bottombar .dot{position:absolute;top:4px;right:calc(50% - 28px);margin:0}
-  .sheet{display:block;position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));z-index:64;background:var(--panel);border-top:2px solid var(--line);padding:.5rem 1rem 1rem;box-shadow:0 -10px 30px rgba(18,32,43,.18)}
+  .sheet{display:block;position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));z-index:64;background:var(--panel);border-top:2px solid var(--line);padding:.5rem 1rem 1rem;box-shadow:0 -10px 30px rgba(43,22,8,.18)}
   .sheet a{display:flex;justify-content:space-between;color:var(--ink);text-decoration:none;font-weight:800;font-size:1rem;padding:.7rem .2rem;border-bottom:1px solid var(--line)}
   .sheet a.active{color:var(--accent)}
 }
