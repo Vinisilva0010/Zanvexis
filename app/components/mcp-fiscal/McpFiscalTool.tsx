@@ -8,6 +8,10 @@ const copy = {
   en: {
     kicker: "ZANVEXIS CUSTODY CHART", title: "MCP Fiscal",
     sub: "Before an agent touches money, check who holds the key.",
+    descriptor: "MCP custody inspector for money-touching MCP servers",
+    hireText: "Want this custody check on your own MCP server or agent wallet? Hire Zanvexis for a short project or consulting in crypto and AI agents.",
+    hireButton: "Hire for a short project",
+    hireOr: "or write to",
     compact: "Check custody before funding an agent wallet.",
     search: "Search name, maker, repo, network…",
     allTiers: "All money contact", inspectedOnly: "Inspected only",
@@ -41,6 +45,10 @@ const copy = {
   pt: {
     kicker: "CARTA DE CUSTÓDIA ZANVEXIS", title: "Fiscal de MCP",
     sub: "Antes de um agente tocar dinheiro, confira quem segura a chave.",
+    descriptor: "MCP custody inspector — inspetor de custódia de servidores MCP que mexem com dinheiro",
+    hireText: "Quer essa checagem de custódia no seu servidor MCP ou na carteira do seu agente? Contrate a Zanvexis para um projeto curto ou consultoria em cripto e agentes de IA.",
+    hireButton: "Contratar projeto curto",
+    hireOr: "ou escreva para",
     compact: "Confira a custódia antes de depositar na carteira do agente.",
     search: "Buscar nome, autor, repositório, rede…",
     allTiers: "Todo contato com dinheiro", inspectedOnly: "Só inspecionados",
@@ -165,6 +173,12 @@ export default function McpFiscalTool({ compact = false }: { compact?: boolean }
         .mcp-wrap{max-width:1180px;margin:auto}.mcp-kicker{font:700 13px var(--font-fira-code),monospace;letter-spacing:.22em;color:var(--brass)}
         .mcp-title{font-family:var(--font-anton),sans-serif;font-size:clamp(48px,8vw,104px);line-height:.92;margin:10px 0;text-transform:uppercase}
         .is-compact .mcp-title{font-size:clamp(40px,6vw,72px)} .mcp-sub{font-size:clamp(19px,2.4vw,28px);font-weight:700;max-width:780px;line-height:1.25}
+        .mcp-descriptor{font:700 14px var(--font-fira-code),monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);margin:2px 0 0}
+        .mcp-hire{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 4px;padding:14px 16px;border:1px solid rgba(215,169,79,.65);border-left:6px solid var(--brass);background:rgba(4,31,41,.45)}
+        .mcp-hire p{margin:0;flex:1 1 320px;font-weight:700;line-height:1.45}
+        .mcp-hire-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+        .mcp-hire-btn{display:inline-flex;align-items:center;min-height:48px;background:var(--brass);color:#17262b;padding:12px 18px;font-weight:900;text-decoration:none;box-shadow:5px 5px 0 rgba(0,0,0,.28)}
+        .mcp-hire-mail{display:inline-flex;align-items:center;min-height:48px;color:var(--paper);font-weight:800;overflow-wrap:anywhere}
         .mcp-coverage{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
         .mcp-coverage div{border:1px solid rgba(244,234,210,.4);background:rgba(4,31,41,.45);padding:16px}
         .mcp-coverage b{display:block;font-family:var(--font-anton),sans-serif;font-size:clamp(34px,5vw,58px);line-height:1;color:#fff}
@@ -197,7 +211,19 @@ export default function McpFiscalTool({ compact = false }: { compact?: boolean }
       <div className="mcp-wrap">
         <div className="mcp-kicker">{t.kicker} · {t.updated} {formatDate(SUMMARY.generatedAt, lang)}</div>
         <h2 className="mcp-title">{t.title}</h2>
+        {!compact && <p className="mcp-descriptor">{t.descriptor}</p>}
         <p className="mcp-sub">{compact ? t.compact : t.sub}</p>
+        {!compact && (
+          <div className="mcp-hire">
+            <p>{t.hireText}</p>
+            <div className="mcp-hire-actions">
+              <Link className="mcp-hire-btn" href="/contact">{t.hireButton} →</Link>
+              <span>{t.hireOr}{" "}
+                <a className="mcp-hire-mail" href="mailto:zanvexistech@gmail.com">zanvexistech@gmail.com</a>
+              </span>
+            </div>
+          </div>
+        )}
 
         <div className="mcp-coverage" aria-label={t.total}>
           <div><b>{coverage.total.toLocaleString(lang === "pt" ? "pt-BR" : "en-US")}</b><span>{t.total}</span></div>

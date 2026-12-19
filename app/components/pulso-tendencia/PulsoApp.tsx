@@ -51,6 +51,8 @@ const T = {
     notFound: "Esta página não existe. Mostrando o Início.",
     staleBanner: "Os números abaixo são os últimos recebidos. Confira antes de qualquer decisão.",
     sourceNote: "Dados recalculados na Zanvexis a partir de fontes públicas (Yahoo, Binance, alternative.me, Nasdaq, RSS). Não é o painel privado e nada aqui é recomendação de compra ou venda.",
+    hireText: "Precisa de uma ferramenta de mercado, sinais ou agentes parecida com esta? Contrate a Zanvexis para um projeto curto ou consultoria em cripto e agentes de IA.",
+    hireButton: "Contratar projeto curto", hireOr: "ou escreva para",
   },
   en: {
     title: "Trend Pulse", sub: "Zanvexis · public tool",
@@ -71,6 +73,8 @@ const T = {
     notFound: "This page does not exist. Showing Home.",
     staleBanner: "The numbers below are the last ones received. Check before any decision.",
     sourceNote: "Data recomputed at Zanvexis from public sources (Yahoo, Binance, alternative.me, Nasdaq, RSS). This is not the private dashboard and nothing here is a buy or sell recommendation.",
+    hireText: "Need a market, signals or agent tool built like this one? Hire Zanvexis for a short project or consulting in crypto and AI agents.",
+    hireButton: "Hire for a short project", hireOr: "or write to",
   },
 } as const;
 
@@ -1241,6 +1245,17 @@ export default function PulsoApp({ view, symbol, notFound }: { view: PulsoView; 
             {data.counts?.market_assets_shown} {lang === "pt" ? "mercados" : "markets"} ·{" "}
             {data.counts?.live_market_signals}+{data.counts?.live_crypto_signals} {lang === "pt" ? "sinais vivos" : "live signals"}
           </p>
+        )}
+        {view === "inicio" && !symbol && (
+          <div className={S["hire-cta"]}>
+            <p>{t.hireText}</p>
+            <div className={S["hire-actions"]}>
+              <Link className={S["hire-btn"]} href="/contact">{t.hireButton} →</Link>
+              <span>{t.hireOr}{" "}
+                <a className={S["hire-mail"]} href="mailto:zanvexistech@gmail.com">zanvexistech@gmail.com</a>
+              </span>
+            </div>
+          </div>
         )}
         {freshness === "stale" && data && (
           <div className={`${S.banner} ${S["banner-red"]}`}>{t.stale} {fmtDateTime(lang, data.generated_ms)}. {t.staleBanner}</div>
