@@ -17,27 +17,9 @@ export interface ServiceCard {
  * movimento ao passar/arrastar), adaptado à identidade Zanvexis
  * preto/laranja/violeta. Sem marca, texto ou assets da Phantom.
  */
+// Ordem acompanha FEATURED_GUIDES (demanda primeiro):
+// IA agêntica, segurança, DeFi, infraestrutura empresarial.
 const CARD_STYLES = [
-  {
-    // Segurança: laranja Zanvexis
-    bg: "linear-gradient(160deg,#ff7a3c 0%,#f84a1a 55%,#c9330d 100%)",
-    text: "#1a0d06",
-    sub: "rgba(26,13,6,0.78)",
-    chipBg: "#140b06",
-    chipText: "#ffb287",
-    ring: "rgba(20,11,6,0.35)",
-    chips: ["Smart contracts", "Wallets", "Incident response"],
-  },
-  {
-    // Infraestrutura: violeta já usado no site
-    bg: "linear-gradient(160deg,#b7aefc 0%,#9286fa 55%,#6f5fe8 100%)",
-    text: "#171233",
-    sub: "rgba(23,18,51,0.78)",
-    chipBg: "#171233",
-    chipText: "#cfc8ff",
-    ring: "rgba(23,18,51,0.35)",
-    chips: ["Custody", "Governance", "Integration"],
-  },
   {
     // IA agêntica: osso/creme, como o card claro da referência
     bg: "linear-gradient(160deg,#f7f3f1 0%,#ece5df 60%,#ddd2c8 100%)",
@@ -49,6 +31,16 @@ const CARD_STYLES = [
     chips: ["AI agents", "Automation", "Trading logic"],
   },
   {
+    // Segurança: laranja Zanvexis
+    bg: "linear-gradient(160deg,#ff7a3c 0%,#f84a1a 55%,#c9330d 100%)",
+    text: "#1a0d06",
+    sub: "rgba(26,13,6,0.78)",
+    chipBg: "#140b06",
+    chipText: "#ffb287",
+    ring: "rgba(20,11,6,0.35)",
+    chips: ["Smart contracts", "Wallets", "Incident response"],
+  },
+  {
     // DeFi: preto Zanvexis com laranja
     bg: "linear-gradient(160deg,#241a16 0%,#120c0a 60%,#000000 100%)",
     text: "#f7f3f1",
@@ -57,6 +49,16 @@ const CARD_STYLES = [
     chipText: "#fff4ec",
     ring: "rgba(248,74,26,0.55)",
     chips: ["Tokenomics", "Attack surface", "DeFi"],
+  },
+  {
+    // Infraestrutura: violeta já usado no site
+    bg: "linear-gradient(160deg,#b7aefc 0%,#9286fa 55%,#6f5fe8 100%)",
+    text: "#171233",
+    sub: "rgba(23,18,51,0.78)",
+    chipBg: "#171233",
+    chipText: "#cfc8ff",
+    ring: "rgba(23,18,51,0.35)",
+    chips: ["Custody", "Governance", "Integration"],
   },
 ] as const;
 
@@ -218,11 +220,21 @@ export default function ServicesCarousel({ services }: { services: ServiceCard[]
                 }}
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span
-                    className="font-mono text-sm font-black tracking-widest"
-                    style={{ color: s.sub }}
-                  >
-                    {String(i + 1).padStart(2, "0")}
+                  <span className="flex items-center gap-3">
+                    <span
+                      className="font-mono text-sm font-black tracking-widest"
+                      style={{ color: s.sub }}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {i === 0 && (
+                      <span
+                        className="rounded-full px-3 py-1 font-sans text-[12px] font-black uppercase tracking-wide"
+                        style={{ background: s.chipBg, color: s.chipText }}
+                      >
+                        Most requested
+                      </span>
+                    )}
                   </span>
                   <Link
                     href={service.slug}

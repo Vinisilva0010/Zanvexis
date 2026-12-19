@@ -24,21 +24,10 @@ interface GuideItem {
 }
 
 
+// Ordem por demanda: o que quem abre o site procura primeiro fica bem à vista.
+// IA agêntica, segurança cripto, DeFi e, por último, infraestrutura empresarial.
+// Os 4 serviços reais continuam no carrossel, nenhum removido nem inventado.
 const FEATURED_GUIDES: GuideItem[] = [
-  {
-    title: "Smart Contract & Full-Stack Crypto Security",
-    description:
-      "End-to-end security audits covering smart contracts, wallets, backend systems, frontend risks, and incident response — because a clean audit report means nothing if the rest of the stack is exposed.",
-    image: "/service/im1.png",
-    slug: "/services/crypto-security",
-  },
-  {
-    title: "Enterprise Blockchain Infrastructure",
-    description:
-      "Design and deployment of permissioned and public blockchain systems for businesses, including custody architecture, on-chain governance, and integration with existing enterprise infrastructure.",
-    image: "/service/im22.png",
-    slug: "/services/enterprise-blockchain",
-  },
   {
     title: "Agentic AI Development & Automation",
     description:
@@ -47,11 +36,25 @@ const FEATURED_GUIDES: GuideItem[] = [
     slug: "/services/agentic-ai",
   },
   {
+    title: "Smart Contract & Full-Stack Crypto Security",
+    description:
+      "End-to-end security audits covering smart contracts, wallets, backend systems, frontend risks, and incident response — because a clean audit report means nothing if the rest of the stack is exposed.",
+    image: "/service/im1.png",
+    slug: "/services/crypto-security",
+  },
+  {
     title: "DeFi Protocol Design & Programmable Economies",
     description:
       "Architecture and engineering for DeFi protocols, tokenomics, and programmable financial systems — built to withstand real attack surfaces, not just theoretical ones.",
     image: "/service/im4.png",
     slug: "/services/defi-protocols",
+  },
+  {
+    title: "Enterprise Blockchain Infrastructure",
+    description:
+      "Design and deployment of permissioned and public blockchain systems for businesses, including custody architecture, on-chain governance, and integration with existing enterprise infrastructure.",
+    image: "/service/im22.png",
+    slug: "/services/enterprise-blockchain",
   },
 ];
 
@@ -359,7 +362,7 @@ export default function HeroSection() {
 
 
       {/* Dobra 2: 4 Guias Principais */}
-      <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 -mt-12 md:-mt-24 pb-20 flex flex-col gap-12">
+      <div id="servicos" className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 -mt-12 md:-mt-24 pb-20 flex flex-col gap-12 scroll-mt-28">
         <header className="flex flex-col gap-4 max-w-4xl">
           <h2
             className="font-title text-5xl sm:text-7xl font-black uppercase text-white tracking-tight leading-none"

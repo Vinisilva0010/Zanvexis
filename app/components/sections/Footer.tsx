@@ -22,6 +22,12 @@ export default function Footer() {
           <p className="font-mono text-base text-xs md:text-sm uppercase font-bold">
             Brasil, BR // EST. 2024
           </p>
+          <Link
+            href="mailto:zanvexistech@gmail.com"
+            className="font-mono text-base text-sm md:text-base font-black underline underline-offset-4 hover:no-underline mt-3"
+          >
+            zanvexistech@gmail.com
+          </Link>
         </div>
 
         {/* ÍCONES BRUTALISTAS (Sem texto, só os ícones pesados) */}
@@ -93,6 +99,27 @@ export default function Footer() {
             className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
           >
             Services
+          </Link>
+
+          <Link
+            href="/mcp-fiscal"
+            className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
+          >
+            MCP inspector
+          </Link>
+
+          <Link
+            href="/pulso-tendencia"
+            className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
+          >
+            Trend Pulse
+          </Link>
+
+          <Link
+            href="/#faq"
+            className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
+          >
+            FAQ
           </Link>
 
           <Link

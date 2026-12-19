@@ -79,4 +79,11 @@ export const extra: Record<string, string> = {
   "No hourly billing": "Sem cobrança por hora",
   "Documentation": "Documentação",
   "The code is yours": "O código é seu",
+  "Most requested": "Mais procurado",
+  "tools": "ferramentas",
+  "mcp inspector": "fiscal de mcp",
+  "trend pulse": "pulso de tendência",
+  "faq": "perguntas frequentes",
+  "MCP inspector": "Fiscal de MCP",
+  "Trend Pulse": "Pulso de Tendência",
 };

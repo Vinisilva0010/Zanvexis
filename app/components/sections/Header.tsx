@@ -53,14 +53,20 @@ export default function Header() {
     
   ];
 
+  const toolLinks = [
+    { name: "mcp inspector", href: "/mcp-fiscal" },
+    { name: "trend pulse", href: "/pulso-tendencia" },
+    { name: "faq", href: "/#faq" },
+  ];
+
   return (
     <>
       <nav className="fixed top-0 left-0 w-full bg-base border-b-[4px] border-white z-[100] h-24 flex items-center">
         <div className="max-w-7xl mx-auto w-full px-4 md:px-12 flex justify-between items-center">
           {/* LOGO */}
-          <Link href="/" className="group flex items-center">
+          <Link href="/" className="group flex items-center shrink-0 mr-6">
             <span
-              className="font-title text-3xl md:text-5xl uppercase font-black text-white leading-none tracking-tight transition-all group-hover:text-shock"
+              className="font-title text-3xl md:text-4xl xl:text-5xl uppercase font-black text-white leading-none shrink-0 tracking-tight transition-all group-hover:text-shock"
               style={{ textShadow: "3px 3px 0px #000000" }}
             >
              zanvexis
@@ -68,10 +74,10 @@ export default function Header() {
           </Link>
 
           {/* DESKTOP NAV */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          <div className="hidden md:flex items-center gap-4 xl:gap-7">
             <Link
               href="/"
-              className={`font-mono text-base font-black uppercase tracking-wider transition-colors hover:text-shock ${
+              className={`font-mono text-sm xl:text-[15px] font-black uppercase tracking-wider whitespace-nowrap transition-colors hover:text-shock ${
                 pathname === "/"
                   ? "text-shock underline underline-offset-8 decoration-[4px]"
                   : "text-white"
@@ -82,7 +88,7 @@ export default function Header() {
 
             {/* DROPDOWN MARKETPLACES */}
             <div className="relative group py-6">
-              <button className="flex items-center gap-2 font-mono text-base font-black uppercase tracking-wider text-white group-hover:text-shock transition-colors">
+              <button className="flex items-center gap-2 font-mono text-sm xl:text-[15px] font-black uppercase tracking-wider whitespace-nowrap text-white group-hover:text-shock transition-colors">
                 services
                 <span className="text-xs transition-transform duration-200 group-hover:rotate-180">▼</span>
               </button>
@@ -102,7 +108,7 @@ export default function Header() {
 
             {/* DROPDOWN OPERAÇÃO */}
             <div className="relative group py-6">
-              <button className="flex items-center gap-2 font-mono text-base font-black uppercase tracking-wider text-white group-hover:text-shock transition-colors">
+              <button className="flex items-center gap-2 font-mono text-sm xl:text-[15px] font-black uppercase tracking-wider whitespace-nowrap text-white group-hover:text-shock transition-colors">
                 Projects
                 <span className="text-xs transition-transform duration-200 group-hover:rotate-180">▼</span>
               </button>
@@ -120,9 +126,29 @@ export default function Header() {
               </div>
             </div>
 
+            {/* DROPDOWN FERRAMENTAS */}
+            <div className="relative group py-6">
+              <button className="flex items-center gap-2 font-mono text-sm xl:text-[15px] font-black uppercase tracking-wider whitespace-nowrap text-white group-hover:text-shock transition-colors">
+                tools
+                <span className="text-xs transition-transform duration-200 group-hover:rotate-180">▼</span>
+              </button>
+
+              <div className="absolute top-full left-0 w-64 bg-base border-[4px] border-white shadow-[6px_6px_0px_#000000] p-4 flex flex-col gap-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                {toolLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="font-mono text-sm font-black text-white hover:text-base hover:bg-white p-2.5 border-b-2 border-white/20 last:border-none transition-all uppercase"
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
             <Link
               href="/blog"
-              className={`font-mono text-base font-black uppercase tracking-wider transition-colors hover:text-shock ${
+              className={`font-mono text-sm xl:text-[15px] font-black uppercase tracking-wider whitespace-nowrap transition-colors hover:text-shock ${
                 pathname === "/blog"
                   ? "text-shock underline underline-offset-8 decoration-[4px]"
                   : "text-white"
@@ -132,7 +158,7 @@ export default function Header() {
             </Link>
             <Link
               href="/team"
-              className={`font-mono text-base font-black uppercase tracking-wider transition-colors hover:text-shock ${
+              className={`font-mono text-sm xl:text-[15px] font-black uppercase tracking-wider whitespace-nowrap transition-colors hover:text-shock ${
                 pathname === "/team"
                   ? "text-shock underline underline-offset-8 decoration-[4px]"
                   : "text-white"
@@ -146,7 +172,7 @@ export default function Header() {
             {/* CTA BUTTON */}
             <Link
               href="/blog"
-              className="border-[4px] border-white bg-shock text-base px-6 py-3 font-mono text-sm font-black uppercase shadow-[4px_4px_0px_#000000] hover:bg-white hover:text-base hover:-translate-y-1 active:translate-y-0 active:shadow-none transition-all"
+              className="border-[4px] border-white bg-shock text-base px-4 xl:px-6 py-3 font-mono text-xs xl:text-sm font-black uppercase whitespace-nowrap shadow-[4px_4px_0px_#000000] hover:bg-white hover:text-base hover:-translate-y-1 active:translate-y-0 active:shadow-none transition-all"
             >
               ACCESS GUIDES [›]
             </Link>
@@ -271,6 +297,17 @@ export default function Header() {
                    BLOG & GUIDES
                   </Link>
                 </li>
+                {toolLinks.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setIsMenuOpen(false)}
+                      className="text-white hover:text-shock transition-colors block py-1"
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
                 <li>
                   <Link
                     href="/about"
