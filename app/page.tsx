@@ -4,6 +4,7 @@ import ExpertiseSection from "@/app/components/sections/ProjectsTerminal";
 import BotsArch from "./components/sections/BotsArch";
 import SystemReveal from "./components/sections/SystemReveal";
 import FaqSection from "./components/sections/FaqSection";
+import PulsoHome from "./components/sections/PulsoHome";
 import BlogPreview from "./components/sections/BlogPreview";
 import Footer from "./components/sections/Footer";
 import HowItWorks from "./components/sections/HowItWorks";
@@ -29,6 +30,7 @@ export default function Home() {
       <ExpertiseSection />
       <BotsArch />
       <SystemReveal />
+      <PulsoHome />
       <FaqSection />
       <BlogPreview />
      <Footer />
