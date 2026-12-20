@@ -2,6 +2,15 @@ import summary from "./summary.json";
 
 export type Seal = "guarded" | "elevated" | "high" | "pending";
 export type Tier = "executes" | "custody" | "payment" | "adjacent";
+export type ControlType =
+  | "human-approval"
+  | "unsigned-only"
+  | "spend-limit"
+  | "policy"
+  | "dedicated-wallet"
+  | "signing-service"
+  | "read-only"
+  | "unknown";
 export type Bilingual = { en: string; pt: string };
 
 export type Inspection = {
@@ -43,9 +52,12 @@ export type McpRecord = {
   seal: Seal;
   curated?: boolean;
   popularity?: number | null;
+  controlTypes?: ControlType[];
   evidence?: {
     kind: "automated-evidence-scan";
     custody: string;
+    controlType?: ControlType;
+    controlTypes?: ControlType[];
     checkedDate: string;
     url: string;
     snippet: string | null;
@@ -83,6 +95,7 @@ export type McpSummary = {
     seals: Record<Seal, number>;
     curated: { total: number; inspected: number; pending: number };
     humanInspected: number;
+    controlTypes?: Record<ControlType, number>;
     rawPrivateKeyAmongInspected: number;
     spendLimitDocumentedAmongInspected: number;
     networks: Record<string, number>;

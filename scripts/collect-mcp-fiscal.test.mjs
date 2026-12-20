@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { classify, mergeRecords, normalizeRepo, recordKey } from "./collect-mcp-fiscal.mjs";
+import { capEvidenceSeal, classify, extractControlTypes, mergeRecords, normalizeRepo, recordKey } from "./collect-mcp-fiscal.mjs";
 
 test("classifies a signing Solana wallet as executes", () => {
   const verdict = classify("Solana MCP wallet that signs and sends transfers and swaps on Jupiter");
@@ -145,4 +145,71 @@ test("human inspections never erase curated evidence seals", async () => {
   applyInspections(records, [], "2026-12-18T00:00:00Z");
   assert.equal(records[0].status, "inspected");
   assert.equal(records[0].seal, "guarded");
+});
+
+
+test("typed controls are extracted from collected evidence", () => {
+  assert.deepEqual(
+    extractControlTypes("Per-payment caps, daily caps, human approval bands and a recipient allowlist"),
+    ["human-approval", "spend-limit", "policy"],
+  );
+  assert.deepEqual(
+    extractControlTypes("It never holds keys. Build tools return unsigned transactions only."),
+    ["unsigned-only", "read-only"],
+  );
+  assert.deepEqual(extractControlTypes("A weekly draw and an allowlist for an NFT"), ["policy"]);
+  assert.deepEqual(extractControlTypes("No documented spend limit or value approval found"), ["unknown"]);
+  assert.deepEqual(extractControlTypes("", "dedicated wallet"), ["dedicated-wallet"]);
+  assert.deepEqual(extractControlTypes("", "signing service"), ["signing-service"]);
+});
+
+test("typed-control cap never loosens an automated seal", () => {
+  assert.equal(capEvidenceSeal("guarded", "unknown", ["unknown"]), "elevated");
+  assert.equal(capEvidenceSeal("guarded", "dedicated wallet", ["spend-limit", "dedicated-wallet"]), "elevated");
+  assert.equal(capEvidenceSeal("guarded", "signing service", ["policy", "signing-service"]), "elevated");
+  assert.equal(capEvidenceSeal("guarded", "unknown", ["unsigned-only"]), "guarded");
+  assert.equal(capEvidenceSeal("guarded", "unknown", ["human-approval"]), "guarded");
+  assert.equal(capEvidenceSeal("guarded", "raw private key", ["unsigned-only"]), "high");
+  assert.equal(capEvidenceSeal("guarded", "raw private key", ["spend-limit", "policy"]), "high");
+  assert.equal(capEvidenceSeal("guarded", "raw private key", ["human-approval"]), "guarded");
+  assert.equal(
+    capEvidenceSeal(
+      "guarded", "raw private key", ["human-approval", "spend-limit"],
+      "The agent autonomously signs and sends transfers; human approval bands and spend limits are documented.",
+    ),
+    "elevated",
+  );
+  assert.equal(
+    capEvidenceSeal(
+      "guarded", "raw private key", ["human-approval"],
+      "The agent autonomously signs and sends transfers.",
+    ),
+    "high",
+  );
+  assert.equal(capEvidenceSeal("high", "unknown", ["human-approval"]), "high");
+  assert.equal(capEvidenceSeal("pending", "unknown", ["human-approval"]), "pending");
+});
+
+test("curated merge stores control types and pending remains unknown", async () => {
+  const { mergeCuratedUniverse } = await import("./collect-mcp-fiscal.mjs");
+  const records = [];
+  mergeCuratedUniverse(records, [
+    { name: "guarded-unknown", url: "https://example.com/a", repoUrl: null, packageUrl: null,
+      sources: ["awesome"], sourceUrls: ["https://example.com/a"], description: "wallet MCP",
+      chains: ["solana"], category: "wallet", custody: "unknown", seal: "guarded", tier: "inspected",
+      evidenceUrl: "https://example.com/a", evidenceSnippet: "A wallet for agents",
+      guardEvidenceSnippet: null, checkedDate: "2026-12-20", version: null, popularity: null },
+    { name: "pending-one", url: "https://example.com/b", repoUrl: null, packageUrl: null,
+      sources: ["awesome"], sourceUrls: ["https://example.com/b"], description: "payment MCP",
+      chains: ["unknown"], category: "payment", custody: "unknown", seal: "pending", tier: "pending",
+      evidenceUrl: "https://example.com/b", evidenceSnippet: "Human approval required",
+      guardEvidenceSnippet: null, checkedDate: "2026-12-20", version: null, popularity: null },
+  ], "2026-12-20T00:00:00Z");
+  assert.equal(records[0].seal, "elevated");
+  assert.deepEqual(records[0].controlTypes, ["unknown"]);
+  assert.equal(records[0].evidence.controlType, "unknown");
+  assert.equal(records[1].status, "discovered");
+  assert.equal(records[1].seal, "pending");
+  assert.deepEqual(records[1].controlTypes, ["unknown"]);
+  assert.equal(records[1].evidence, null);
 });

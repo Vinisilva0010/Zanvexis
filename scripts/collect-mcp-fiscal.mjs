@@ -19,7 +19,9 @@
  * Plus the curated universe seed (curated-universe.json): 807 deduped
  * money-touching servers, 349 with an automated docs-evidence scan and a
  * seal. That scan is regex evidence from README/docs, NOT a code audit:
- * "guarded" means the docs claim a control. Glama/Smithery need an API key
+ * "guarded" means the docs claim an affirmative typed control. The collector
+ * stores that control type as structured data; an unknown control never
+ * sustains "guarded". Glama/Smithery need an API key
  * (Glama also a data licence with attribution); PulseMCP/mcp.so are manual
  * seed only, so none of them are harvested here.
  */
@@ -118,6 +120,89 @@ export function classify(text) {
   return { actions, networks, tier, category, readOnly };
 }
 
+
+/* ---------------- typed custody controls ---------------- */
+
+export const CONTROL_TYPES = [
+  "human-approval",
+  "unsigned-only",
+  "spend-limit",
+  "policy",
+  "dedicated-wallet",
+  "signing-service",
+  "read-only",
+  "unknown",
+];
+
+const CONTROL_PATTERNS = [
+  ["human-approval", /\b(?:human|manual|owner|user) approval\b|\bapproval (?:is )?(?:required|bands?|flow|gate)\b|\brequires? (?:human |manual |owner |user )?approval\b|\bapprove (?:each|every|the) transaction\b|\b(?:user|owner) confirmation\b|\bconfirm (?:each|every|the) transaction\b|\bhardware wallet\b|\bledger (?:device|wallet|approval|confirmation)\b|\bmulti-?sig\b|\bcaller (?:still )?confirms\b|\b(?:payment|spend|transaction) approval\b|\bapproval (?:is sent|before (?:broadcast|execution|signing))\b/i],
+  ["unsigned-only", /\bunsigned transactions? only\b|\breturns? (?:an? )?unsigned\b|\bnever signs\b|\bdoes(?: not|n't) sign\b|\bno signing\b|\busers? (?:always )?sign (?:with )?their own\b|\bplayers sign their own\b|\byour (?:own )?wallet (?:signs|to sign)\b|\bsign (?:in|with) (?:your|their) own wallet\b|\bsign (?:them|it|transactions?) in (?:your|their) own wallet\b|\bnever sign\b|\bunsigned tx\b|\bhands? the signing request to (?:the )?user'?s wallet\b/i],
+  ["spend-limit", /\bspend(?:ing)? (?:limits?|caps?)\b|\bper[- ](?:payment|transaction|call) caps?\b|\bdaily caps?\b|\bbudget (?:cap|limit)\b|\bmaximum (?:spend|amount)\b|\bcap per(?: (?:payment|transaction|call|day))?\b|\bspend caps?\b/i],
+  ["policy", /\bspend(?:ing)? policy\b|\bpolicy (?:engine|rules?|verdict|gate)\b|\brecipient allowlist\b|\ballowlist\b|\ballow-list\b|\bsession key\b|\bscoped wallet\b|\bpre-sign (?:check|guard|policy)\b/i],
+  ["dedicated-wallet", /\bdedicated wallet\b|\bagent wallet\b|\bsession key\b|\bscoped wallet\b|\bsub-account\b/i],
+  ["signing-service", /\bsigning service\b|\bmpc signing\b|\bprivy\b|\bturnkey\b/i],
+  ["read-only", /\bread[- ]only\b|\banalytics only\b|\bnever (?:holds|signs?|sends)\b|\bdoes(?: not|n't) (?:sign|trade|hold|execute)\b/i],
+];
+
+function hasAffirmativeMatch(text, pattern) {
+  const flags = pattern.flags.includes("g") ? pattern.flags : `${pattern.flags}g`;
+  const regex = new RegExp(pattern.source, flags);
+  for (const match of String(text || "").matchAll(regex)) {
+    const before = String(text).slice(Math.max(0, match.index - 56), match.index);
+    const after = String(text).slice(match.index + match[0].length, match.index + match[0].length + 32);
+    const negatedBefore = /\b(?:no|not|without|never|lacks?|missing|absence of)(?:\s+[\w-]+){0,3}\s*$/i.test(before);
+    const negatedAfter = /^\s*(?:is\s+)?(?:not|never)\s+(?:required|documented|found|present|enforced)\b/i.test(after);
+    if (!negatedBefore && !negatedAfter) return true;
+  }
+  return false;
+}
+
+/**
+ * Extract typed controls from evidence already collected. This is still a
+ * documentation claim, never proof of behaviour. Custody-derived dedicated
+ * wallet / signing service are recorded as mitigations, but neither one is
+ * by itself an affirmative approval or unsigned-only control.
+ */
+export function extractControlTypes(text, custody = null) {
+  const found = new Set();
+  for (const [type, pattern] of CONTROL_PATTERNS) {
+    if (hasAffirmativeMatch(text, pattern)) found.add(type);
+  }
+  if (custody === "dedicated wallet") found.add("dedicated-wallet");
+  if (custody === "signing service") found.add("signing-service");
+  const ordered = CONTROL_TYPES.filter((type) => type !== "unknown" && found.has(type));
+  return ordered.length ? ordered : ["unknown"];
+}
+
+export function primaryControlType(controlTypes) {
+  return CONTROL_TYPES.find((type) => (controlTypes || []).includes(type)) || "unknown";
+}
+
+const SIGNS_ALONE = /\b(?:autonomous(?:ly)?|automatically|unattended)\b[^.]{0,48}\b(?:sign|send|trade|execute|broadcast)\b|\bsigns? and (?:sends?|broadcasts?|transmits?)\b|\bwithout (?:human |manual )?approval\b|\bno (?:human |manual )?approval (?:is )?required\b/i;
+
+/**
+ * Cap an automated evidence seal using the typed controls. This function
+ * only preserves or hardens a seal; it never upgrades one. Human
+ * inspections are handled separately and are not passed through here.
+ */
+export function capEvidenceSeal(seal, custody, controlTypes, evidenceText = "") {
+  if (seal !== "guarded") return seal;
+  const types = new Set(controlTypes || []);
+  const approval = types.has("human-approval");
+  const unsignedOnly = types.has("unsigned-only");
+  const limit = types.has("spend-limit");
+
+  if (custody === "raw private key") {
+    if (hasAffirmativeMatch(evidenceText, SIGNS_ALONE)) {
+      return approval && limit ? "elevated" : "high";
+    }
+    return approval ? "guarded" : "high";
+  }
+  if (approval || unsignedOnly) return "guarded";
+  if (custody === "api key trading") return "high";
+  return "elevated";
+}
+
 /* ---------------- helpers ---------------- */
 
 export function normalizeRepo(url) {
@@ -199,6 +284,7 @@ function baseRecord(partial) {
     networks: verdict.networks,
     actions: verdict.actions,
     sources: partial.sources || [],
+    controlTypes: ["unknown"],
   };
   record.id = `${slugify(record.repo || record.packageName || record.registryName || record.name)}-${hash(recordKey(record))}`;
   return record;
@@ -551,11 +637,20 @@ export function mergeCuratedUniverse(records, curated, nowIso) {
     record.curated = true;
     record.popularity = item.popularity ?? record.popularity ?? null;
     const inspected = item.tier === "inspected" && item.seal !== "pending";
+    const evidenceText = [item.evidenceSnippet, item.guardEvidenceSnippet].filter(Boolean).join("\n");
+    const controlTypes = inspected
+      ? extractControlTypes(evidenceText, item.custody)
+      : ["unknown"];
+    record.controlTypes = controlTypes;
     record.status = inspected ? "inspected" : "discovered";
-    record.seal = inspected ? item.seal : "pending";
+    record.seal = inspected
+      ? capEvidenceSeal(item.seal, item.custody, controlTypes, evidenceText)
+      : "pending";
     record.evidence = inspected ? {
       kind: "automated-evidence-scan",
       custody: item.custody, checkedDate: item.checkedDate,
+      controlType: primaryControlType(controlTypes),
+      controlTypes,
       url: item.evidenceUrl || item.url,
       snippet: item.evidenceSnippet || null,
       guardSnippet: item.guardEvidenceSnippet || null,
@@ -622,6 +717,13 @@ export function applyInspections(records, inspections, nowIso) {
       record.tier = "executes";
       record.description = `${inspection.custody.en}. ${inspection.signing.en}.`;
     }
+    if (inspected) {
+      const inspectionText = [
+        inspection.custody?.en, inspection.signing?.en, inspection.guardrail?.en,
+        inspection.spendLimitDocumented ? "spend limit documented" : "",
+      ].filter(Boolean).join("\n");
+      record.controlTypes = extractControlTypes(inspectionText);
+    }
     record.inspection = inspected ? { ...inspection, aliases: undefined, kind: "human" } : record.inspection || null;
     if (!record.sources.some((s) => s.url === inspection.source)) {
       record.sources.push({ kind: "inspection-source", url: inspection.source });
@@ -650,6 +752,10 @@ export function applyInspections(records, inspections, nowIso) {
       sources: [{ kind: "inspection-source", url: inspection.source }],
       status: inspected ? "inspected" : "discovered",
       seal: inspection.seal,
+      controlTypes: inspected ? extractControlTypes([
+        inspection.custody?.en, inspection.signing?.en, inspection.guardrail?.en,
+        inspection.spendLimitDocumented ? "spend limit documented" : "",
+      ].filter(Boolean).join("\n")) : ["unknown"],
       inspection: inspected ? { ...inspection, aliases: undefined, kind: "human" } : null,
       firstSeenAt: nowIso,
       lastSeenAt: nowIso,
@@ -661,7 +767,7 @@ export function applyInspections(records, inspections, nowIso) {
 function recordFingerprint(record) {
   return hash(JSON.stringify([
     record.name, record.description, record.version, record.updatedAt,
-    record.tier, record.seal, record.status,
+    record.tier, record.seal, record.status, record.controlTypes || ["unknown"],
     [...record.networks].sort(), [...record.actions].sort(),
   ]));
 }
@@ -731,7 +837,13 @@ export async function collect({ now = new Date() } = {}) {
   for (const record of records) {
     record.networks = normalizeChains(record.networks);
     if (!record.status) { record.status = "discovered"; record.seal = "pending"; record.inspection = null; }
-    if (record.status !== "inspected") record.seal = "pending";
+    if (!Array.isArray(record.controlTypes) || !record.controlTypes.length) {
+      record.controlTypes = ["unknown"];
+    }
+    if (record.status !== "inspected") {
+      record.seal = "pending";
+      record.controlTypes = ["unknown"];
+    }
   }
 
   const changes = [];
@@ -785,6 +897,10 @@ export async function collect({ now = new Date() } = {}) {
       high: active.filter((r) => r.seal === "high").length,
       pending: active.filter((r) => r.seal === "pending").length,
     },
+    controlTypes: Object.fromEntries(CONTROL_TYPES.map((type) => [
+      type,
+      inspected.filter((r) => (r.controlTypes || ["unknown"]).includes(type)).length,
+    ])),
     curated: {
       total: active.filter((r) => r.curated).length,
       inspected: active.filter((r) => r.curated && r.status === "inspected").length,
@@ -817,7 +933,7 @@ export async function collect({ now = new Date() } = {}) {
     generatedAt: nowIso,
     collector: "scripts/collect-mcp-fiscal.mjs",
     schedule: "daily via .github/workflows/mcp-fiscal-daily.yml (runs on the default branch after merge)",
-    honesty: "Discovery is not inspection. Pending servers have no seal and unknown custody. Seals come from an automated evidence scan of README/docs (guarded = docs claim a control) plus a few human inspections; neither is a code audit.",
+    honesty: "Discovery is not inspection. Pending servers have no seal and unknown custody. Seals come from an automated evidence scan of README/docs (guarded = docs claim an affirmative typed control; unknown control never sustains guarded) plus a few human inspections; neither is a code audit.",
     sources,
     coverage,
     recentChanges: [...changes, ...(previous.recentChanges || [])].slice(0, 100),
