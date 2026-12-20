@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/app/components/i18n/LanguageProvider";
-import { SUMMARY, type McpRecord, type Seal, type Tier } from "./data";
+import { SUMMARY, type ControlType, type McpRecord, type Seal, type Tier } from "./data";
 
 const copy = {
   en: {
@@ -23,12 +23,12 @@ const copy = {
     custody: "Custody", signing: "Signing path", guardrail: "Guardrail", verdict: "Chart verdict",
     description: "What it says it does", actions: "Money actions in its description", version: "Version",
     lastUpdated: "Source updated", firstSeen: "First seen here", lastSeen: "Last seen here",
-    sources: "Sources", open: "Open full chart", prev: "← Previous", next: "Next →", page: "Page", showing: "Showing", allSeals: "All seals", allStatuses: "All statuses", statusInspected: "Evidence-scanned", statusPending: "Pending (unknown)", evidence: "Docs evidence (automated scan)", guardEvidence: "Guardrail evidence in docs", custodyEvidence: "Custody evidence", checked: "Evidence checked", history: "Chart history", humanSeal: "Human inspection", autoSeal: "Automated evidence scan — docs claim, not verified in code",
+    sources: "Sources", open: "Open full chart", prev: "← Previous", next: "Next →", page: "Page", showing: "Showing", allSeals: "All seals", allStatuses: "All statuses", statusInspected: "Evidence-scanned", statusPending: "Pending (unknown)", evidence: "Docs evidence (automated scan)", guardEvidence: "Guardrail evidence in docs", custodyEvidence: "Custody evidence", controlType: "Typed control in docs", checked: "Evidence checked", history: "Chart history", humanSeal: "Human inspection", autoSeal: "Automated evidence scan — docs claim, not verified in code",
     of: "of", none: "No server matches this route.", loading: "Loading the full registry…",
     loadError: "The full registry did not load. Inspected servers are still shown; reload to try again.",
     agent: "AGENT", gate: "MCP GATE", wallet: "WALLET", reef: "REEF: RAW KEY", safe: "SAFE WATER",
     method: "How this chart stays current",
-    methodText: "A collector runs every day over the official MCP registry, npm, GitHub, crates.io, PyPI and awesome lists, deduplicates by repository or package, keeps first/last seen and records what changed. It merges a curated universe of 807 deduped money-touching servers: 349 had their README/docs scanned for custody evidence and carry a seal; the rest stay pending. A few seals are human inspections. The automated scan reads docs only — guarded means the docs claim a human/hardware/multisig or unsigned-only control. It is not a code audit and not a safety guarantee. Glama and Smithery need API keys (Glama also a data licence); PulseMCP and mcp.so are manual-seed only, so they are not harvested.",
+    methodText: "A collector runs every day over the official MCP registry, npm, GitHub, crates.io, PyPI and awesome lists, deduplicates by repository or package, keeps first/last seen and records what changed. It merges a curated universe of 807 deduped money-touching servers: 349 had their README/docs scanned for custody evidence and carry a seal; the rest stay pending. A few seals are human inspections. The automated scan reads docs only — guarded means the docs claim an affirmative typed control — human/hardware/multisig approval or unsigned-only; unknown control never sustains guarded. It is not a code audit and not a safety guarantee. Glama and Smithery need API keys (Glama also a data licence); PulseMCP and mcp.so are manual-seed only, so they are not harvested.",
     limits: "Limits, said plainly",
     limitsText: "No public registry lists literally every MCP server, and descriptions can lie or go stale between collections. Tier labels come from each server's own description. Seals come from regex evidence in docs: a guarded seal is a documented claim, not verified behaviour, and evidence can be misread. Unknown means pending, never safe. Re-check the exact installed version before funding any agent wallet.",
     submit: "Send an MCP for inspection",
@@ -60,12 +60,12 @@ const copy = {
     custody: "Custódia", signing: "Caminho da assinatura", guardrail: "Proteção", verdict: "Veredito da carta",
     description: "O que ele diz que faz", actions: "Ações de dinheiro na descrição", version: "Versão",
     lastUpdated: "Fonte atualizada", firstSeen: "Visto aqui desde", lastSeen: "Visto aqui por último",
-    sources: "Fontes", open: "Abrir carta completa", prev: "← Anterior", next: "Próxima →", page: "Página", showing: "Mostrando", allSeals: "Todos os selos", allStatuses: "Todos os estados", statusInspected: "Com evidência", statusPending: "Pendente (desconhecido)", evidence: "Evidência na documentação (varredura automática)", guardEvidence: "Evidência de proteção na documentação", custodyEvidence: "Evidência de custódia", checked: "Evidência conferida em", history: "Histórico na carta", humanSeal: "Inspeção humana", autoSeal: "Varredura automática de evidência — a documentação afirma, não foi verificado no código",
+    sources: "Fontes", open: "Abrir carta completa", prev: "← Anterior", next: "Próxima →", page: "Página", showing: "Mostrando", allSeals: "Todos os selos", allStatuses: "Todos os estados", statusInspected: "Com evidência", statusPending: "Pendente (desconhecido)", evidence: "Evidência na documentação (varredura automática)", guardEvidence: "Evidência de proteção na documentação", custodyEvidence: "Evidência de custódia", controlType: "Tipo de controle na documentação", checked: "Evidência conferida em", history: "Histórico na carta", humanSeal: "Inspeção humana", autoSeal: "Varredura automática de evidência — a documentação afirma, não foi verificado no código",
     of: "de", none: "Nenhum servidor nesta rota.", loading: "Carregando o registro completo…",
     loadError: "O registro completo não carregou. Os inspecionados continuam aqui; recarregue para tentar de novo.",
     agent: "AGENTE", gate: "PORTEIRO MCP", wallet: "CARTEIRA", reef: "RECIFE: CHAVE BRUTA", safe: "ÁGUA SEGURA",
     method: "Como esta carta fica atualizada",
-    methodText: "Um coletor roda todo dia no registro oficial de MCP, npm, GitHub, crates.io, PyPI e listas awesome, junta duplicados pelo repositório ou pacote, guarda quando cada servidor apareceu e foi visto por último e registra o que mudou. Ele incorpora um universo curado de 807 servidores que mexem com dinheiro, sem duplicados: 349 tiveram README/documentação varridos em busca de evidência de custódia e têm selo; o resto fica pendente. Alguns selos são inspeção humana. A varredura automática lê só a documentação — guardado significa que a documentação afirma controle humano, hardware, multisig ou só transação não assinada. Não é auditoria de código nem garantia de segurança. Glama e Smithery exigem chave de API (Glama também licença de dados); PulseMCP e mcp.so são só semente manual, então não são coletados.",
+    methodText: "Um coletor roda todo dia no registro oficial de MCP, npm, GitHub, crates.io, PyPI e listas awesome, junta duplicados pelo repositório ou pacote, guarda quando cada servidor apareceu e foi visto por último e registra o que mudou. Ele incorpora um universo curado de 807 servidores que mexem com dinheiro, sem duplicados: 349 tiveram README/documentação varridos em busca de evidência de custódia e têm selo; o resto fica pendente. Alguns selos são inspeção humana. A varredura automática lê só a documentação — guardado significa que a documentação afirma um controle tipado afirmativo — aprovação humana, hardware ou multisig, ou só transação não assinada; controle desconhecido nunca sustenta guardado. Não é auditoria de código nem garantia de segurança. Glama e Smithery exigem chave de API (Glama também licença de dados); PulseMCP e mcp.so são só semente manual, então não são coletados.",
     limits: "Limites, sem enrolação",
     limitsText: "Nenhum registro público lista literalmente todos os servidores MCP, e descrição pode mentir ou envelhecer entre coletas. O nível de contato com dinheiro vem da descrição do próprio servidor. Os selos vêm de evidência por regex na documentação: selo guardado é afirmação documentada, não comportamento verificado, e a evidência pode ser lida errado. Desconhecido significa pendente, nunca seguro. Confira a versão exata instalada antes de depositar.",
     submit: "Enviar um MCP para inspeção",
@@ -82,6 +82,29 @@ const copy = {
 };
 
 const PAGE_SIZE = 25;
+
+const controlLabels: Record<"en" | "pt", Record<ControlType, string>> = {
+  en: {
+    "human-approval": "human/hardware/multisig approval",
+    "unsigned-only": "unsigned-only",
+    "spend-limit": "spend limit",
+    policy: "policy",
+    "dedicated-wallet": "dedicated wallet",
+    "signing-service": "signing service",
+    "read-only": "read-only",
+    unknown: "unknown",
+  },
+  pt: {
+    "human-approval": "aprovação humana/hardware/multisig",
+    "unsigned-only": "só transação não assinada",
+    "spend-limit": "limite de gasto",
+    policy: "política",
+    "dedicated-wallet": "carteira dedicada",
+    "signing-service": "serviço de assinatura",
+    "read-only": "somente leitura",
+    unknown: "desconhecido",
+  },
+};
 
 function formatDate(value: string | null | undefined, lang: string) {
   if (!value) return "—";
@@ -326,6 +349,7 @@ export default function McpFiscalTool({ compact = false }: { compact?: boolean }
                     <dt>{t.custody}</dt><dd>{selected.inspection.custody[lang]}</dd>
                     {!compact && <><dt>{t.signing}</dt><dd>{selected.inspection.signing[lang]}</dd>
                     <dt>{t.guardrail}</dt><dd>{selected.inspection.guardrail[lang]}</dd></>}
+                    <dt>{t.controlType}</dt><dd>{(selected.controlTypes || ["unknown"]).map((type) => controlLabels[lang][type]).join(", ")}</dd>
                     <dt>{t.verdict}</dt><dd>{selected.inspection.verdict[lang]}</dd>
                   </>
                 ) : (
@@ -337,7 +361,7 @@ export default function McpFiscalTool({ compact = false }: { compact?: boolean }
                 {selected.evidence && !selected.inspection && (
                   <>
                     <dt>{t.autoSeal}</dt>
-                    <dd>{t.custodyEvidence}: {selected.evidence.custody} · {t.checked} {formatDate(selected.evidence.checkedDate, lang)}</dd>
+                    <dd>{t.custodyEvidence}: {selected.evidence.custody} · {t.controlType}: {(selected.evidence.controlTypes || selected.controlTypes || ["unknown"]).map((type) => controlLabels[lang][type]).join(", ")} · {t.checked} {formatDate(selected.evidence.checkedDate, lang)}</dd>
                     {selected.evidence.snippet && <><dt>{t.evidence}</dt><dd className="mcp-evidence">{selected.evidence.snippet}</dd></>}
                     {selected.evidence.guardSnippet && <><dt>{t.guardEvidence}</dt><dd className="mcp-evidence">{selected.evidence.guardSnippet}</dd></>}
                   </>
