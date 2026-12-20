@@ -1,12 +1,12 @@
 {
-  "generated_ms": 1797691386166,
-  "generated_at": "2026-12-19T14:43:06.166Z",
-  "expected_next_ms": 1797726600000,
+  "generated_ms": 1797744496650,
+  "generated_at": "2026-12-20T05:28:16.650Z",
+  "expected_next_ms": 1797813000000,
   "freshness": {
     "state": "degraded",
     "age_ms": 0,
     "reasons": [
-      "2/227 source fetches failed"
+      "4/227 source fetches failed"
     ]
   },
   "counts": {
@@ -15,23 +15,33 @@
     "market_assets_loaded": 108,
     "crypto_assets": 3,
     "live_market_signals": 19,
-    "live_crypto_signals": 1,
-    "alerts": 11,
+    "live_crypto_signals": 0,
+    "alerts": 17,
     "ipos_upcoming": 0,
-    "ipos_recent": 1,
+    "ipos_recent": 0,
     "collection_signals": 1,
-    "errors": 2
+    "errors": 4
   },
   "errors": [
+    {
+      "source": "nasdaq-ipo",
+      "symbol": "2026-11",
+      "error": "The operation was aborted due to timeout"
+    },
+    {
+      "source": "nasdaq-ipo",
+      "symbol": "2026-12",
+      "error": "The operation was aborted due to timeout"
+    },
+    {
+      "source": "nasdaq-ipo",
+      "symbol": "2027-1",
+      "error": "The operation was aborted due to timeout"
+    },
     {
       "source": "rss",
       "symbol": "www.coindesk.com",
       "error": "HTTP 429 for www.coindesk.com"
-    },
-    {
-      "source": "rss",
-      "symbol": "decrypt.co",
-      "error": "The operation was aborted due to timeout"
     }
   ]
 }
