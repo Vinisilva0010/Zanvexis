@@ -1,6 +1,6 @@
 {
   "started_ms": 1797690698695,
-  "updated_ms": 1797832792627,
+  "updated_ms": 1797922514295,
   "records": {
     "TMO|1d|trap|long|1797431400000": {
       "key": "TMO|1d|trap|long|1797431400000",
@@ -28,7 +28,30 @@
         "exit_ms": null,
         "r": null
       },
-      "last_seen_ms": 1797832792627
+      "last_seen_ms": 1797922514295
+    },
+    "MA|1d|trap|long|1797863400000": {
+      "key": "MA|1d|trap|long|1797863400000",
+      "symbol": "MA",
+      "name": "Mastercard",
+      "signal_ms": 1797863400000,
+      "trigger": 661.75,
+      "stop": 653.6099853515625,
+      "target": 678.030029296875,
+      "limit": 665.8200073242188,
+      "in_window": false,
+      "seen_ms": 1797922514295,
+      "seen_status": "sinal",
+      "counted": true,
+      "status": "sinal",
+      "result_r": null,
+      "practical": {
+        "decided": false,
+        "filled": false,
+        "limit": 665.8200073242188,
+        "reason": "esperando o pregão seguinte"
+      },
+      "last_seen_ms": 1797922514295
     }
   }
 }
