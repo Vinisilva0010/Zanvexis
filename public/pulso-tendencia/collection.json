@@ -1,6 +1,6 @@
 {
   "started_ms": 1797690698695,
-  "updated_ms": 1798006933827,
+  "updated_ms": 1798093899054,
   "records": {
     "TMO|1d|trap|long|1797431400000": {
       "key": "TMO|1d|trap|long|1797431400000",
@@ -28,7 +28,7 @@
         "exit_ms": null,
         "r": null
       },
-      "last_seen_ms": 1798006933827
+      "last_seen_ms": 1798093899054
     },
     "MA|1d|trap|long|1797863400000": {
       "key": "MA|1d|trap|long|1797863400000",
@@ -43,15 +43,15 @@
       "seen_ms": 1797922514295,
       "seen_status": "sinal",
       "counted": true,
-      "status": "sinal",
+      "status": "aberto",
       "result_r": null,
       "practical": {
-        "decided": false,
+        "decided": true,
         "filled": false,
         "limit": 665.8200073242188,
-        "reason": "esperando o pregão seguinte"
+        "reason": "abertura seguinte acima do limite"
       },
-      "last_seen_ms": 1798006933827
+      "last_seen_ms": 1798093899054
     }
   }
 }
