@@ -1,6 +1,6 @@
 {
   "started_ms": 1797690698695,
-  "updated_ms": 1798180863929,
+  "updated_ms": 1798266241555,
   "records": {
     "TMO|1d|trap|long|1797431400000": {
       "key": "TMO|1d|trap|long|1797431400000",
@@ -28,7 +28,7 @@
         "exit_ms": null,
         "r": null
       },
-      "last_seen_ms": 1798180863929
+      "last_seen_ms": 1798266241555
     },
     "MA|1d|trap|long|1797863400000": {
       "key": "MA|1d|trap|long|1797863400000",
@@ -51,7 +51,7 @@
         "limit": 665.8200073242188,
         "reason": "abertura seguinte acima do limite"
       },
-      "last_seen_ms": 1798180863929
+      "last_seen_ms": 1798266241555
     }
   }
 }

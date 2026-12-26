@@ -1,7 +1,7 @@
 {
-  "generated_ms": 1798180863929,
-  "generated_at": "2026-12-25T06:41:03.929Z",
-  "expected_next_ms": 1798245000000,
+  "generated_ms": 1798266241555,
+  "generated_at": "2026-12-26T06:24:01.555Z",
+  "expected_next_ms": 1798331400000,
   "freshness": {
     "state": "degraded",
     "age_ms": 0,
@@ -15,8 +15,8 @@
     "market_assets_loaded": 108,
     "crypto_assets": 3,
     "live_market_signals": 19,
-    "live_crypto_signals": 1,
-    "alerts": 62,
+    "live_crypto_signals": 2,
+    "alerts": 73,
     "ipos_upcoming": 0,
     "ipos_recent": 1,
     "collection_signals": 2,
