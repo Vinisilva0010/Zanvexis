@@ -1,36 +1,36 @@
 {
- "generatedAt": "2026-12-26T15:44:12.892Z",
+ "generatedAt": "2026-12-27T16:18:01.564Z",
  "schedule": "daily via .github/workflows/mcp-fiscal-daily.yml (runs on the default branch after merge)",
  "honesty": "Discovery is not inspection. Pending servers have no seal and unknown custody. Seals come from an automated evidence scan of README/docs (guarded = docs claim an affirmative typed control; unknown control never sustains guarded) plus a few human inspections; neither is a code audit.",
  "sources": [
   {
    "kind": "official-registry",
    "label": "Official MCP Registry",
-   "queriedAt": "2026-12-26T15:44:12.892Z",
-   "found": 2121,
-   "kept": 1569,
+   "queriedAt": "2026-12-27T16:18:01.564Z",
+   "found": 2139,
+   "kept": 1584,
    "error": null
   },
   {
    "kind": "npm",
    "label": "npm registry",
-   "queriedAt": "2026-12-26T15:44:12.892Z",
-   "found": 3731,
-   "kept": 3283,
+   "queriedAt": "2026-12-27T16:18:01.564Z",
+   "found": 3734,
+   "kept": 3286,
    "error": null
   },
   {
    "kind": "github",
    "label": "GitHub repository search",
-   "queriedAt": "2026-12-26T15:44:12.892Z",
-   "found": 1358,
-   "kept": 1352,
+   "queriedAt": "2026-12-27T16:18:01.564Z",
+   "found": 1371,
+   "kept": 1365,
    "error": null
   },
   {
    "kind": "crates.io",
    "label": "crates.io (Rust)",
-   "queriedAt": "2026-12-26T15:44:12.892Z",
+   "queriedAt": "2026-12-27T16:18:01.564Z",
    "found": 203,
    "kept": 68,
    "error": null
@@ -38,7 +38,7 @@
   {
    "kind": "awesome-lists",
    "label": "Awesome MCP lists (punkpeye, hive-intel, metatool-ai, wong2, appcypher)",
-   "queriedAt": "2026-12-26T15:44:12.892Z",
+   "queriedAt": "2026-12-27T16:18:01.564Z",
    "found": 653,
    "kept": 653,
    "error": null
@@ -46,34 +46,34 @@
   {
    "kind": "pypi",
    "label": "PyPI recent releases (name-filtered)",
-   "queriedAt": "2026-12-26T15:44:12.892Z",
-   "found": 1,
+   "queriedAt": "2026-12-27T16:18:01.564Z",
+   "found": 0,
    "kept": 0,
    "error": null
   },
   {
    "kind": "curated-universe",
    "label": "Curated universe seed (807 deduped, evidence-scanned)",
-   "queriedAt": "2026-12-26T15:44:12.892Z",
+   "queriedAt": "2026-12-27T16:18:01.564Z",
    "found": 807,
    "kept": 807,
    "error": null
   }
  ],
  "coverage": {
-  "total": 4733,
+  "total": 4770,
   "inspected": 355,
-  "discovered": 4378,
-  "executes": 1217,
-  "custody": 62,
-  "payment": 2139,
-  "adjacent": 1315,
-  "missing": 244,
+  "discovered": 4415,
+  "executes": 1231,
+  "custody": 64,
+  "payment": 2153,
+  "adjacent": 1322,
+  "missing": 256,
   "seals": {
    "guarded": 44,
    "elevated": 55,
    "high": 256,
-   "pending": 4378
+   "pending": 4415
   },
   "controlTypes": {
    "human-approval": 28,
@@ -95,85 +95,72 @@
   "spendLimitDocumentedAmongInspected": 0,
   "networks": {
    "aptos": 3,
-   "arbitrum": 122,
+   "arbitrum": 124,
    "avalanche": 3,
    "base": 419,
-   "bitcoin": 353,
-   "bnb-chain": 89,
+   "bitcoin": 357,
+   "bnb-chain": 90,
    "cardano": 1,
    "cosmos": 1,
-   "ethereum": 649,
+   "ethereum": 648,
    "exchange-account": 225,
-   "hyperliquid": 338,
+   "hyperliquid": 349,
    "multichain": 36,
    "near": 1,
    "offchain-payment": 447,
    "optimism": 3,
-   "polygon": 111,
-   "solana": 952,
+   "polygon": 113,
+   "solana": 959,
    "sui": 8,
-   "tron": 48,
+   "tron": 51,
    "unknown": 255,
    "xrp": 34
   },
   "categories": {
-   "bridge": 23,
+   "bridge": 22,
    "defi": 37,
-   "dex": 303,
+   "dex": 307,
    "exchange": 168,
    "infra": 1,
-   "other": 663,
-   "payments": 2375,
+   "other": 667,
+   "payments": 2392,
    "stake": 14,
    "swap": 120,
-   "trading": 613,
-   "wallet": 383,
-   "yield": 33
+   "trading": 627,
+   "wallet": 381,
+   "yield": 34
   }
  },
  "recentChanges": [
   {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
+   "type": "new",
+   "id": "io-github-mariusonchain-wallet-trust-score-c18a2a4d83",
+   "name": "Wallet Trust Score",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "changed",
-   "id": "dev-workers-x402-bazaar-rank-worker-x402-bazaar-rank-evm-wallet-onchain-5c2c888d53",
-   "name": "P0: wallet balance, token price and EVM reads",
-   "fromVersion": "1.0.13",
-   "toVersion": "1.0.14",
+   "id": "domondi1-inferrail-8f40065cc2",
+   "name": "@inferrail/ai-sdk-tools",
+   "fromVersion": "1.2.6",
+   "toVersion": "1.2.7",
    "fromSeal": "pending",
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "changed",
    "id": "hifriendbot-agentwallet-mcp-93e535ccf4",
    "name": "hifriendbot/agentwallet-mcp",
-   "fromVersion": "1.14.41",
-   "toVersion": "1.14.42",
+   "fromVersion": "1.14.42",
+   "toVersion": "1.14.45",
    "fromSeal": "guarded",
    "toSeal": "guarded"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
-   "type": "changed",
-   "id": "nirholas-ethereum-wallet-toolkit-6e456d029b",
-   "name": "nirholas/ethereum-wallet-toolkit",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-26T15:44:12.892Z",
-   "type": "changed",
-   "id": "openclawcash-openclawcash-mcp-server-cf5f56cd78",
-   "name": "@openclawcash/mcp-server",
-   "fromVersion": "0.1.31",
-   "toVersion": "0.1.32",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "changed",
    "id": "starl3xx-wallet-to-social-d44bd56d33",
    "name": "starl3xx/wallet-to-social",
@@ -183,34 +170,27 @@
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "changed",
    "id": "saver-solana-solsaver-sdk-6bc815ad8d",
    "name": "SAVER-Solana/solsaver-sdk",
-   "fromVersion": "0.18.0",
-   "toVersion": "0.19.1",
+   "fromVersion": "0.19.1",
+   "toVersion": "0.20.0",
    "fromSeal": "pending",
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
-   "type": "new",
+   "at": "2026-12-27T16:18:01.564Z",
+   "type": "changed",
    "id": "adityawirawan002-solana-rug-swap-mcp-4511c62859",
    "name": "@moni73/solana-rug-swap-mcp",
-   "tier": "executes"
-  },
-  {
-   "at": "2026-12-26T15:44:12.892Z",
-   "type": "changed",
-   "id": "deepdivepoint-jpg-solana-feed-check-99ef2a6e07",
-   "name": "Solana Feed Check",
-   "fromVersion": "0.4.4",
-   "toVersion": "0.4.5",
+   "fromVersion": "1.0.1",
+   "toVersion": "1.0.1",
    "fromSeal": "pending",
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "changed",
    "id": "nirholas-three-ws-2416ef9a3d",
    "name": "@three-ws/avatar-agent",
@@ -220,7 +200,7 @@
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "changed",
    "id": "xgbtxy-solana-perps-funding-guard-b6bd7e6ffa",
    "name": "xgbtxy/solana-perps-funding-guard",
@@ -230,41 +210,24 @@
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
-   "type": "changed",
-   "id": "cryptomarkets-cc-cryptomarkets-mcp-2adc7bedd1",
-   "name": "cryptomarkets-mcp",
-   "fromVersion": "1.2.3",
-   "toVersion": "1.2.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-26T15:44:12.892Z",
-   "type": "new",
-   "id": "com-crypto-train-crypto-train-swap-3755e2b304",
-   "name": "Crypto Train Swap",
-   "tier": "executes"
-  },
-  {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "changed",
    "id": "com-richteg-crypto-f2592750e5",
    "name": "RICHTEG Crypto (token prices by symbol or address, on-chain)",
-   "fromVersion": "0.4.7",
-   "toVersion": "0.5.0",
+   "fromVersion": "0.5.0",
+   "toVersion": "0.5.1",
    "fromSeal": "pending",
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "new",
-   "id": "dev-workers-angu-duel-meridian-402-crypto-55b63ba561",
-   "name": "Meridian-402 Crypto & DeFi MCP",
-   "tier": "payment"
+   "id": "info-cryptopatrol-mcp-a6b911fb58",
+   "name": "CryptoPatrol",
+   "tier": "adjacent"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "changed",
    "id": "algovaultlabs-crypto-quant-signal-mcp-dd7a9d1cb0",
    "name": "algovaultlabs/crypto-quant-signal-mcp",
@@ -274,28 +237,31 @@
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
-   "type": "new",
-   "id": "io-github-cryptorius187-rwa-verify-mcp-8e6599034b",
-   "name": "RWA Verify MCP",
-   "tier": "payment"
+   "at": "2026-12-27T16:18:01.564Z",
+   "type": "changed",
+   "id": "mrfentmen-crypto-tools-mcp-3607c0b712",
+   "name": "io.github.mrfentmen/crypto-tools-mcp",
+   "fromVersion": "1.0.1",
+   "toVersion": "1.0.7",
+   "fromSeal": "pending",
+   "toSeal": "pending"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "new",
-   "id": "cryptoinvestordwave-scr-auto-buy-dddfc5173a",
-   "name": "Agent Buyback (BNB Chain)",
+   "id": "ur5fot-cryptofeecalc-api-e424fa2769",
+   "name": "CryptoFeeCalc: TRON fees",
    "tier": "adjacent"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "new",
-   "id": "reviews-cryptocard-mcp-30d167f4d9",
-   "name": "cryptocard.reviews",
-   "tier": "adjacent"
+   "id": "org-get-crypto-market-data-e9cac68ca1",
+   "name": "GET CRYPTO Japan Crypto Market Data",
+   "tier": "executes"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "changed",
    "id": "base-buzz-paystage-8bab0c966b",
    "name": "@paystage/mcp",
@@ -305,14 +271,42 @@
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-26T15:44:12.892Z",
+   "at": "2026-12-27T16:18:01.564Z",
+   "type": "new",
+   "id": "pnelycri-verify-payment-0e258857a8",
+   "name": "Verify Payment",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-27T16:18:01.564Z",
+   "type": "new",
+   "id": "ai-coinrobot-trading-03485fa5c5",
+   "name": "CoinRobot.AI - AI Trading Automation",
+   "tier": "executes"
+  },
+  {
+   "at": "2026-12-27T16:18:01.564Z",
    "type": "changed",
-   "id": "com-tradingcheckup-aikit-9ca6c4a966",
-   "name": "Trading Checkup API (AIKIT) - trading facts and checks",
-   "fromVersion": "0.5.2",
-   "toVersion": "0.6.0",
+   "id": "dev-spec72-spec72-trading-guard-b99f3fdc06",
+   "name": "Spec72 Trading Guard",
+   "fromVersion": "2026.12.18",
+   "toVersion": "2026.12.26",
    "fromSeal": "pending",
    "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-27T16:18:01.564Z",
+   "type": "new",
+   "id": "trading-mats-mats-f8eac55076",
+   "name": "MATS Trading",
+   "tier": "executes"
+  },
+  {
+   "at": "2026-12-27T16:18:01.564Z",
+   "type": "new",
+   "id": "io-github-mariusonchain-defi-yield-verdict-cd4c241950",
+   "name": "DeFi Yield Verdict",
+   "tier": "adjacent"
   }
  ],
  "featuredRecords": [
@@ -382,7 +376,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "7e291d3326"
   },
@@ -449,7 +443,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "5cf6bfa4d6"
   },
@@ -519,7 +513,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "e1e4dd1673"
   },
@@ -587,7 +581,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "5cc9989d26"
   },
@@ -652,7 +646,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "3f7c23e8ed"
   },
@@ -721,121 +715,9 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "006491ef91"
-  },
-  {
-   "name": "@quidli/connect-mcp",
-   "maker": "GitHub Actions",
-   "description": "Open payments for multiplayer agents. Pay anyone, person or agent, by social handle: resolve it to a wallet, check onchain reputation and trust, and send tokens on 12 chains. [agent agent-payments agentic-payments ai-agent ai-agents farcaster identity identity-resolution mcp mcp-server model-context-protocol reputation usdc wallet web3 x402]",
-   "registryName": null,
-   "repo": "quidli/connect-mcp",
-   "packageName": "@quidli/connect-mcp",
-   "version": "0.6.68",
-   "website": "https://connect.quidli.xyz",
-   "updatedAt": "2026-12-26T09:26:37.738Z",
-   "tier": "executes",
-   "category": "payments",
-   "networks": [
-    "solana",
-    "ethereum",
-    "unknown"
-   ],
-   "actions": [
-    "pay",
-    "transfer"
-   ],
-   "sources": [
-    {
-     "kind": "npm",
-     "url": "https://www.npmjs.com/package/@quidli/connect-mcp"
-    },
-    {
-     "kind": "github",
-     "url": "https://github.com/Quidli/connect-mcp"
-    }
-   ],
-   "controlTypes": [
-    "unknown"
-   ],
-   "id": "quidli-connect-mcp-7ea55f28b2",
-   "stars": 9,
-   "curated": true,
-   "popularity": 8836,
-   "status": "inspected",
-   "seal": "high",
-   "evidence": {
-    "kind": "automated-evidence-scan",
-    "custody": "raw private key",
-    "checkedDate": "2026-12-18",
-    "controlType": "unknown",
-    "controlTypes": [
-     "unknown"
-    ],
-    "url": "https://github.com/Quidli/connect-mcp",
-    "snippet": "nstall; try without a key; always on Quidli infrastructure | Wallet private key never leaves your machine; pay per call with USDC instead of an API key; always runs the",
-    "guardSnippet": null
-   },
-   "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
-   "missingSince": null,
-   "fingerprint": "3882228681"
-  },
-  {
-   "name": "nirholas/solana-wallet-toolkit",
-   "maker": "nirholas",
-   "description": "Solana keypair and vanity address generator in Rust, TypeScript and shell, with an MCP server for signing and verifying messages. Includes browser tools. Source-available, all rights reserved. [address-generator claude-code-plugin cli crypto-wallet ed25519 keypair mcp mcp-server model-context-protocol private-key rust solana solana-keygen solana-vanity-address solana-wallet typescript vanity-addre",
-   "registryName": null,
-   "repo": "nirholas/solana-wallet-toolkit",
-   "packageName": "solana-wallet-toolkit-mcp",
-   "version": "0.1.1",
-   "website": "https://github.com/nirholas/solana-wallet-toolkit/tree/main/mcp-server#readme",
-   "updatedAt": "2026-12-26T09:05:09Z",
-   "tier": "executes",
-   "category": "wallet",
-   "networks": [
-    "solana"
-   ],
-   "actions": [
-    "sign",
-    "custody"
-   ],
-   "sources": [
-    {
-     "kind": "npm",
-     "url": "https://www.npmjs.com/package/solana-wallet-toolkit-mcp"
-    },
-    {
-     "kind": "github",
-     "url": "https://github.com/nirholas/solana-wallet-toolkit"
-    }
-   ],
-   "controlTypes": [
-    "unknown"
-   ],
-   "id": "nirholas-solana-wallet-toolkit-e69a4c6e0d",
-   "stars": 32,
-   "curated": true,
-   "popularity": 31,
-   "status": "inspected",
-   "seal": "high",
-   "evidence": {
-    "kind": "automated-evidence-scan",
-    "custody": "raw private key",
-    "checkedDate": "2026-12-18",
-    "controlType": "unknown",
-    "controlTypes": [
-     "unknown"
-    ],
-    "url": "https://github.com/nirholas/solana-wallet-toolkit",
-    "snippet": "lease # Find an address that starts with \"Sol\" (case-insensitive), saved as a Solana CLI keypair file ./target/release/solana-vanity --prefix Sol --ignore-case ``` Use it from an AI assistan",
-    "guardSnippet": ", or fitness for any purpose. **ALWAYS:** - Audit the code yourself before any use - Use hardware wallets for significant funds - Understand that vanity address generation has inherent risks - Generate ke"
-   },
-   "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
-   "missingSince": null,
-   "fingerprint": "3a7d805a6a"
   },
   {
    "name": "moni-agentroute-mcp",
@@ -846,7 +728,7 @@
    "packageName": "moni-agentroute-mcp",
    "version": "2.3.2",
    "website": "https://route.monis.dpdns.org",
-   "updatedAt": "2026-12-26T07:58:52Z",
+   "updatedAt": "2026-12-27T01:51:36Z",
    "tier": "executes",
    "category": "swap",
    "networks": [
@@ -895,61 +777,9 @@
     "guardSnippet": null
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
-   "fingerprint": "a5ec0bb680"
-  },
-  {
-   "name": "nirholas/x402-bridge",
-   "maker": "nirholas",
-   "description": "MCP stdio bridge that turns x402-paid HTTP endpoints into agent tools with automatic payment and spend caps. [claude-code-plugin mcp mcp-server model-context-protocol payments solana usdc x402]",
-   "registryName": null,
-   "repo": "nirholas/x402-bridge",
-   "packageName": null,
-   "version": null,
-   "website": "https://nirholas.github.io/x402-bridge/",
-   "updatedAt": "2026-12-26T06:04:06Z",
-   "tier": "executes",
-   "category": "payments",
-   "networks": [
-    "solana",
-    "polygon"
-   ],
-   "actions": [
-    "pay",
-    "bridge"
-   ],
-   "sources": [
-    {
-     "kind": "github",
-     "url": "https://github.com/nirholas/x402-bridge"
-    }
-   ],
-   "controlTypes": [
-    "unknown"
-   ],
-   "id": "nirholas-x402-bridge-eadfd0f971",
-   "stars": 9,
-   "curated": true,
-   "popularity": 9,
-   "status": "inspected",
-   "seal": "high",
-   "evidence": {
-    "kind": "automated-evidence-scan",
-    "custody": "raw private key",
-    "checkedDate": "2026-12-18",
-    "controlType": "unknown",
-    "controlTypes": [
-     "unknown"
-    ],
-    "url": "https://github.com/nirholas/x402-bridge",
-    "snippet": "p in your tool list. ## Quick start Claude Code: ```bash claude mcp add x402-bridge -e MCP_BRIDGE_SVM_PRIVATE_KEY=... -- npx -y @three-ws/mcp-bridge ``` Use `-e MCP_BRIDGE_EVM_PRIVATE_KEY=0x...` instead",
-    "guardSnippet": "x402 v2 seller + the official facilitator over a # simulated Base USDC ledger (real signatures, no funds) npm run test:smoke # live: boots against the real Bazaar and asserts the"
-   },
-   "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
-   "missingSince": null,
-   "fingerprint": "1232b3d6eb"
+   "fingerprint": "d985b3185a"
   },
   {
    "name": "hifriendbot/agentwallet-mcp",
@@ -958,9 +788,9 @@
    "registryName": "io.github.hifriendbot/agentwallet",
    "repo": "hifriendbot/agentwallet-mcp",
    "packageName": "agentwallet-mcp",
-   "version": "1.14.42",
+   "version": "1.14.45",
    "website": "https://hifriendbot.com/wallet/",
-   "updatedAt": "2026-12-26T05:30:50.820324Z",
+   "updatedAt": "2026-12-26T23:28:02.879636Z",
    "tier": "executes",
    "category": "payments",
    "networks": [
@@ -1019,9 +849,173 @@
     "guardSnippet": "a spend policy that approval is sent under the payment's own reservation, made before the approval is broadcast, so the pair is one ledger line and nothing is broadcast for a payment the budget refuses, since 1.14.17). An `upto`"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
-   "fingerprint": "cf4db634dd"
+   "fingerprint": "c67a427f50"
+  },
+  {
+   "name": "@quidli/connect-mcp",
+   "maker": "GitHub Actions",
+   "description": "Open payments for multiplayer agents. Pay anyone, person or agent, by social handle: resolve it to a wallet, check onchain reputation and trust, and send tokens on 12 chains. [agent agent-payments agentic-payments ai-agent ai-agents farcaster identity identity-resolution mcp mcp-server model-context-protocol reputation usdc wallet web3 x402]",
+   "registryName": null,
+   "repo": "quidli/connect-mcp",
+   "packageName": "@quidli/connect-mcp",
+   "version": "0.6.68",
+   "website": "https://connect.quidli.xyz",
+   "updatedAt": "2026-12-26T09:26:37.738Z",
+   "tier": "executes",
+   "category": "payments",
+   "networks": [
+    "solana",
+    "ethereum",
+    "unknown"
+   ],
+   "actions": [
+    "pay",
+    "transfer"
+   ],
+   "sources": [
+    {
+     "kind": "npm",
+     "url": "https://www.npmjs.com/package/@quidli/connect-mcp"
+    },
+    {
+     "kind": "github",
+     "url": "https://github.com/Quidli/connect-mcp"
+    }
+   ],
+   "controlTypes": [
+    "unknown"
+   ],
+   "id": "quidli-connect-mcp-7ea55f28b2",
+   "stars": 9,
+   "curated": true,
+   "popularity": 8836,
+   "status": "inspected",
+   "seal": "high",
+   "evidence": {
+    "kind": "automated-evidence-scan",
+    "custody": "raw private key",
+    "checkedDate": "2026-12-18",
+    "controlType": "unknown",
+    "controlTypes": [
+     "unknown"
+    ],
+    "url": "https://github.com/Quidli/connect-mcp",
+    "snippet": "nstall; try without a key; always on Quidli infrastructure | Wallet private key never leaves your machine; pay per call with USDC instead of an API key; always runs the",
+    "guardSnippet": null
+   },
+   "firstSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
+   "missingSince": null,
+   "fingerprint": "3882228681"
+  },
+  {
+   "name": "nirholas/solana-wallet-toolkit",
+   "maker": "nirholas",
+   "description": "Solana keypair and vanity address generator in Rust, TypeScript and shell, with an MCP server for signing and verifying messages. Includes browser tools. Source-available, all rights reserved. [address-generator claude-code-plugin cli crypto-wallet ed25519 keypair mcp mcp-server model-context-protocol private-key rust solana solana-keygen solana-vanity-address solana-wallet typescript vanity-addre",
+   "registryName": null,
+   "repo": "nirholas/solana-wallet-toolkit",
+   "packageName": "solana-wallet-toolkit-mcp",
+   "version": "0.1.1",
+   "website": "https://github.com/nirholas/solana-wallet-toolkit/tree/main/mcp-server#readme",
+   "updatedAt": "2026-12-26T09:05:09Z",
+   "tier": "executes",
+   "category": "wallet",
+   "networks": [
+    "solana"
+   ],
+   "actions": [
+    "sign",
+    "custody"
+   ],
+   "sources": [
+    {
+     "kind": "npm",
+     "url": "https://www.npmjs.com/package/solana-wallet-toolkit-mcp"
+    },
+    {
+     "kind": "github",
+     "url": "https://github.com/nirholas/solana-wallet-toolkit"
+    }
+   ],
+   "controlTypes": [
+    "unknown"
+   ],
+   "id": "nirholas-solana-wallet-toolkit-e69a4c6e0d",
+   "stars": 32,
+   "curated": true,
+   "popularity": 31,
+   "status": "inspected",
+   "seal": "high",
+   "evidence": {
+    "kind": "automated-evidence-scan",
+    "custody": "raw private key",
+    "checkedDate": "2026-12-18",
+    "controlType": "unknown",
+    "controlTypes": [
+     "unknown"
+    ],
+    "url": "https://github.com/nirholas/solana-wallet-toolkit",
+    "snippet": "lease # Find an address that starts with \"Sol\" (case-insensitive), saved as a Solana CLI keypair file ./target/release/solana-vanity --prefix Sol --ignore-case ``` Use it from an AI assistan",
+    "guardSnippet": ", or fitness for any purpose. **ALWAYS:** - Audit the code yourself before any use - Use hardware wallets for significant funds - Understand that vanity address generation has inherent risks - Generate ke"
+   },
+   "firstSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
+   "missingSince": null,
+   "fingerprint": "3a7d805a6a"
+  },
+  {
+   "name": "nirholas/x402-bridge",
+   "maker": "nirholas",
+   "description": "MCP stdio bridge that turns x402-paid HTTP endpoints into agent tools with automatic payment and spend caps. [claude-code-plugin mcp mcp-server model-context-protocol payments solana usdc x402]",
+   "registryName": null,
+   "repo": "nirholas/x402-bridge",
+   "packageName": null,
+   "version": null,
+   "website": "https://nirholas.github.io/x402-bridge/",
+   "updatedAt": "2026-12-26T06:04:06Z",
+   "tier": "executes",
+   "category": "payments",
+   "networks": [
+    "solana",
+    "polygon"
+   ],
+   "actions": [
+    "pay",
+    "bridge"
+   ],
+   "sources": [
+    {
+     "kind": "github",
+     "url": "https://github.com/nirholas/x402-bridge"
+    }
+   ],
+   "controlTypes": [
+    "unknown"
+   ],
+   "id": "nirholas-x402-bridge-eadfd0f971",
+   "stars": 9,
+   "curated": true,
+   "popularity": 9,
+   "status": "inspected",
+   "seal": "high",
+   "evidence": {
+    "kind": "automated-evidence-scan",
+    "custody": "raw private key",
+    "checkedDate": "2026-12-18",
+    "controlType": "unknown",
+    "controlTypes": [
+     "unknown"
+    ],
+    "url": "https://github.com/nirholas/x402-bridge",
+    "snippet": "p in your tool list. ## Quick start Claude Code: ```bash claude mcp add x402-bridge -e MCP_BRIDGE_SVM_PRIVATE_KEY=... -- npx -y @three-ws/mcp-bridge ``` Use `-e MCP_BRIDGE_EVM_PRIVATE_KEY=0x...` instead",
+    "guardSnippet": "x402 v2 seller + the official facilitator over a # simulated Base USDC ledger (real signatures, no funds) npm run test:smoke # live: boots against the real Bazaar and asserts the"
+   },
+   "firstSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
+   "missingSince": null,
+   "fingerprint": "1232b3d6eb"
   },
   {
    "name": "@openclawcash/mcp-server",
@@ -1084,7 +1078,7 @@
     "guardSnippet": "Your agent gets an API key, never a private key, and every action is checked against the spending limits, allowlist and testnet-only rules you set in [OpenClawCash](https://openclawcash.com) be"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "c14cc21539"
   },
@@ -1138,7 +1132,7 @@
     "guardSnippet": "transaction fields (to, value, gasLimit, etc.) | | `sign-unsigned-hex` | Sign a pre-built unsigned transaction hex | | `sign-typed-data` | Sign an EIP-712 typed-data message (the x402 gasless path — e"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "0008b83d66"
   },
@@ -1209,7 +1203,7 @@
     "guardSnippet": null
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "23a2640d6d"
   },
@@ -1264,7 +1258,7 @@
     "guardSnippet": "wn Fere wallets, always after you confirm. ### Do I need API keys or a private key? No. You sign in to Fere once through OAuth in your browser. The plugin stores no keys or secrets. ###"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "1742e227e1"
   },
@@ -1325,7 +1319,7 @@
     "guardSnippet": "const fw = await viper.simulateTx({ transaction: unsignedTxBase64, maxSolOut: 0.5 }); // never sign when fw.verdict === \"BLOCK\" const b = await viper.basePreflight({ address: \"0x940181a94A3"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "76e6ee1892"
   },
@@ -1379,7 +1373,7 @@
     "guardSnippet": "agent wallet to a legally registered corporate entity with defined liability coverage and per-transaction limits. 4. **Machine Discovery & Self-Describing Agents:** Complete `llms.txt`, `/.well-known/a"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "9070bab260"
   },
@@ -1436,7 +1430,7 @@
     "guardSnippet": "coin's picture never breaks when the original disappears. ## Safety model - **Prepare, never sign.** Every money tool creates an *intent* and shows a card. Signing happens only through `c"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "e964a013a1"
   },
@@ -1489,7 +1483,7 @@
     "guardSnippet": null
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "missingSince": null,
    "fingerprint": "44f2da86f2"
   },
@@ -1517,7 +1511,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "curated": true,
    "popularity": 1911,
    "controlTypes": [
@@ -1564,7 +1558,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "curated": true,
    "popularity": 530,
    "controlTypes": [
@@ -1611,7 +1605,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "curated": true,
    "popularity": 286,
    "controlTypes": [
@@ -1667,7 +1661,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "curated": true,
    "popularity": 2109,
    "controlTypes": [
@@ -1695,34 +1689,35 @@
    "fingerprint": "4628e0cfbc"
   },
   {
-   "id": "kukapay-raydium-launchlab-mcp-61af5d8c10",
-   "name": "kukapay/raydium-launchlab-mcp",
-   "maker": "kukapay",
-   "description": "🐍 ☁️ - Launch, buy and sell tokens on Raydium LaunchLab (Raydium Launchpad).",
+   "id": "gyrostat-agent-ad61d7e007",
+   "name": "gyrostat-agent",
+   "maker": null,
+   "description": "MCP server that measures drift across US stocks (Alpaca paper), on-chain crypto and Robinhood-listed memecoins, plans a rebalance and only executes after you type EXECUTE.",
    "registryName": null,
-   "repo": "kukapay/raydium-launchlab-mcp",
-   "packageName": null,
-   "version": null,
-   "website": "https://github.com/kukapay/raydium-launchlab-mcp",
+   "repo": null,
+   "packageName": "gyrostat-agent",
+   "version": "0.1.0",
+   "website": "https://www.npmjs.com/package/gyrostat-agent",
    "updatedAt": "2026-12-18",
    "tier": "executes",
-   "category": "swap",
+   "category": "exchange",
    "networks": [
-    "solana"
+    "solana",
+    "exchange-account"
    ],
    "actions": [],
    "sources": [
     {
-     "kind": "awesome:punkpeye/awesome-mcp-servers",
-     "url": "https://github.com/kukapay/raydium-launchlab-mcp"
+     "kind": "npm",
+     "url": "https://www.npmjs.com/package/gyrostat-agent"
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-26T15:44:12.892Z",
+   "lastSeenAt": "2026-12-27T16:18:01.564Z",
    "curated": true,
-   "popularity": null,
+   "popularity": 408,
    "controlTypes": [
-    "unknown"
+    "unsigned-only"
    ],
    "status": "inspected",
    "seal": "high",
@@ -1730,16 +1725,16 @@
     "kind": "automated-evidence-scan",
     "custody": "raw private key",
     "checkedDate": "2026-12-18",
-    "controlType": "unknown",
+    "controlType": "unsigned-only",
     "controlTypes": [
-     "unknown"
+     "unsigned-only"
     ],
-    "url": "https://github.com/kukapay/raydium-launchlab-mcp",
-    "snippet": "storage. ## Prerequisites - **Node.js**: Version 18.x or higher. - **Solana Wallet**: A private key with sufficient SOL for transactions. - **Pinata Account**: API credentials for IPFS stor",
-    "guardSnippet": null
+    "url": "https://www.npmjs.com/package/gyrostat-agent",
+    "snippet": "to use another folder). 1. In `.env`, add your **Alpaca paper** keys (`ALPACA_KEY_ID`, `ALPACA_SECRET_KEY`). Paper keys start with `PK`; live keys are refused. 2. In `config.json`, list your wall",
+    "guardSnippet": "lana swaps come back as Jupiter quotes and Ethereum/Base/Arbitrum swaps as Uniswap links. You sign them in your own wallet. - **Paper broker only.** Stock and Alpaca crypto orders go to `p"
    },
    "missingSince": null,
-   "fingerprint": "b0713123a0"
+   "fingerprint": "d815c7933a"
   }
  ],
  "fullRegistryUrl": "/mcp-fiscal-registry.json"
