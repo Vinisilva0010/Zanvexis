@@ -3572,5 +3572,363 @@
       "week_ago": 14,
       "month_ago": 10
     }
+  },
+  {
+    "date": "2026-12-29",
+    "generated_ms": 1798529452795,
+    "freshness": "degraded",
+    "markets": {
+      "^BVSP": {
+        "price": 166997,
+        "trend": "lateral",
+        "last_candle_ms": 1798462800000,
+        "live_signals": 0
+      },
+      "USDBRL=X": {
+        "price": 5.64709997177124,
+        "trend": "lateral",
+        "last_candle_ms": 1798416000000,
+        "live_signals": 0
+      },
+      "ITUB4.SA": {
+        "price": 39.22999954223633,
+        "trend": "lateral",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "ITSA4.SA": {
+        "price": 12.819999694824219,
+        "trend": "lateral",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "BBDC4.SA": {
+        "price": 14.220000267028809,
+        "trend": "lateral",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "BPAC11.SA": {
+        "price": 54.88999938964844,
+        "trend": "lateral",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "B3SA3.SA": {
+        "price": 15.350000381469727,
+        "trend": "lateral",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "BBAS3.SA": {
+        "price": 14.4399995803833,
+        "trend": "baixa",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "VALE3.SA": {
+        "price": 55.099998474121094,
+        "trend": "baixa",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "PETR4.SA": {
+        "price": 41.040000915527344,
+        "trend": "lateral",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "PRIO3.SA": {
+        "price": 56.529998779296875,
+        "trend": "lateral",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "SBSP3.SA": {
+        "price": 27.56999969482422,
+        "trend": "baixa",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "CMIG4.SA": {
+        "price": 10.869999885559082,
+        "trend": "lateral",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "CPLE3.SA": {
+        "price": 15.199999809265137,
+        "trend": "lateral",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "CPFE3.SA": {
+        "price": 42.279998779296875,
+        "trend": "lateral",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "LREN3.SA": {
+        "price": 8.619999885559082,
+        "trend": "baixa",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "ENEV3.SA": {
+        "price": 27.059999465942383,
+        "trend": "baixa",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "PSSA3.SA": {
+        "price": 40.31999969482422,
+        "trend": "baixa",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "ALPA4.SA": {
+        "price": 9.789999961853027,
+        "trend": "baixa",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "ABEV3.SA": {
+        "price": 14.989999771118164,
+        "trend": "baixa",
+        "last_candle_ms": 1798030800000,
+        "live_signals": 0
+      },
+      "SPY": {
+        "price": 738.5800170898438,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "QQQ": {
+        "price": 678.6699829101562,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "XLV": {
+        "price": 181.35000610351562,
+        "trend": "alta",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "XLP": {
+        "price": 89.29000091552734,
+        "trend": "alta",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "SMH": {
+        "price": 451.8800048828125,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "GLD": {
+        "price": 329.0199890136719,
+        "trend": "baixa",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "AU": {
+        "price": 75.38999938964844,
+        "trend": "baixa",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "GFI": {
+        "price": 36.77000045776367,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "T": {
+        "price": 24.479999542236328,
+        "trend": "alta",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "IBKR": {
+        "price": 81.81999969482422,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "NVDA": {
+        "price": 141.85000610351562,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "AAPL": {
+        "price": 343.760009765625,
+        "trend": "alta",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "GOOGL": {
+        "price": 290.1600036621094,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "AMZN": {
+        "price": 274.0400085449219,
+        "trend": "alta",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "PLTR": {
+        "price": 206.82000732421875,
+        "trend": "alta",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "SHOP": {
+        "price": 175.07000732421875,
+        "trend": "alta",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "SOFI": {
+        "price": 13.149999618530273,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "RKLB": {
+        "price": 54.20500183105469,
+        "trend": "baixa",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "QTUM": {
+        "price": 127.43000030517578,
+        "trend": "baixa",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 0
+      },
+      "INJ-USD": {
+        "price": 4.991975784301758,
+        "trend": "baixa",
+        "last_candle_ms": 1798416000000,
+        "live_signals": 1
+      },
+      "XLF": {
+        "price": 55.97999954223633,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "XLE": {
+        "price": 62.29999923706055,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "AVGO": {
+        "price": 404.1199951171875,
+        "trend": "alta",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "ORCL": {
+        "price": 117.70999908447266,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "CSCO": {
+        "price": 132.1999969482422,
+        "trend": "alta",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "XOM": {
+        "price": 161.39999389648438,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "CVX": {
+        "price": 213.2100067138672,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "JNJ": {
+        "price": 259.1300048828125,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "ABBV": {
+        "price": 293.2099914550781,
+        "trend": "alta",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "TMO": {
+        "price": 727.25,
+        "trend": "alta",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "PEP": {
+        "price": 141.33999633789062,
+        "trend": "alta",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "NKE": {
+        "price": 33.689998626708984,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "DE": {
+        "price": 639.280029296875,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      },
+      "BA": {
+        "price": 161.74000549316406,
+        "trend": "lateral",
+        "last_candle_ms": 1798468200000,
+        "live_signals": 1
+      }
+    },
+    "crypto": {
+      "BTCUSDT": {
+        "price": 49024.35,
+        "trend": "lateral",
+        "last_candle_ms": 1798416000000,
+        "live_signals": 0
+      },
+      "ETHUSDT": {
+        "price": 1574.69,
+        "trend": "lateral",
+        "last_candle_ms": 1798416000000,
+        "live_signals": 2
+      },
+      "SOLUSDT": {
+        "price": 60.12,
+        "trend": "lateral",
+        "last_candle_ms": 1798416000000,
+        "live_signals": 0
+      }
+    },
+    "fear_greed": {
+      "value": 12,
+      "label": "Medo extremo",
+      "ms": 1798502400000,
+      "week_ago": 12,
+      "month_ago": 11
+    }
   }
 ]
