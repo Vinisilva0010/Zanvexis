@@ -163,6 +163,13 @@ export default function Footer() {
           >
             Contact
           </Link>
+
+          <Link
+            href="https://viniciuspontual.zanvexis.com"
+            className="font-mono text-base text-xs md:text-sm uppercase font-bold underline-offset-4 hover:underline"
+          >
+            Founder portfolio
+          </Link>
         </div>
       </div>
     </footer>

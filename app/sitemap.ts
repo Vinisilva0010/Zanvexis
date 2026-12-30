@@ -3,6 +3,7 @@ import { getAllPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/seo";
 
 // Indexable static routes. /simbolo and /team are noindex and deliberately left out.
+// /web-services is indexable and belongs here (it was missing).
 const STATIC_ROUTES = [
   "/",
   "/services",
@@ -22,6 +23,7 @@ const STATIC_ROUTES = [
   "/circular-economy",
   "/mcp-fiscal",
   "/pulso-tendencia",
+  "/web-services",
   "/blog",
   "/about",
   "/profile-vinicius",
@@ -38,19 +40,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .sort()
     .pop();
 
-  // Static pages carry no lastModified: a build timestamp would mark every page as
-  // changed on every deploy, which teaches crawlers to ignore lastmod entirely.
-  const staticPages: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
-    url: route === "/" ? SITE_URL : `${SITE_URL}${route}`,
-    ...(route === "/blog" && latestPost ? { lastModified: new Date(latestPost) } : {}),
-  }));
+  // Static pages carry an explicit lastModified date, bumped by hand when the
+  // site-wide metadata/footer/content actually changes (2026-12-29: hreflang,
+  // Organization schema and footer link changed on every page). Never use the
+  // build timestamp: it would mark every page changed on every deploy and
+  // teach crawlers to ignore lastmod. The blog index follows its newest post.
+  const STATIC_LAST_MODIFIED = new Date("2026-12-29");
+  const alternatesFor = (url: string) => ({
+    languages: { en: url, "x-default": url },
+  });
+  const staticPages: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => {
+    const url = route === "/" ? SITE_URL : `${SITE_URL}${route}`;
+    return {
+      url,
+      lastModified:
+        route === "/blog" && latestPost ? new Date(latestPost) : STATIC_LAST_MODIFIED,
+      alternates: alternatesFor(url),
+    };
+  });
 
-  const blogPosts: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    ...(post.updated || post.date
-      ? { lastModified: new Date(post.updated || post.date) }
-      : {}),
-  }));
+  const blogPosts: MetadataRoute.Sitemap = posts.map((post) => {
+    const url = `${SITE_URL}/blog/${post.slug}`;
+    return {
+      url,
+      ...(post.updated || post.date
+        ? { lastModified: new Date(post.updated || post.date) }
+        : {}),
+      alternates: alternatesFor(url),
+    };
+  });
 
   return [...staticPages, ...blogPosts];
 }

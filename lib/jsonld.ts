@@ -18,7 +18,7 @@ const KNOWS_ABOUT = [
   "DeFi protocol engineering",
   "AI agents and workflow automation",
   "Backend security",
-  "Web development with Next.js",
+  "AI agent engineering",
 ];
 
 export const organizationSchema = {
@@ -32,7 +32,9 @@ export const organizationSchema = {
   },
   image: `${SITE_URL}/og-default.png`,
   description:
-    "Independent engineering studio building crypto security, trading bots, AI automation, and high-performance web platforms for companies in the US and Brazil.",
+    "Zanvexis is a crypto and AI engineering studio building AI agents, crypto security and trading systems for companies in the US and Brazil.",
+  email: "zanvexistech@gmail.com",
+  sameAs: ["https://br.linkedin.com/company/zanvexis"],
   foundingDate: "2024",
   founder: { "@id": PERSON_ID },
   address: {
@@ -45,6 +47,7 @@ export const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
+    email: "zanvexistech@gmail.com",
     url: `${SITE_URL}/contact`,
     availableLanguage: ["English", "Portuguese"],
   },
