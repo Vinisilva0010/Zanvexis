@@ -180,3 +180,77 @@ Final verification:
 13. **Unrelated build issue:** `tsconfig.json` has `"ignoreDeprecations": "6.0"`, which TypeScript
     5.9 rejects, so a plain `tsc` exits before checking anything. Also, `next.config.js` turns off
     type checking and linting in production builds. Consider fixing both so CI catches errors.
+
+
+---
+
+## 9. Crawl/indexing cleanup (2026-12-29)
+
+Root causes found against the live site and this repo:
+
+- **robots.txt only disallowed `/api/`**, so `/_next/` build assets (mostly woff2
+  fonts) were crawled and filled "crawled - currently not indexed". Now
+  `DISALLOW = ["/api/", "/_next/"]` for `*` and every named AI crawler group.
+  Trade-off: crawlers also cannot fetch JS/CSS chunks; the server-rendered HTML
+  carries the content, so indexing does not depend on them.
+- **Per-page metadata was already unique** (checked: no duplicate titles or
+  descriptions, self-canonical www, OG/Twitter via `lib/seo.ts`). What was
+  missing was hreflang. PT is a client-side toggle on the same URL with no
+  `/pt` routes, so `pageMetadata()` and the root layout now declare
+  `en` + `x-default` on the canonical itself. No PT URL is invented; if real
+  `/pt` routes are ever built, add `pt-BR` there.
+- **Organization JSON-LD** existed but had no `email`/`sameAs` and described
+  "high-performance web platforms". It now carries
+  `zanvexistech@gmail.com` (also on the contactPoint), `sameAs` to the LinkedIn
+  company page, and a crypto+AI studio description. Web services stay only on
+  `/web-services`.
+- **Sitemap was missing `/web-services`** (indexable) and static entries had no
+  `lastmod`. `/web-services` is added; static pages carry an explicit
+  `2026-12-29` lastModified (this change touched metadata/footer site-wide;
+  bump it by hand on real content changes, never from the build clock), the
+  blog index follows its newest post, posts keep their own dates, and every
+  entry carries en/x-default hreflang alternates.
+- **Dead paths now permanent-redirect (308)** in `next.config.js`:
+  `/blog/post-quase` and `/blog/post-quase-*` (truncated slugs in Search
+  Console) -> `/blog`; `/automacoes` -> `/services/agentic-ai`;
+  `/services/defi-protocol` -> `/services/defi-protocols`;
+  `/services/smart-contracts-audits` -> `/services/smart-contract-audits`;
+  `/projects/*` -> `/services`; `/case-studies/*` -> `/blog`.
+  Internal hrefs were re-scanned: every internal link now points at a live
+  route (the old `/profile-andre` link is already gone).
+- **Apex -> www:** the live single-hop 307 comes from Vercel domain settings,
+  not this repo. A host-based permanent redirect is now also in
+  `next.config.js` (first, so nothing chains apex -> apex -> www); set the
+  Vercel apex redirect to permanent (308) to match.
+- **Footer** gained a discreet "Founder portfolio" link to
+  https://viniciuspontual.zanvexis.com (was absent).
+
+### noindex verdicts
+
+- **`/team` stays noindex.** It is not complete: André has no surname, photo
+  or profile page yet. Decision needed: fill those in, then remove `noIndex`
+  in `app/team/page.tsx` and add `/team` to `app/sitemap.ts`. Do not index it
+  as-is.
+- **`/automacoes` does not exist as a route** in this repo, so there is no
+  page to un-noindex. It now 308-redirects to `/services/agentic-ai`.
+  Decision needed only if a dedicated PT automações page is wanted later.
+- `/simbolo` remains noindex (internal logo study), unchanged.
+
+### Normal Search Console buckets (no action)
+
+- "Page with redirect" for apex URLs, the dead slugs above and any
+  `?ref=producthunt`-style parameterised URLs: expected. Canonicals already
+  point at the clean www URL, so parameter variants consolidate there.
+- "Alternate page with proper canonical tag" for `?ref=` variants: expected.
+
+### After merge (Search Console)
+
+1. Resubmit `https://www.zanvexis.com/sitemap.xml` in Search Console and
+   Bing Webmaster Tools.
+2. URL-inspect and request indexing for `/`, `/services`, `/web-services`
+   and `/blog`.
+3. In Vercel domain settings, change the apex `zanvexis.com` redirect to
+   permanent (308) to `www.zanvexis.com`.
+4. Watch "crawled - currently not indexed" over the following weeks: the
+   `/_next/` font entries should drain once robots is re-fetched; validate
+   the fix in the Page indexing report.

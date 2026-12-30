@@ -40,6 +40,10 @@ export const metadata: Metadata = {
   },
   description:
     "Zanvexis is an engineering studio building AI agents, crypto security and trading systems — including the Fiscal de MCP custody inspector and Pulso de Tendência (Trend Pulse).",
+  alternates: {
+    canonical: SITE_URL,
+    languages: { en: SITE_URL, "x-default": SITE_URL },
+  },
   applicationName: SITE_NAME,
   authors: [{ name: "Vinicius da Silva Pontual", url: `${SITE_URL}/profile-vinicius` }],
   creator: "Vinicius da Silva Pontual",
@@ -56,6 +60,10 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    title: "Zanvexis | AI Agents, Crypto Security & Trading Systems",
+    description:
+      "Zanvexis is an engineering studio building AI agents, crypto security and trading systems — including the Fiscal de MCP custody inspector and Pulso de Tendência (Trend Pulse).",
+    url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
@@ -63,6 +71,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    title: "Zanvexis | AI Agents, Crypto Security & Trading Systems",
+    description:
+      "Zanvexis is an engineering studio building AI agents, crypto security and trading systems.",
     images: [DEFAULT_OG_IMAGE],
   },
 };

@@ -49,7 +49,13 @@ export function pageMetadata({
     title,
     description,
     keywords,
-    alternates: { canonical: url },
+    // EN is the server-rendered default. PT is a client-side toggle on the same URL
+    // (no /pt routes exist), so there is no separate PT URL to declare: hreflang
+    // advertises en + x-default on the canonical itself instead of inventing a /pt path.
+    alternates: {
+      canonical: url,
+      languages: { en: url, "x-default": url },
+    },
     robots: noIndex ? { index: false, follow: true } : undefined,
     openGraph: {
       title,
