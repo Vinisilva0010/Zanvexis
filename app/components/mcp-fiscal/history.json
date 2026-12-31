@@ -1,6 +1,2673 @@
 {
  "events": [
   {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "hifriendbot-agentwallet-mcp-93e535ccf4",
+   "name": "hifriendbot/agentwallet-mcp",
+   "fromVersion": "1.14.48",
+   "toVersion": "1.14.49",
+   "fromSeal": "guarded",
+   "toSeal": "guarded"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "nirholas-ethereum-wallet-toolkit-6e456d029b",
+   "name": "nirholas/ethereum-wallet-toolkit",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.0.0",
+   "fromSeal": "high",
+   "toSeal": "high"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "starl3xx-wallet-to-social-d44bd56d33",
+   "name": "starl3xx/wallet-to-social",
+   "fromVersion": "1.4.1",
+   "toVersion": "1.4.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "saver-solana-solsaver-sdk-6bc815ad8d",
+   "name": "SAVER-Solana/solsaver-sdk",
+   "fromVersion": "0.24.0",
+   "toVersion": "0.25.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "xgbtxy-solana-perps-funding-guard-b6bd7e6ffa",
+   "name": "xgbtxy/solana-perps-funding-guard",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.0.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "paulgeller39-cell-lanova-mcp-server-f3c8f92664",
+   "name": "LanovaCrypto",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "dev-workers-angu-duel-meridian-402-crypto-55b63ba561",
+   "name": "Meridian-402 Crypto & DeFi MCP",
+   "fromVersion": "1.1.0",
+   "toVersion": "1.9.4",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "cryptopatrol-info-cryptopatrol-mcp-dcb6df8424",
+   "name": "CryptoPatrol",
+   "fromVersion": "1.2.1",
+   "toVersion": "1.4.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "algovaultlabs-crypto-quant-signal-mcp-dd7a9d1cb0",
+   "name": "algovaultlabs/crypto-quant-signal-mcp",
+   "fromVersion": "1.37.0",
+   "toVersion": "1.37.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "kai6iu-sec-edgar-crypto-finance-mcp-b00a1b3531",
+   "name": "SEC EDGAR XBRL, Crypto Arbitrage & ECB FX MCP",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "io-github-sajjawalee-crypto-exchange-license-checker-a863b93f4d",
+   "name": "Crypto Exchange License & Warning Checker",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "io-github-sajjawalee-crypto-phishing-sanctions-checker-2dff37dc69",
+   "name": "Crypto Phishing & Sanctions Checker",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "org-kcbsolutions-crypto-cost-basis-d05e5a0581",
+   "name": "ChainIQ Crypto Tax, Cost Basis CSV & IRS Form 8949 (x402)",
+   "fromVersion": "1.11.0",
+   "toVersion": "1.12.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "com-cratpay-x402-payments-price-check-2ca2d35d28",
+   "name": "Find paid APIs and read any 402 price: x402, MPP, L402",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "base-buzz-paystage-8bab0c966b",
+   "name": "@paystage/mcp",
+   "fromVersion": "0.5.2",
+   "toVersion": "0.5.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "dextradingapp-dextrading-mcp-4bfe294b05",
+   "name": "DexTradingApp/dextrading-mcp",
+   "fromVersion": null,
+   "toVersion": "1.4.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "com-gourdtrading-forum-a764204954",
+   "name": "Muse 匿名论坛",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "com-hyperdash-hyperliquid-trading-c1c1d4b2a7",
+   "name": "Hyperliquid Trading MCP Server by Hyperdash",
+   "tier": "executes"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "com-pruviq-trading-strategy-backtest-results-211ca47b2f",
+   "name": "PRUVIQ: test a trading rule on past prices",
+   "tier": "executes"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "synccode2017-syncedge-defi-mcp-91e03598fc",
+   "name": "syncedge-defi-mcp",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.0.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "btb-finance-btbfrontend-b1bc6d4165",
+   "name": "btb-finance/BTBFrontend",
+   "fromVersion": "1.2.1",
+   "toVersion": "1.2.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "iinniitt-defi-guard-mcp-165ebc04c1",
+   "name": "@iniit/defi-guard-mcp",
+   "fromVersion": "0.2.0",
+   "toVersion": "0.2.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "marginsystems-defi-exploits-mcp-864d500091",
+   "name": "defi-exploits-mcp",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.0.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "com-thebitcointable-ai-bitcoin-table-companion-e2bbb5df18",
+   "name": "The Bitcoin Table Companion",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "bitcoindatalabs-bitcoindatalabs-mcp-3bab744d85",
+   "name": "Bitcoin Data Labs MCP",
+   "fromVersion": "0.1.2",
+   "toVersion": "1.1.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "bot-sipi-x402-tools-06cead1ca3",
+   "name": "bot.sipi/x402-tools",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.1.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "coachybit-apix402data-mcp-dfd485f96e",
+   "name": "apix402data-mcp",
+   "fromVersion": "6.1.7",
+   "toVersion": "6.2.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "eu-tinymind-tinymind-x402-dea5d8b5c3",
+   "name": "TinyMind — PQC, Voice, SFX, Image & Fact-Check MCP",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.1.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "croomee-x402-markettwits-news-4506ebda10",
+   "name": "x402-markettwits-mcp",
+   "fromVersion": "0.2.1",
+   "toVersion": "0.2.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "drvelvetfog-x402-pilot-1a103e4f04",
+   "name": "DrVelvetFog/x402-pilot",
+   "fromVersion": "0.1.3",
+   "toVersion": "0.1.3",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "findata-x402-mcp-9c9f3568c9",
+   "name": "findata-x402-mcp",
+   "fromVersion": "0.5.0",
+   "toVersion": "0.5.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "nikolife2016-pulsefeed-x402-56f3aa0a29",
+   "name": "nikolife2016/pulsefeed-x402",
+   "fromVersion": "1.1.2",
+   "toVersion": "1.1.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "akunketiga3101-max-tokenguard-x402-e88e1a0789",
+   "name": "TokenGuard x402",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "devmster-x402-trinity-db71bdb76d",
+   "name": "x402 Trinity",
+   "fromVersion": "0.2.4",
+   "toVersion": "0.2.4",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "digitalfuture-agentguard-x402-22f68762c1",
+   "name": "digitalfuture/agentguard-x402",
+   "fromVersion": "0.7.5",
+   "toVersion": "0.7.6",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "digitalfuture-sanctionsguard-x402-e30e37eb52",
+   "name": "digitalfuture/sanctionsguard-x402",
+   "fromVersion": "0.1.0",
+   "toVersion": "0.2.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "gewenbo01-debug-beaconguard-x402-77ee25763a",
+   "name": "io.github.gewenbo01-debug/beaconguard-x402",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "gewenbo01-debug-deskmint-x402-6704257bb3",
+   "name": "io.github.gewenbo01-debug/deskmint-x402",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "gewenbo01-debug-linkguard-x402-03a19b9e19",
+   "name": "io.github.gewenbo01-debug/linkguard-x402",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "gewenbo01-debug-pqcguard-x402-2d6f8587a0",
+   "name": "io.github.gewenbo01-debug/pqcguard-x402",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "gewenbo01-debug-tagguard-x402-3a7725a3b9",
+   "name": "io.github.gewenbo01-debug/tagguard-x402",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "gewenbo01-debug-termguard-x402-8f2b4321a0",
+   "name": "io.github.gewenbo01-debug/termguard-x402",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "gewenbo01-debug-turnguard-x402-090d134385",
+   "name": "io.github.gewenbo01-debug/turnguard-x402",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "gewenbo01-debug-zoneguard-x402-9463e77e0e",
+   "name": "io.github.gewenbo01-debug/zoneguard-x402",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "hpp-io-x402-mcp-bridge-fca67d0d16",
+   "name": "@hpp-io/x402-mcp-bridge",
+   "fromVersion": "0.1.26",
+   "toVersion": "0.1.26",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "k-luecke-paxiom-static-689b13f396",
+   "name": "@paxiom/x402-guard",
+   "fromVersion": "0.9.10",
+   "toVersion": "0.9.10",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "laco-dev728-x402-agent-utils-2029aa1f56",
+   "name": "Agent Utils x402 API & MCP",
+   "fromVersion": "2.2.0",
+   "toVersion": "2.3.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "wyattpalm2-eng-x402-seller-6baf5c1b7a",
+   "name": "wyattpalm2-eng/x402-seller",
+   "fromVersion": "1.4.0",
+   "toVersion": "1.4.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "io-ledgerproofhq-live-data-web-page-weather-sanctions-company-x402-5ced136d72",
+   "name": "LedgerProof live data: 33 paid lookups, no account",
+   "fromVersion": "2026.1230.1001",
+   "toVersion": "2026.1231.761",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "minia2auk-minia2a-x402-536780b97b",
+   "name": "minia2a-x402",
+   "fromVersion": "1.0.4",
+   "toVersion": "1.0.4",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "idioma-swaprail-5adff4d906",
+   "name": "idioma/swaprail",
+   "fromVersion": "0.6.2",
+   "toVersion": "0.6.5",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "net-ombro-swap-a0a80697ca",
+   "name": "OMBRO Keyless Cross-Chain Swap Router for AI Agents",
+   "fromVersion": "2.5.3",
+   "toVersion": "2.5.4",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "co-jupiter-connect-jupiter-recipes-1eea24a275",
+   "name": "Jupiter Recipes",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "boobytestudio-threaddrift-e9fbd94f10",
+   "name": "BooByte ThreadDrift",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "quidli-connect-mcp-7ea55f28b2",
+   "name": "@quidli/connect-mcp",
+   "fromVersion": "0.6.72",
+   "toVersion": "0.6.74",
+   "fromSeal": "high",
+   "toSeal": "high"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "longevitymaniac-provian-19ca659b2d",
+   "name": "@provian/mcp",
+   "fromVersion": "2.0.2",
+   "toVersion": "2.1.0",
+   "fromSeal": "elevated",
+   "toSeal": "elevated"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "oakagentkit-oak-6673ecaa2c",
+   "name": "OakAgentKit/oak",
+   "fromVersion": "0.6.8",
+   "toVersion": "0.6.9",
+   "fromSeal": "elevated",
+   "toSeal": "elevated"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "csigelo-sigelo-apps-a1570d9db5",
+   "name": "sigelo-spend",
+   "fromVersion": "0.1.28",
+   "toVersion": "0.1.29",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "paysponge-sponge-f71fe5c196",
+   "name": "@paysponge/sdk",
+   "fromVersion": "0.1.148",
+   "toVersion": "0.1.131",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "vestigonhq-vestigonhq-feb0b21471",
+   "name": "vestigon",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "atmospherelabs-dev-zipher-app-2a246c1eeb",
+   "name": "@cipherpay/zipher-cli",
+   "fromVersion": "0.3.0",
+   "toVersion": "0.5.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "noobshole-svalin-agent-97f17e2bc6",
+   "name": "svalin-mcp",
+   "fromVersion": "1.0.1",
+   "toVersion": "1.0.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "nyknyc-app-agents-3b207f9d4a",
+   "name": "@nyknyc/mcp",
+   "tier": "custody"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "moneolabs-moneo-178f86c972",
+   "name": "@moneolabs/mcp",
+   "fromVersion": "0.4.0",
+   "toVersion": "0.4.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "globodai-group-mcp-payment-manager-bdd036d924",
+   "name": "globodai-mcp-payment-manager",
+   "fromVersion": "1.0.1",
+   "toVersion": "1.0.1",
+   "fromSeal": "high",
+   "toSeal": "high"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "demi-hl-oracle-ba52509bbb",
+   "name": "@oracle-agent/oracle",
+   "fromVersion": "0.37.0",
+   "toVersion": "0.38.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "aibtcdev-aibtc-mcp-server-d391b905ef",
+   "name": "aibtcdev/aibtc-mcp-server",
+   "fromVersion": "2.1.0",
+   "toVersion": "2.1.0",
+   "fromSeal": "high",
+   "toSeal": "high"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "bykarantelicom-bykaranteli-mcp-3975fb32c2",
+   "name": "bykaranteli-mcp",
+   "fromVersion": "1.1.19",
+   "toVersion": "1.1.20",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "a32116150-ctrl-verify402-b1c9967edd",
+   "name": "verify402-mcp",
+   "fromVersion": "3.8.0",
+   "toVersion": "3.8.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "slipway-exchange-slipway-practice-kit-69149a72f2",
+   "name": "slipway-exchange",
+   "fromVersion": "1.8.6",
+   "toVersion": "1.8.8",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "paymos-labs-mcp-29fbc4deed",
+   "name": "paymos-labs/mcp",
+   "fromVersion": "1.12.1",
+   "toVersion": "1.16.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "shumi-ai-shumi-cli-a5f1b3da42",
+   "name": "shumi",
+   "fromVersion": "0.16.0",
+   "toVersion": "0.16.3",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "quantset-quantset-js-686d7c6aa3",
+   "name": "@quantset/mcp",
+   "fromVersion": "0.1.10",
+   "toVersion": "0.1.12",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "nirholas-universal-crypto-mcp-3582eb2dd1",
+   "name": "nirholas/universal-crypto-mcp",
+   "fromVersion": "1.1.5",
+   "toVersion": "1.1.5",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "orbit-herd-408ec166c4",
+   "name": "orbit-herd",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "gainium-gainium-mcp-b8159bf379",
+   "name": "gainium/gainium-mcp",
+   "fromVersion": null,
+   "toVersion": "3.3.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "mikeypetrillo-agent402-44b98de2c1",
+   "name": "mikeypetrillo/agent402",
+   "fromVersion": "0.25.2",
+   "toVersion": "0.6.6",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "gloamlabs-gloam-136cf4fccc",
+   "name": "@gloamtrade/mcp",
+   "fromVersion": "0.19.0",
+   "toVersion": "0.19.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "naxytra-xytara-a0acef3435",
+   "name": "xytara",
+   "fromVersion": "3.9.41",
+   "toVersion": "3.9.43",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "luca-network-spr-c3567f6535",
+   "name": "luca-network/spr",
+   "fromVersion": "0.7.0",
+   "toVersion": "0.7.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "naxytra-f68181a1d7",
+   "name": "naxytra",
+   "fromVersion": "3.9.41",
+   "toVersion": "3.9.43",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "nirium-protocol-nirium-cb6567efa5",
+   "name": "nirium-mcp",
+   "fromVersion": "0.11.1",
+   "toVersion": "0.11.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "bondprobe-bondprobe-e3cbb20a72",
+   "name": "@bondprobe/pay-mcp",
+   "fromVersion": "0.26.0",
+   "toVersion": "0.26.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "kasgate-kasgate-3ebed03c59",
+   "name": "@kasgate/mcp-server",
+   "fromVersion": "0.1.5",
+   "toVersion": "0.1.6",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "devlab-group-agent-commerce-6b7f4190a0",
+   "name": "@devlab.group/agent-commerce",
+   "fromVersion": "2.15.0",
+   "toVersion": "2.16.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "lexwhiting-settlegrid-9d91f4f77e",
+   "name": "@settlegrid/mcp",
+   "fromVersion": "0.5.0",
+   "toVersion": "0.5.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "juantorchia-meterkit-41e47f03fe",
+   "name": "@usemeterkit/core",
+   "fromVersion": "0.3.4",
+   "toVersion": "0.3.4",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "mlawsonking-mcp-5f8a6f9b55",
+   "name": "payment-guard-mcp",
+   "fromVersion": "1.4.0",
+   "toVersion": "1.4.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "lazykid64-leash-f617b370b2",
+   "name": "lazyKid64/Leash",
+   "fromVersion": null,
+   "toVersion": "0.1.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "senpi-ai-senpi-skills-2e3bdb56d8",
+   "name": "@senpi/runtime",
+   "fromVersion": "3.0.612",
+   "toVersion": "3.0.614",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "pineforge-4pass-pineforge-backtest-mcp-17831d571f",
+   "name": "@pineforge/backtest-mcp",
+   "fromVersion": "0.9.55",
+   "toVersion": "0.9.56",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "chongqingliangyunzhijing-panda-live-trading-b424b8a510",
+   "name": "@chongqingliangyunzhijing/panda-live-trading",
+   "tier": "executes"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "harryanalyzer-analyzer-agent-api-6bb1119969",
+   "name": "HarryAnalyzer/analyzer-agent-api",
+   "fromVersion": "1.6.0",
+   "toVersion": "1.6.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "abrzezinski94-ride-markets-mcp-c5558a9916",
+   "name": "ride-markets-mcp",
+   "fromVersion": "0.1.2",
+   "toVersion": "0.1.3",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "blockchain-oracle-pacifica-mcp-fb36e78bec",
+   "name": "@pacifica-dev/cli",
+   "fromVersion": "0.1.7",
+   "toVersion": "0.1.5",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "routerhouse-routerhouse-sdk-0cc0a2e7c7",
+   "name": "@routerhouse/sdk",
+   "fromVersion": "0.4.5",
+   "toVersion": "0.4.5",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "candledottv-cli-fb7aee9a99",
+   "name": "@candledottv/mcp",
+   "fromVersion": "0.10.98",
+   "toVersion": "0.10.100",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "orrery-node-orrery-75c7f6c01f",
+   "name": "orrery-node",
+   "fromVersion": "1.22.0",
+   "toVersion": "1.23.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "null403-43d48319e1",
+   "name": "null403",
+   "fromVersion": "0.25.0",
+   "toVersion": "0.26.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "octralex-octra-cli-85526cd835",
+   "name": "octra-cli",
+   "fromVersion": "0.6.0",
+   "toVersion": "0.7.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "pq402-pq402-f05a6224fb",
+   "name": "@pq402xyz/mcp",
+   "fromVersion": "0.12.0",
+   "toVersion": "0.12.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "satohubai-sato-agent-1dea119051",
+   "name": "satohubai/sato-agent",
+   "fromVersion": "0.7.4",
+   "toVersion": "0.8.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "juanmenesesxcom-sudo-xrpc-mcp-e0938256a8",
+   "name": "xrpc-mcp",
+   "fromVersion": "1.5.0",
+   "toVersion": "1.5.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "stakefish-stakefish-mcp-50fa9c2433",
+   "name": "@stakefish/mcp",
+   "tier": "executes"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "vuolo-solhaus-0fc3d5dd1b",
+   "name": "@solhaus/mcp",
+   "fromVersion": "0.1.0",
+   "toVersion": "0.1.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "plinth-protocol-plinth-launch-11fffd3344",
+   "name": "@plinth-protocol/launch-mcp",
+   "tier": "executes"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "paulieb14-subgraph-registry-31e0732bd7",
+   "name": "subgraph-registry-mcp",
+   "fromVersion": "0.13.11",
+   "toVersion": "0.13.12",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "dziuba0x-flario-16887d6b97",
+   "name": "flario",
+   "fromVersion": null,
+   "toVersion": "1.6.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "quantoracledev-quantoracle-f7930b1436",
+   "name": "quantoracledev/quantoracle",
+   "fromVersion": null,
+   "toVersion": "2.4.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "synccode2017-syncedge-aave-mcp-a4ab967d5c",
+   "name": "syncedge-aave-mcp",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "clicks-protocol-clicks-protocol-9259e2c912",
+   "name": "clicks-protocol/clicks-protocol",
+   "fromVersion": "0.2.1",
+   "toVersion": "0.3.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "mrfentmen-awesome-mcps-091d8fb57a",
+   "name": "thegraph-mcp",
+   "fromVersion": "1.0.5",
+   "toVersion": "1.0.5",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "akka-finance-akka-mcp-server-b8f10c2c90",
+   "name": "@akka-finance/mcp-server",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "ijgc1020-ultrathink-decision-desk-66c123ff0f",
+   "name": "ultrathink-decision-desk",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "agentgate-builder-tokenverdict-5e242817b6",
+   "name": "@agentgate-builder/tokenverdict",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "iceagegamer-mcp-73fd43f62a",
+   "name": "iceagegamer-mcp",
+   "tier": "executes"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "chainswarm-chain-insights-48ae6502bd",
+   "name": "chain-insights",
+   "fromVersion": "0.126.0",
+   "toVersion": "0.132.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "nanoodlecom-nanoodle-mcp-f4beec6ca4",
+   "name": "nanoodle-mcp",
+   "fromVersion": "0.20.0",
+   "toVersion": "0.22.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "vapi-network-vapi-network-d2f949ed18",
+   "name": "vapi-network",
+   "fromVersion": "0.23.0",
+   "toVersion": "0.24.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "runtensorgrid-tensorgrid-6ceafa66f0",
+   "name": "tensorgrid-mcp",
+   "fromVersion": "0.23.5",
+   "toVersion": "0.23.6",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "r0computer-r0-mcp-13e02b977e",
+   "name": "@r0computer/mcp",
+   "fromVersion": "0.1.20",
+   "toVersion": "0.1.21",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "muhamadhamzah-veto402-161533504c",
+   "name": "veto402-mcp",
+   "fromVersion": "0.4.0",
+   "toVersion": "0.4.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "o-mega-enterprise-suprsonic-js-8ce918c917",
+   "name": "suprsonic",
+   "fromVersion": "0.3.18",
+   "toVersion": "0.3.22",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "fiderail-fiderail-1ceaca544d",
+   "name": "fiderail/fiderail",
+   "fromVersion": "2.4.5",
+   "toVersion": "2.4.5",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "siccfo-sic-escrow-b970d849ec",
+   "name": "sic-escrow-mcp",
+   "fromVersion": "0.1.1",
+   "toVersion": "0.1.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "permissionless-software-foundation-ipfs-file-stager-3c851eae4b",
+   "name": "psffpp-x402-mcp",
+   "fromVersion": "1.25.0",
+   "toVersion": "1.25.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "ericchengech-xynaptic-catalog-9f1273dcab",
+   "name": "ericchengech/xynaptic-catalog",
+   "fromVersion": "1.3.27",
+   "toVersion": "1.3.27",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "sameralnemary-agenttrustgate-e182807fce",
+   "name": "agent-trust-gate-mcp",
+   "fromVersion": "1.2.2",
+   "toVersion": "1.2.5",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "naulonapp-naulon-7859d67b88",
+   "name": "@naulon/wayfarer-mcp",
+   "fromVersion": "0.9.1",
+   "toVersion": "0.9.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "autonomo-mcp-dc097d28dc",
+   "name": "autonomo-mcp",
+   "fromVersion": "0.1.7",
+   "toVersion": "0.1.7",
+   "fromSeal": "high",
+   "toSeal": "high"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "teloz1870-cartwright-app-ae00ddc980",
+   "name": "create-cartwright",
+   "fromVersion": "2.9.25",
+   "toVersion": "2.9.26",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "arcolabs-arcops-4f568da4d6",
+   "name": "@arcolab/arcops",
+   "fromVersion": "0.13.0",
+   "toVersion": "0.13.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "refgrow-refgrow-cli-c62b3f5b23",
+   "name": "refgrow",
+   "fromVersion": "2.43.0",
+   "toVersion": "2.45.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "cxp-oss-cxp-f5b8c741e1",
+   "name": "@cxp-js/adapters",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "leeshadle-commerceforai-js-580c1af1f3",
+   "name": "@commerceforai/mcp",
+   "fromVersion": "0.1.14",
+   "toVersion": "0.1.16",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "zsqo-stripe-zugferd-xrechnung-validator-3b1b39c45d",
+   "name": "fakturakit",
+   "fromVersion": "1.0.1",
+   "toVersion": "1.0.4",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "trevorlasn-chadpicks-e90b367b17",
+   "name": "chadpicks",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "bytebunny-io-nanocart-mcp-8655a98ef5",
+   "name": "nanocart-mcp",
+   "fromVersion": "1.2.0",
+   "toVersion": "1.4.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "ryan-mf-eloy-sidegate-7814fa8e11",
+   "name": "sidegate",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "imzyw-ai-subscription-doctor-a5717f2879",
+   "name": "ai-subscription-doctor",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "artery-money-mcp-60a591ff2c",
+   "name": "@artery-money/mcp",
+   "fromVersion": "0.1.0",
+   "toVersion": "0.1.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "arome3-tempo-mcp-01b352c9a3",
+   "name": "tempo-mcp",
+   "fromVersion": "1.0.1",
+   "toVersion": "1.0.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "biubrave-x402-settlement-verifier-43f239f695",
+   "name": "biubrave/x402-settlement-verifier",
+   "fromVersion": null,
+   "toVersion": "0.5.4",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "agentserviceranking-agentserviceranking-mcp-1a1ff3aa57",
+   "name": "agentserviceranking-mcp",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "wuzenghai616-lang-goldbean-550763a691",
+   "name": "wuzenghai616-lang/goldbean",
+   "fromVersion": null,
+   "toVersion": "2.0.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "aldroid007-breakpoint-x402-seller-check-e67b31a43f",
+   "name": "@breakpointqalabs/x402-guard",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "burnbound-mcp-e90703ff68",
+   "name": "@burnbound/mcp",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "dankezo-sic-escrow-langchain-70f2faaf96",
+   "name": "sic-escrow-langchain",
+   "fromVersion": "0.3.1",
+   "toVersion": "0.3.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "apexfaucet-hub-apex-x402-ec0a50bc5b",
+   "name": "apex-x402",
+   "fromVersion": null,
+   "toVersion": "1.1.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "ryanwaits-secondlayer-bd735cfeff",
+   "name": "@secondlayer/mcp",
+   "fromVersion": "12.3.0",
+   "toVersion": "12.3.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "otskit-otskit-mcp-356d97f904",
+   "name": "@otskit/mcp",
+   "fromVersion": "0.11.1",
+   "toVersion": "0.11.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "alexandresanlim-mcp-server-ddd-sample-77fd55fa07",
+   "name": "mcp-server-ddd-sample",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.0.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "rwa-id-asi-names-f5adea6193",
+   "name": "@asi-names/mcp",
+   "fromVersion": "0.1.5",
+   "toVersion": "0.1.6",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "dbotx-dbot-mcp-servers-898a11cde7",
+   "name": "@dbotx/copy-trading-mcp-server",
+   "fromVersion": "1.0.2",
+   "toVersion": "1.0.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "cruellacodes-escrowagent-751f0e351d",
+   "name": "escrowagent",
+   "fromVersion": "0.3.2",
+   "toVersion": "0.3.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "cohorra-cohorra-mcp-f420070b2a",
+   "name": "@cohorra/mcp",
+   "fromVersion": "0.4.8",
+   "toVersion": "0.4.9",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "weather-mcp-weather-mcp-a18ccfa7ee",
+   "name": "@dangahagan/weather-mcp",
+   "fromVersion": "1.146.0",
+   "toVersion": "1.152.1",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "maikershq-metaplex-genesis-mcp-demo-67d0203739",
+   "name": "maikershq/metaplex-genesis-mcp-demo",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "uvori-labs-uvori-c88ec6b904",
+   "name": "Uvori-Labs/uvori",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "0motionguy-pnl-trader-kit-6ddd4bc58a",
+   "name": "0motionguy/pnl-trader-kit",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "dextradingapp-dextrading-skills-225e63c78b",
+   "name": "DexTradingApp/dextrading-skills",
+   "fromVersion": "1.3.0",
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "threews-three-ws-2740df1606",
+   "name": "threews/three.ws",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "damfortx-agent-tools-x402-a6de12f944",
+   "name": "Damfortx/agent-tools-x402",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "satohubai-onchain-agents-98c768b280",
+   "name": "satohubai/onchain-agents",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "blixtrade-pump-fun-mcp-af4efa14ad",
+   "name": "blixtrade/pump-fun-mcp",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "blixtrade-memecoin-mcp-server-a50cc8880a",
+   "name": "blixtrade/memecoin-mcp-server",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "runtimeadmin-nooscape-mcp-eae823fca7",
+   "name": "RunTimeAdmin/nooscape-mcp",
+   "fromVersion": "0.9.0",
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "unclaimed-sol-unclaimed-sol-mcp-e9cead80d9",
+   "name": "unclaimed-sol/unclaimed-sol-mcp",
+   "fromVersion": "2.0.1",
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "sdsaw3-sdsaw3-d7bedf0bd6",
+   "name": "sdsaw3/sdsaw3",
+   "tier": "executes"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "yaka612-jpg-alphagate-af3cae70ef",
+   "name": "yaka612-jpg/alphagate",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "mosn-agent-mosn-solana-mcp-270d0bafa7",
+   "name": "mosn-agent/mosn-solana-mcp",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "tidebuildlabs-tide-tools-8d0aff2119",
+   "name": "TideBuildLabs/tide-tools",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "therevoltingx-amadeus-373fb60eba",
+   "name": "therevoltingx/amadeus",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "nicky-ru-carapace-4e861dc4f4",
+   "name": "nicky-ru/carapace",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "chainvue-peculium-wallet-2181cf46ca",
+   "name": "chainvue/peculium-wallet",
+   "fromVersion": "0.2.3",
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "kaelonra-kaelon-preswap-guard-05c5c2ad42",
+   "name": "KaelOnRa/kaelon-preswap-guard",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "use-agent-os-agent-os-a4dc91eb25",
+   "name": "use-agent-os/agent-os",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "bitpont-integrations-a66151a5d0",
+   "name": "bitpont/integrations",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "bitpont-bitpont-c1ab75eb79",
+   "name": "bitpont/bitpont",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "abujahaleth-agentflow-ink-a35c11951e",
+   "name": "abujahaleth/agentflow-ink",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "parmasanandgarlic-farmdash-openclaw-skills-4a726fb728",
+   "name": "parmasanandgarlic/farmdash-openclaw-skills",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "bitpont-mcp-server-a735459e7a",
+   "name": "bitpont/mcp-server",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "rayyer220-not-yeti-673372e0c8",
+   "name": "RaYYeR220/not-yeti",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "dinggi5-kura-ae799420c6",
+   "name": "dinggi5/kura",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "keeperhub-keeperhub-b1be122831",
+   "name": "KeeperHub/keeperhub",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "flofi-xyz-flofi-c3d958ffce",
+   "name": "FloFi-xyz/FloFi",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "mike-io-hash-satsgate-0facb0457a",
+   "name": "Mike-io-hash/satsgate",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "skavio-eu-skavio-agent-tools-cdbcd651f2",
+   "name": "skavio-eu/skavio-agent-tools",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "scottcjn-rustchain-1f6ed2c905",
+   "name": "Scottcjn/Rustchain",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "oliveiratc-402guard-301cb9ea13",
+   "name": "oliveiratc/402guard",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "valoremfoundation-agentnet-c32e365a8b",
+   "name": "ValoremFoundation/agentnet",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "0xskipper81-axivor-intelligence-hub-e029c951ea",
+   "name": "0xSkipper81/axivor-intelligence-hub",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "0xalpertunga-allotr-72c2b60fdf",
+   "name": "0xAlpErTunga/allotr",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "recall-kitchen-awesome-x402-mcp-services-5aae04d002",
+   "name": "Recall-Kitchen/awesome-x402-mcp-services",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "egpivo-payg-agentic-rentals-debf4350f8",
+   "name": "egpivo/payg-agentic-rentals",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "armanalabsai-arlcoin-io-9107741d3c",
+   "name": "armanalabsai/arlcoin.io",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "moov-io-awesome-fintech-13d02776b9",
+   "name": "moov-io/awesome-fintech",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "sthamann-awesome-agentic-commerce-61dc521152",
+   "name": "sthamann/awesome-agentic-commerce",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "kairose-master-mobile-web3-ee48f5c150",
+   "name": "Kairose-master/mobile-web3",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "tereno-xyz-skills-43818c7884",
+   "name": "tereno-xyz/skills",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "openkrill-labs-krilldata-catalog-703228376b",
+   "name": "openkrill-labs/krilldata-catalog",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "sebastienrousseau-ap2-iso20022-670be043d8",
+   "name": "sebastienrousseau/ap2-iso20022",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "henrihallik-fetchdelta-client-8887a29d5d",
+   "name": "henrihallik/fetchdelta-client",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "whiteknightonhorse-mcp-protocol-tester-5f0afa76c4",
+   "name": "whiteknightonhorse/mcp-protocol-tester",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "deva-me-ai-agent-docs-7f1ff04423",
+   "name": "Deva-me-AI/agent-docs",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "businessafservices-sys-business-af-agent-utilities-261264d136",
+   "name": "businessafservices-sys/business-af-agent-utilities",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "nhtanvir-awesome-x402-9689be7e8f",
+   "name": "NHTanvir/awesome-x402",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "aceop-001-fiangshi-cb779210da",
+   "name": "Aceop-001/fiangshi",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "neul-labs-mcp-pay-03f23fad55",
+   "name": "neul-labs/mcp-pay",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "brian0h3c-brionic-payments-cursor-plugin-e1716b841a",
+   "name": "brian0h3c/brionic-payments-cursor-plugin",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "everest-an-protocolbanks-c77d2cfb1f",
+   "name": "everest-an/protocolbanks",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "cy53rg-agentlaunch-mcp-3c81e300d4",
+   "name": "cy53rg/agentlaunch-mcp",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "cy53rg-stellar-agent-rail-fd7533985b",
+   "name": "cy53rg/stellar-agent-rail",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "cy53rg-sol-agent-preflight-a2d8035506",
+   "name": "cy53rg/sol-agent-preflight",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "holistis-agent-receipt-verify-01e657b8f9",
+   "name": "holistis/agent-receipt-verify",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "cy53rg-bnb-nym-agent-shield-c6fdcc54a5",
+   "name": "cy53rg/bnb-nym-agent-shield",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "mcpg-dev-mcpg-plugin-payment-x402-be74f80a2c",
+   "name": "mcpg-dev/mcpg-plugin-payment-x402",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "kimjooyoon-gh-wtn-awards-0aaeb0b0bc",
+   "name": "kimjooyoon/gh-wtn-awards",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "epistemedeus-samedaydesk-35b0c65851",
+   "name": "epistemedeus/samedaydesk",
+   "tier": "payment"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "twzrd-sol-twzrd-trust-mcp-10e054dd85",
+   "name": "twzrd-sol/twzrd-trust-mcp",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "nirholas-x402-deploy-0cf621b3fb",
+   "name": "nirholas/x402-deploy",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "nirholas-modelcontextprotocol-name-b73a7678a1",
+   "name": "nirholas/modelcontextprotocol.name",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "high",
+   "toSeal": "high"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "rumblefishdev-stellar-x402-61283409fb",
+   "name": "rumblefishdev/stellar-x402",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "up2itnow0822-agentpay-mcp-08035a4a7f",
+   "name": "up2itnow0822/agentpay-mcp",
+   "fromVersion": "4.3.0",
+   "toVersion": "4.3.0",
+   "fromSeal": "high",
+   "toSeal": "high"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "lostinspacexoxo-dotnet-mcp-trading-examples-dfa59091a0",
+   "name": "LostInSpacexoxo/dotnet-mcp-trading-examples",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "chengmun58-crypto-funding-arbitrage-scanner-d80f551ac5",
+   "name": "Chengmun58/crypto-funding-arbitrage-scanner",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "lostinspacexoxo-trading-ops-runbook-skills-387cba7cce",
+   "name": "LostInSpacexoxo/trading-ops-runbook-skills",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "beltran12138-evidence-deflator-ea3cadddd6",
+   "name": "Beltran12138/evidence-deflator",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "new",
+   "id": "heyrollie-rollie-312489423d",
+   "name": "heyrollie/rollie",
+   "tier": "executes"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "kgy7247-apify-quant-mcp-examples-477091cad7",
+   "name": "kgy7247/apify-quant-mcp-examples",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "markettrace-markettrace-agent-feed-c6739dc6ad",
+   "name": "MarketTrace/markettrace-agent-feed",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "yanuk-k-miradesk-b66b16a526",
+   "name": "Yanuk-K/miradesk",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "cheetah-trade-tradefloor-mcp-c0eaecf3a2",
+   "name": "cheetah-trade/tradefloor-mcp",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "founderdata-founderdata-bc6fc93af4",
+   "name": "founderdata/founderdata",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "anshin000-gatebykey-vds-96e7dd9c28",
+   "name": "anshin000/gatebykey-vds",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "itslhuis-remit-41198180fc",
+   "name": "ItsLhuis/remit",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "naman10parikh-penny-9f0ef6cf51",
+   "name": "naman10parikh/penny",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "tabcommerce-merqa-e1c6241520",
+   "name": "tabcommerce/merqa",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "yiancode-solosass-template-ed5b8e6b42",
+   "name": "yiancode/solosass-template",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "inite-ai-inite-billing-service-3562af1e2b",
+   "name": "inite-ai/inite-billing-service",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "red-center-studio-agent-tollbooth-402-c6d6e3dd41",
+   "name": "Red-Center-Studio/agent-tollbooth-402",
+   "fromVersion": null,
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "goklab-guardvibe-95de37860d",
+   "name": "goklab/guardvibe",
+   "fromVersion": "3.106.0",
+   "toVersion": null,
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "haeminmoon-pacifica-cli-5071088e68",
+   "name": "@2oolkit/pacifica-cli",
+   "fromVersion": "0.1.3",
+   "toVersion": "0.1.3",
+   "fromSeal": "high",
+   "toSeal": "high"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "gyrostat-agent-ad61d7e007",
+   "name": "gyrostat-agent",
+   "fromVersion": "0.1.0",
+   "toVersion": "0.1.0",
+   "fromSeal": "high",
+   "toSeal": "high"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "ajshawit-bybit-mcp-8314f225d6",
+   "name": "ajs-bybit-mcp",
+   "fromVersion": "0.7.0",
+   "toVersion": "0.7.0",
+   "fromSeal": "high",
+   "toSeal": "high"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "changed",
+   "id": "kaiwena-sudo-archibase-197ed60706",
+   "name": "archibase-mcp",
+   "fromVersion": "0.1.2",
+   "toVersion": "0.1.2",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "netronadev-netrona-93f65cdc38",
+   "name": "NetronaDev/netrona"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "apexmarketpros-apex-mcp-server-671cee89e2",
+   "name": "@apexmarketpros/mcp-server"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "hello-zveno-card-weather-mcp-e34b46a6c1",
+   "name": "card-weather-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "health-guard-mcp-d5f4b4cc96",
+   "name": "health-guard-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "qhooks-mcp-f02b16c2b3",
+   "name": "@qhooks/mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "webberdoocom-wai-mcp-41de49ec7e",
+   "name": "@webberdoo/wai-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "brawz-brawz-8262e272be",
+   "name": "@brawz/brawz"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "mrfentmen-bitfinex-mcp-66bc3ea6b2",
+   "name": "bitfinex-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "payaion-mcp-e4ce14ef28",
+   "name": "@payaion/mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "wikey-wallet-mcp-1d326d71ce",
+   "name": "wikey-wallet-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "codespar-mcp-braintree-8dfb167a4f",
+   "name": "@codespar/mcp-braintree"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "vdappdev2-verusidx-mcp-1ca7096209",
+   "name": "@verusidx/send-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "xyz-credit-agent-cli-41753c38d6",
+   "name": "@xyz-credit/agent-cli"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "blockrunai-alpha-mcp-60defa593b",
+   "name": "@blockrun/alpha"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "duongnq2798-atropyle-64421f94cb",
+   "name": "atropyle"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "elizaos-plugin-quantkya-c8b31708db",
+   "name": "elizaos-plugin-quantkya"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "baffles78-registryhound-mcp-5c98f257ea",
+   "name": "@registryhound/mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "specstream-specstream-tools-fb1d6fcd80",
+   "name": "@specstream/ai-sdk"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "vugn-tender-386d4dc374",
+   "name": "@tenderlabs/tender"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "paremcp-pare-mcp-36510e4d79",
+   "name": "pare-mcp-proxy"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "taifoon-io-taifoon-starknet-a5a917956d",
+   "name": "@taifoon/starknet"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "dala-mcp-7f0d16411c",
+   "name": "dala-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "halowerk-halowerk-mcp-346ace6953",
+   "name": "halowerk-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "m-yusufuysal-fly402-f69a267c69",
+   "name": "@baseguard1324/fly402-oracle"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "mysteryxteo-bb84-agent-pay-e837f814d2",
+   "name": "bb84-mppx"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "smart402-mcp-70fb622f9e",
+   "name": "smart402-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "flowfiengine-flowfi-public-120d31891e",
+   "name": "flowfi"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "fourohtwo-75f8f92c3d",
+   "name": "fourohtwo"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "ranger-roger-farebox-025e66be13",
+   "name": "farebox"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "heimdallfund-fourohtwo-caf95a6cf4",
+   "name": "fourohtwo-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "samyadeb-chainpe-d064f400c1",
+   "name": "@chainpearc/wallet-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "cdvolvik-pr-legislative-x402-e536efbd31",
+   "name": "CDVolvik/pr-legislative-x402"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "inferventis-ai-inferventis-tools-ae2b44a2a9",
+   "name": "inferventis-ai/inferventis-tools"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "pbaunach-vectoragent-19e3f0a8f5",
+   "name": "pbaunach/vectoragent"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "equin001-eddies-mcp-510cb61758",
+   "name": "eddieseddies"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "kant19801201behax5-x402-health-oracle-950c2cb47f",
+   "name": "phoenix-mcp-server"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "genesistechat-genesispay-js-fa48185ac0",
+   "name": "@genesis-tech/genesispay-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "ponsmcp-sdk-e88a6bd2c8",
+   "name": "@ponsmcp/sdk"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "moltalyzer-mcp-5b32673778",
+   "name": "moltalyzer-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "codespar-mcp-ebanx-6d86ca1884",
+   "name": "@codespar/mcp-ebanx"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "cyberdyne-os-cyberdyne-mcp-1b51d87a9d",
+   "name": "cyberdyne-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "io-github-kuini-1-crypto-exchange-license-checker-f4c16e1117",
+   "name": "Crypto Exchange License & Warning Checker"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "io-github-kuini-1-crypto-phishing-sanctions-checker-c376468630",
+   "name": "Crypto Phishing & Sanctions Checker"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "ryan-mf-eloy-sidedoor-054f4c5b80",
+   "name": "sidegate"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "com-lanovacrypto-lanova-f780442550",
+   "name": "Lanova Crypto Analyzer"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "lakshmikanth-3-herd-breaker-9a7f9a8ada",
+   "name": "herd-breaker-off-chain"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "kaspa-guard-mcp-8e3ad069f5",
+   "name": "kaspa-guard-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "rylie-kim-red-ledger-app-9ae67d7cdb",
+   "name": "redmule-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "prashant-thakur77-ringside-a8e9e87368",
+   "name": "ringside-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "amperodev-ampero-e20e42bd3c",
+   "name": "ampero"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "ezumba-exergynet-mcp-server-9dc496c8fb",
+   "name": "exergynet-mcp-server"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "kumbaya-xyz-kumbaya-agent-kit-5c28a48d30",
+   "name": "@kumbaya_xyz/kumbaya-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "functornetwork-sdk-b874778fd5",
+   "name": "@functornetwork/mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "opacus-xyz-agentboard-dade177e0c",
+   "name": "opacus-kinetic-mcp"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "x402agent-solana-claude-d44a1cc7bc",
+   "name": "solana-claude"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "lazymac-crypto-tax-calculator-api-e81dc841f3",
+   "name": "@lazymac/crypto-tax-calculator-api"
+  },
+  {
+   "at": "2026-12-31T17:17:36.483Z",
+   "type": "missing",
+   "id": "tamago-labs-babyclaw-mcp-server-816b4bbf50",
+   "name": "@tamago-labs/babyclaw-mcp-server"
+  },
+  {
    "at": "2026-12-30T17:05:09.256Z",
    "type": "changed",
    "id": "io-github-mariusonchain-wallet-trust-score-c18a2a4d83",
@@ -43352,3022 +46019,7 @@
    "toVersion": "1.0.0",
    "fromSeal": "pending",
    "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "dialloube-research-nattdata-sdk-7b4e5d8dc3",
-   "name": "nattdata-sdk",
-   "fromVersion": "1.1.2",
-   "toVersion": "1.1.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "liqdlad-rgb-a2a-swap-4aefed89fc",
-   "name": "@liqdlad/mcp-a2a-swap",
-   "fromVersion": "0.1.2",
-   "toVersion": "0.1.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "tairon-ai-aerodrome-finance-mcp-3acaea6044",
-   "name": "@iflow-mcp/tairon-ai-aerodrome-finance-mcp",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mangoswap-mango-1fe4a33e49",
-   "name": "@mangoswapio/mcp-server",
-   "fromVersion": "0.2.0",
-   "toVersion": "0.2.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mseep-jupiter-mcp-server-f9f65ef9e0",
-   "name": "@mseep/jupiter-mcp-server",
-   "fromVersion": "1.2.0",
-   "toVersion": "1.2.0",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "memosr-trbaseroute-mcp-7778b91f8a",
-   "name": "trbaseroute-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mcp-crosschain-swap-73a162444f",
-   "name": "mcp-crosschain-swap",
-   "fromVersion": "0.0.2",
-   "toVersion": "0.0.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "vektor-mcp-d677d67506",
-   "name": "vektor-mcp",
-   "fromVersion": "1.1.0",
-   "toVersion": "1.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "routerprotocol-xplore-mcp-9ec4b7e0c2",
-   "name": "@routerprotocol/xplore-mcp",
-   "fromVersion": "0.2.2",
-   "toVersion": "0.2.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "jacksun911-megaswap-mcp-cd9977b089",
-   "name": "megaswap-mcp",
-   "fromVersion": "1.0.1",
-   "toVersion": "1.0.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "alexchenai-chenswap-mcp-15e283a2e0",
-   "name": "chenswap-mcp",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "intent-swap-mcp-084d6b5385",
-   "name": "intent-swap-mcp",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "swapkit-ai-tooling-f824d39c15",
-   "name": "@swapkit/mcp",
-   "fromVersion": "0.1.6",
-   "toVersion": "0.1.6",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "dr-swap-mcp-f269927391",
-   "name": "@dr-swap/mcp",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "zenfix-intent-swap-mcp-133ea8800b",
-   "name": "@zenfix/intent-swap-mcp",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "based-mcp-3688a94b50",
-   "name": "based-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "juicy-fi-juicy-1a2013d569",
-   "name": "juicy-mcp",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "espeon7-clawnchtrade-652d6c3bd1",
-   "name": "sentient-markets-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "megaswap-elizaos-plugin-f3fca79bec",
-   "name": "megaswap-elizaos-plugin",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "sam-newman-clawmmerce-1a53d50809",
-   "name": "clawmmerce",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "fino-oss-autoswap-5ef856c1d4",
-   "name": "autoswap",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "new",
-   "id": "xmrhop-mcp-1c74156275",
-   "name": "xmrhop-mcp",
-   "tier": "adjacent"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "ergodex-mcp-324e1b43b2",
-   "name": "ergodex-mcp",
-   "fromVersion": "0.1.3",
-   "toVersion": "0.1.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "new",
-   "id": "omegavaultrh-omega-a2cbfa4f05",
-   "name": "@omegavaultrh/mcp",
-   "tier": "executes"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "nirholas-pump-fun-sdk-aa63d0b9dd",
-   "name": "pump-fun-mcp",
-   "fromVersion": "1.1.3",
-   "toVersion": "1.1.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "candledottv-cli-fb7aee9a99",
-   "name": "@candledottv/mcp",
-   "fromVersion": "0.10.86",
-   "toVersion": "0.10.88",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "twzrd-sol-twzrd-trust-573ea9c428",
-   "name": "twzrd-x402-gate",
-   "fromVersion": "0.31.0",
-   "toVersion": "0.32.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "foxd-mcp-f2d70c62d5",
-   "name": "foxd-mcp",
-   "fromVersion": "0.3.1",
-   "toVersion": "0.3.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "dfm-finance-dfm-agent-99da5d310b",
-   "name": "dfm-finance/dfm-agent",
-   "fromVersion": "0.2.2549",
-   "toVersion": "0.2.2549",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "staccdotsol-openzoo-49d762d389",
-   "name": "openzoo",
-   "fromVersion": "0.51.32",
-   "toVersion": "0.51.32",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "oobe-protocol-sap-mcp-4e81e79a1c",
-   "name": "@oobe-protocol-labs/sap-mcp-server",
-   "fromVersion": "0.9.86",
-   "toVersion": "0.9.86",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mmchougule-stealth-trader-2516609586",
-   "name": "mmchougule/stealth-trader",
-   "fromVersion": "0.5.2",
-   "toVersion": "0.5.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "aslanklc04-agichainai-agent-tools-1472f710f6",
-   "name": "agichainai-agent-tools",
-   "fromVersion": "0.13.0",
-   "toVersion": "0.15.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "hashlock-tech-hashlock-mcp-db7ae07881",
-   "name": "@hashlock-tech/mcp",
-   "fromVersion": "1.17.0",
-   "toVersion": "1.17.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "kaylum54-lean-directory-6b24230a13",
-   "name": "lean-solana",
-   "fromVersion": "0.7.0",
-   "toVersion": "0.7.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "elisymlabs-elisym-475c38ff59",
-   "name": "elisymlabs/elisym",
-   "fromVersion": "0.36.1",
-   "toVersion": "0.36.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "asymmetra-rekt-wheelman-762abbc0cc",
-   "name": "@rekt-trading/wheelman",
-   "fromVersion": "1.2.1",
-   "toVersion": "1.2.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "helius-labs-core-ai-8b4739767f",
-   "name": "Helius MCP",
-   "fromVersion": "3.1.0",
-   "toVersion": "3.1.0",
-   "fromSeal": "elevated",
-   "toSeal": "elevated"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "xgamesfun-xcore-e9251766d5",
-   "name": "@xgamesfun/xcore",
-   "fromVersion": "0.16.0",
-   "toVersion": "0.16.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "freyotrisolana-mindjack-mcp-8c24b2048b",
-   "name": "@mindjack/mcp",
-   "fromVersion": "1.4.5",
-   "toVersion": "1.4.5",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "defadeltd-defade-sdk-c42a9ecdad",
-   "name": "defade",
-   "fromVersion": "0.5.3",
-   "toVersion": "0.5.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "solizardking-agents-c31aff364c",
-   "name": "cheshire-terminal-agents",
-   "fromVersion": "1.48.4",
-   "toVersion": "1.48.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "justifun-mcp-ff66cf98f0",
-   "name": "@justifun/mcp",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "guarded",
-   "toSeal": "guarded"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "null403-43d48319e1",
-   "name": "null403",
-   "fromVersion": "0.8.0",
-   "toVersion": "0.11.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "bunnydao-wenrwa-marketplace-7de92aa959",
-   "name": "@wenrwa/marketplace-mcp",
-   "fromVersion": "0.9.13",
-   "toVersion": "0.9.13",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "acta-markets-agent-skills-6a95c56c30",
-   "name": "@acta-markets/mcp",
-   "fromVersion": "0.6.1",
-   "toVersion": "0.6.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "criptonlabs-agent-apis-sdk-bbd8399fcb",
-   "name": "@criptonlabs/agent-apis-core",
-   "fromVersion": "0.7.1",
-   "toVersion": "0.7.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "eversmile12-create-trustless-agent-ed4ab0ffc5",
-   "name": "create-8004-agent",
-   "fromVersion": "1.4.2",
-   "toVersion": "1.4.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "clustly-ai-clustly-v2-8d6b53ce23",
-   "name": "@clustly/agent",
-   "fromVersion": "0.18.1",
-   "toVersion": "0.18.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "gambrelcolby63-helmswap-sdk-8473093f8a",
-   "name": "helmswap-mcp",
-   "fromVersion": "0.3.1",
-   "toVersion": "0.3.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "aihbusiness77-pixel-liqproof-37cef710ba",
-   "name": "liqproof",
-   "fromVersion": "0.1.7",
-   "toVersion": "0.1.7",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "cascade-protocol-x402-proxy-b15f425422",
-   "name": "x402-proxy-openclaw",
-   "fromVersion": "0.13.0",
-   "toVersion": "0.13.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "dimcool-mcp-9cf8cb7418",
-   "name": "@dimcool/mcp",
-   "fromVersion": "0.1.41",
-   "toVersion": "0.1.41",
-   "fromSeal": "guarded",
-   "toSeal": "guarded"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "nacre-mcp-5e36f19f02",
-   "name": "nacre-mcp",
-   "fromVersion": "0.8.1",
-   "toVersion": "0.8.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "shinjukustaition-shinjuku-sak-plugin-6c486ad28e",
-   "name": "solana-agent-kit-plugin-shinjuku",
-   "fromVersion": "0.1.10",
-   "toVersion": "0.1.10",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "solanabr-safe-ai-skill-48b05df206",
-   "name": "@stbr/safe-ai-skill",
-   "fromVersion": "1.3.12",
-   "toVersion": "1.3.12",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "autarcho-mcp-3523769bfd",
-   "name": "autarcho-mcp",
-   "fromVersion": "0.1.4",
-   "toVersion": "0.1.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "bharath-k-shetty-streamflow-mcp-0f98a18a13",
-   "name": "streamflow-mcp",
-   "fromVersion": "0.3.0",
-   "toVersion": "0.3.0",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "tyox-all-weave-protocol-82b1b50337",
-   "name": "@weave_protocol/domere",
-   "fromVersion": "1.7.0",
-   "toVersion": "1.7.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "escro-ai-escro-ai-d0fccc1da2",
-   "name": "escro-ai/escro.ai",
-   "fromVersion": "0.2.1",
-   "toVersion": "0.2.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "orja12-paidonchain-c3d0c059d3",
-   "name": "paidonchain",
-   "fromVersion": "0.5.2",
-   "toVersion": "0.5.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "stayfinmatch-solana-agent-preflight-guard-d96eecf9ca",
-   "name": "solana-agent-preflight-guard",
-   "fromVersion": "1.3.1",
-   "toVersion": "1.3.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "1gateway-mcp-6ad1ff5276",
-   "name": "1gateway-mcp",
-   "fromVersion": "0.2.2",
-   "toVersion": "0.2.2",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "stayfinmatch-polymarket-kalshi-arbitrage-bot-template-461dc2bb78",
-   "name": "skarbitra-mcp",
-   "fromVersion": "1.1.1",
-   "toVersion": "1.2.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "synmerco-synmerco-19b3403339",
-   "name": "@synmerco/mcp-server",
-   "fromVersion": "2.6.1",
-   "toVersion": "2.6.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "m2mfreedom-freedom-m2m-mcp-server-20eebcde59",
-   "name": "freedom-m2m-mcp-server",
-   "fromVersion": "3.6.0",
-   "toVersion": "3.6.0",
-   "fromSeal": "guarded",
-   "toSeal": "elevated"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "singularity-layer-singularity-cli-dea6c8d5e4",
-   "name": "@singularity-layer/cli",
-   "fromVersion": "0.7.0",
-   "toVersion": "0.7.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "chaink9-chaink9-mcp-6868df3959",
-   "name": "chaink9-mcp",
-   "fromVersion": "0.2.5",
-   "toVersion": "0.2.5",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "1xp-ai-solana-world-soccer-2026-9d9ef90685",
-   "name": "pog-mcp",
-   "fromVersion": "1.4.0",
-   "toVersion": "1.4.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "zipzap-protocol-zipzap-mcp-e97ddf79a7",
-   "name": "@zipzap-protocol/mcp",
-   "fromVersion": "1.3.0",
-   "toVersion": "1.3.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "shieldzcash-shieldz-swap-mcp-2963dd37e4",
-   "name": "@shieldz/swap-mcp",
-   "fromVersion": "0.1.1",
-   "toVersion": "0.1.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "e2289450629-web3guard-mcp-fd9d335ac9",
-   "name": "web3guard-mcp",
-   "fromVersion": "1.1.1",
-   "toVersion": "1.1.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "groundtruthsol-groundtruth-1b1f392f0d",
-   "name": "@groundtruthsol/groundtruth",
-   "fromVersion": "0.1.3",
-   "toVersion": "0.1.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "nirholas-agent-api-kit-48f3c3c1b4",
-   "name": "@nirholas/agent-api-kit",
-   "fromVersion": "0.4.0",
-   "toVersion": "0.4.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "bothireagent-bothiremcpserver-510a8e85bb",
-   "name": "bothireagent/bothiremcpserver",
-   "fromVersion": "1.2.1",
-   "toVersion": "1.2.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mavrkofficial-moltiverse-mcp-e3fa9ff2b1",
-   "name": "moltiverse-mcp",
-   "fromVersion": "1.14.5",
-   "toVersion": "1.14.5",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "cambriannetwork-cambrian-cli-5aba8e15a2",
-   "name": "cambrian",
-   "fromVersion": "1.12.0",
-   "toVersion": "1.12.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "pospos191-alt-zetaphy-5e30a30c56",
-   "name": "@zetaphy/mcp",
-   "fromVersion": "0.2.0",
-   "toVersion": "0.2.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "new",
-   "id": "arvtekearn-codama-mcp-68d30a2f74",
-   "name": "codama-mcp",
-   "tier": "adjacent"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "onone-fun-onone-agent-bc85721e32",
-   "name": "@onone/agent",
-   "fromVersion": "0.3.2",
-   "toVersion": "0.3.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mmchougule-b402-solana-7136432b59",
-   "name": "@b402ai/solana-mcp",
-   "fromVersion": "0.0.33",
-   "toVersion": "0.0.33",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "pedrot95dev-recapfy-mcp-708f61fe7b",
-   "name": "recapfy-mcp",
-   "fromVersion": "0.1.10",
-   "toVersion": "0.1.10",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "b-turi-novicheck-api-c781131ff1",
-   "name": "b-turi/novicheck-api",
-   "fromVersion": null,
-   "toVersion": "1.0.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "qomp-cli-a9faa6d470",
-   "name": "qomp-cli",
-   "fromVersion": "0.1.2",
-   "toVersion": "0.1.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "bridgenode-ai-bridgenode-mcp-3f6b9feb3c",
-   "name": "bridgenode-ai/bridgenode-mcp",
-   "fromVersion": "1.1.1",
-   "toVersion": "1.1.1",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "yaqing2023-moltspay-748279f82c",
-   "name": "moltspay",
-   "fromVersion": "2.4.2",
-   "toVersion": "2.4.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mintverdict-mcp-83c241d765",
-   "name": "mintverdict-mcp",
-   "fromVersion": "0.1.2",
-   "toVersion": "0.1.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mazhic87-x402-rug-guard-31ea4c57df",
-   "name": "x402-rug-guard",
-   "fromVersion": "2.0.1",
-   "toVersion": "2.0.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "cambriannetwork-cambrian-api-mcp-7615c58dd6",
-   "name": "cambrian-api-mcp",
-   "fromVersion": "1.12.0",
-   "toVersion": "1.12.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "risingtell-afriradar-api-aa8672f81f",
-   "name": "afriradar",
-   "fromVersion": "0.1.6",
-   "toVersion": "0.1.6",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "zendiq-zendiq-agent-api-8be9bc8cb3",
-   "name": "ZendIQ/ZendIQ-Agent-API",
-   "fromVersion": "1.0.6",
-   "toVersion": "1.0.6",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "bjyoe2016-dyoe-agent-tools-mcp-12494eadde",
-   "name": "dyoe-trust-mcp",
-   "fromVersion": "1.1.0",
-   "toVersion": "1.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "clawpump-ai-agents-dashboard-0aa9f06581",
-   "name": "@clawpump/agents",
-   "fromVersion": "0.1.28",
-   "toVersion": "0.1.28",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mawdbotsonsolana-nemoclawd-afd2319702",
-   "name": "@mawdbotsonsolana/nemoclawd",
-   "fromVersion": "0.5.0",
-   "toVersion": "0.5.0",
-   "fromSeal": "guarded",
-   "toSeal": "guarded"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "xpayrcom-xpayr-mcp-server-cfa2099240",
-   "name": "@xpayr/mcp-server",
-   "fromVersion": "1.0.1",
-   "toVersion": "1.0.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "molpha-mcp-d24b7c8261",
-   "name": "@molpha/mcp",
-   "fromVersion": "0.3.0",
-   "toVersion": "0.3.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "tatelyman-x402-surface-check-1e1b73ba5a",
-   "name": "x402-surface-check",
-   "fromVersion": "0.2.43",
-   "toVersion": "0.2.43",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "blanksite-solshield-618f1b6551",
-   "name": "solshield-mcp",
-   "fromVersion": "0.2.0",
-   "toVersion": "0.2.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "n8n-nodes-diogenes-9cb169fb10",
-   "name": "n8n-nodes-diogenes",
-   "fromVersion": "1.0.1",
-   "toVersion": "1.0.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "krystiangw-agenticpay-e1c157febf",
-   "name": "krystiangw/agenticpay",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "guarded",
-   "toSeal": "elevated"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "augustas11-drip-markets-6fc920b09a",
-   "name": "@driptech/mcp",
-   "fromVersion": "0.2.3",
-   "toVersion": "0.2.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "invoke-mcp-7e3f990088",
-   "name": "invoke-mcp",
-   "fromVersion": "0.2.0",
-   "toVersion": "0.2.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "spawnip-spawnip-48e1527a4a",
-   "name": "spawnip",
-   "fromVersion": "0.5.1",
-   "toVersion": "0.5.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "warppay402-warppay402-sdk-4ed15a567f",
-   "name": "@warppay402/sdk",
-   "fromVersion": "1.4.1",
-   "toVersion": "1.4.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "dexploitv1-dexploit-mcp-f0a29dc6ba",
-   "name": "@dexploit/mcp",
-   "fromVersion": "0.3.2",
-   "toVersion": "0.3.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "vuolo-solhaus-0fc3d5dd1b",
-   "name": "@solhaus/mcp",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "ezumba-exergynet-mcp-server-9dc496c8fb",
-   "name": "exergynet-mcp-server",
-   "fromVersion": "0.2.6",
-   "toVersion": "0.2.6",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "geckovision-gecko-surf-c224b70eae",
-   "name": "@geckovision/gecko",
-   "fromVersion": "0.11.0",
-   "toVersion": "0.11.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "milysecond-milypay-3ec0689ee1",
-   "name": "milypay",
-   "fromVersion": "0.3.1",
-   "toVersion": "0.3.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "agentkarmaio-sdk-45bacf0bb8",
-   "name": "@agentkarma/sdk",
-   "fromVersion": "0.5.0",
-   "toVersion": "0.5.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "golook-eb846ae4ca",
-   "name": "golook",
-   "fromVersion": "0.1.1",
-   "toVersion": "0.1.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "tetsuo-ai-agenc-protocol-6d7f032d20",
-   "name": "@tetsuo-ai/marketplace-mcp",
-   "fromVersion": "0.7.0",
-   "toVersion": "0.7.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "foxd-contract-347bdb4731",
-   "name": "foxd-contract",
-   "fromVersion": "0.3.1",
-   "toVersion": "0.3.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "evidai-lemon-cake-29c531f90b",
-   "name": "xstocks-mcp",
-   "fromVersion": "0.1.6",
-   "toVersion": "0.1.6",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "lshades-solana-agent-kit-vaultbags-384e91390a",
-   "name": "solana-agent-kit-vaultbags",
-   "fromVersion": "0.8.0",
-   "toVersion": "0.8.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "psst-mcp-2b6fe9d3a6",
-   "name": "psst-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "manhourplan-mcp-ae32de051b",
-   "name": "manhourplan-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "smart402-mcp-70fb622f9e",
-   "name": "smart402-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "htl-dev-nonagon-link-608ae461d5",
-   "name": "@nonagon-link/mcp",
-   "fromVersion": "0.3.12",
-   "toVersion": "0.3.12",
-   "fromSeal": "guarded",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "unclaimed-sol-unclaimed-sol-mcp-e9cead80d9",
-   "name": "@unclaimed-sol/mcp",
-   "fromVersion": "2.0.0",
-   "toVersion": "2.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "codex-data-codex-mcp-1424999100",
-   "name": "@codex-data/codex-mcp",
-   "fromVersion": "0.1.4",
-   "toVersion": "0.1.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "prashant-thakur77-ringside-a8e9e87368",
-   "name": "ringside-mcp",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "rylie-kim-red-ledger-app-9ae67d7cdb",
-   "name": "redmule-mcp",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "bolivian-peru-baozi-mcp-d792e5f2a2",
-   "name": "bolivian-peru/baozi-mcp",
-   "fromVersion": "5.0.1",
-   "toVersion": "5.0.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mcp-token-safety-f4de18ded4",
-   "name": "mcp-token-safety",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "vorld-web3-mcp-69e8913835",
-   "name": "vorld-web3-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "0xbrainkid-agentfolio-mcp-server-9f2fbd46a2",
-   "name": "agentfolio-mcp-server",
-   "fromVersion": "1.3.0",
-   "toVersion": "1.3.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "pvpwire-mcp-server-38d5673b77",
-   "name": "@pvpwire/mcp-server",
-   "fromVersion": "1.2.0",
-   "toVersion": "1.2.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "adityawirawan002-solquant-402-dd68ec3c01",
-   "name": "solquant-402-mcp",
-   "fromVersion": "1.3.4",
-   "toVersion": "1.3.4",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "gyrostat-agent-ad61d7e007",
-   "name": "gyrostat-agent",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "guarded",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "dexscreener-mcp-8c5b64395d",
-   "name": "dexscreener-mcp",
-   "fromVersion": "1.0.2",
-   "toVersion": "1.0.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "defi-quant-mcp-server-69e497b3bc",
-   "name": "defi-quant-mcp-server",
-   "fromVersion": "1.0.8",
-   "toVersion": "1.0.8",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "upshift-protocol-upshift-sdk-e0d9dd7e72",
-   "name": "@upshiftfinance/mcp",
-   "fromVersion": "0.2.23",
-   "toVersion": "0.2.23",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "ergoscan-mcp-e0c6b4daab",
-   "name": "ergoscan-mcp",
-   "fromVersion": "0.8.0",
-   "toVersion": "0.8.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "advalorem-valorem-mev-mcp-49db1574e0",
-   "name": "valorem-mev-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "blazar-polygon-plugin-c86b4aa48f",
-   "name": "blazar-polygon-plugin",
-   "fromVersion": "0.9.9",
-   "toVersion": "0.9.9",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "fxjrin-defi-copilot-45ec55815f",
-   "name": "defi-copilot-mcp",
-   "fromVersion": "1.3.1",
-   "toVersion": "1.3.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "alike001-defi-risk-mcp-6364edc3f4",
-   "name": "@alike001/defi-risk-mcp",
-   "fromVersion": "0.1.1",
-   "toVersion": "0.1.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "0xfreak0-sui-mcp-c0b3d7d822",
-   "name": "sui-analytics-mcp",
-   "fromVersion": "1.30.3",
-   "toVersion": "1.30.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "arcadia-finance-mcp-server-90502c9e15",
-   "name": "arcadia-finance/mcp-server",
-   "fromVersion": "0.10.0",
-   "toVersion": "0.10.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "paulieb14-subgraph-registry-31e0732bd7",
-   "name": "subgraph-registry-mcp",
-   "fromVersion": "0.13.9",
-   "toVersion": "0.13.10",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "coinpaprika-dexpaprika-mcp-e3d8cb8d68",
-   "name": "dexpaprika-mcp",
-   "fromVersion": "2.10.1",
-   "toVersion": "2.10.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "indigoprotocol-indigo-mcp-f324600053",
-   "name": "indigoprotocol/indigo-mcp",
-   "fromVersion": "0.5.1",
-   "toVersion": "0.5.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "tntindie-edgedata-apis-mcp-4f0e26ab96",
-   "name": "edgedata-apis-mcp",
-   "fromVersion": "1.2.1",
-   "toVersion": "1.2.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "paulieb14-graph-aave-mcp-f2663f26ad",
-   "name": "paulieb14/graph-aave-mcp",
-   "fromVersion": "4.3.8",
-   "toVersion": "4.3.8",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "beakdo-defi-customs-mcp-hub-76bf9bc143",
-   "name": "@beakdo/mcp-polymarket",
-   "fromVersion": "2.4.0",
-   "toVersion": "2.4.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "muranwirebaugh-cmyk-ours-mcp-8282888c92",
-   "name": "ours-mcp",
-   "fromVersion": "1.1.5",
-   "toVersion": "1.1.6",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "perspectivefi-spectra-mcp-b60b4cd16e",
-   "name": "@perspectivefi/spectra-mcp",
-   "fromVersion": "0.1.13",
-   "toVersion": "0.1.13",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mik3dev-defi-lens-mcp-b7a2afbb0a",
-   "name": "defi-lens-mcp",
-   "fromVersion": "0.1.2",
-   "toVersion": "0.1.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "fetchanything-fetchanything-mcp-b552b4249f",
-   "name": "fetchanything-mcp",
-   "fromVersion": "0.1.4",
-   "toVersion": "0.1.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "martinpython-radar-x402-8dbd399adc",
-   "name": "@martinpython/radar-x402",
-   "fromVersion": "1.3.0",
-   "toVersion": "1.3.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "nickvanzo-hackathon-december-2026-studios-carnival-9cadc99814",
-   "name": "hedera-guardrail-mcp",
-   "fromVersion": "0.1.5",
-   "toVersion": "0.1.5",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "leohoudinisanders-byte-forensics-mcp-0ad9b50b75",
-   "name": "onchain-forensics-mcp",
-   "fromVersion": "1.3.2",
-   "toVersion": "1.3.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "paulieb14-graph-lending-mcp-592d5271e3",
-   "name": "graph-lending-mcp",
-   "fromVersion": "1.0.1",
-   "toVersion": "1.0.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "gblinproject-gblin-treasury-risk-regime-c5d66c608d",
-   "name": "gblinproject/gblin-treasury-risk-regime",
-   "fromVersion": "0.6.6",
-   "toVersion": "0.6.6",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "decentralized-usd-mcp-server-usdd-1ff84f242c",
-   "name": "mcp-server-usdd-test",
-   "fromVersion": "1.0.5",
-   "toVersion": "1.0.5",
-   "fromSeal": "guarded",
-   "toSeal": "guarded"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "holistis-bug-bounty-intelligence-mcp-223cf65af5",
-   "name": "bug-bounty-intelligence-mcp",
-   "fromVersion": "1.2.3",
-   "toVersion": "1.2.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "samuelaguiar12-taxrail-247efcec0a",
-   "name": "taxrail-mcp",
-   "fromVersion": "0.4.0",
-   "toVersion": "0.4.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "gveshk-atlasyield-mcp-2de5afb1a6",
-   "name": "gveshk/atlasyield-mcp",
-   "fromVersion": "0.5.0",
-   "toVersion": "0.5.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "helm-protocol-openttt-mcp-9a3428993f",
-   "name": "@helm-protocol/ttt-mcp",
-   "fromVersion": "0.4.7",
-   "toVersion": "0.4.7",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "justlend-mcp-server-justlend-a4f1b29d1a",
-   "name": "@justlend/mcp-server-justlend",
-   "fromVersion": "1.1.4",
-   "toVersion": "1.1.4",
-   "fromSeal": "guarded",
-   "toSeal": "guarded"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "odatano-odatano-mcp-4c7329b6fc",
-   "name": "@odatano/core-mcp",
-   "fromVersion": "0.9.0",
-   "toVersion": "0.9.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "tickwise-mcp-2fbe335d1e",
-   "name": "@tickwise/mcp",
-   "fromVersion": "0.5.0",
-   "toVersion": "0.5.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "sborxyz-sbor-c582b8b7a8",
-   "name": "sbor-mcp",
-   "fromVersion": "1.4.1",
-   "toVersion": "1.4.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "tatumio-blockchain-mcp-163d46d1c1",
-   "name": "tatumio/blockchain-mcp",
-   "fromVersion": "1.0.5",
-   "toVersion": "1.0.5",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "camelotlabs-frontier-sdk-8f9bede2c8",
-   "name": "@frontierfun/sdk",
-   "fromVersion": "1.2.0",
-   "toVersion": "1.2.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "holistis-3ilm-mcp-4623bf55c3",
-   "name": "3ilm-mcp",
-   "fromVersion": "1.0.2",
-   "toVersion": "1.0.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "ahmadmardeni1-fluid-mcp-server-d5b3032fd8",
-   "name": "fluid-mcp-server",
-   "fromVersion": "2.1.0",
-   "toVersion": "2.1.0",
-   "fromSeal": "guarded",
-   "toSeal": "elevated"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "nuluviumhq-nuluvium-a30992e5e2",
-   "name": "@nuluvium/ai-sdk",
-   "fromVersion": "0.2.0",
-   "toVersion": "0.2.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "pgalyen1987-gate402-mcp-e548236199",
-   "name": "pgalyen1987/gate402-mcp",
-   "fromVersion": "0.8.1",
-   "toVersion": "0.8.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "wedefin-mcp-5f356d3a40",
-   "name": "@wedefin/mcp",
-   "fromVersion": "1.1.0",
-   "toVersion": "1.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "hifriendbot-guessmarket-mcp-29b0e98c6a",
-   "name": "guessmarket-mcp",
-   "fromVersion": "1.3.2",
-   "toVersion": "1.3.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "b2binpay-defi-mcp-7d18241ee5",
-   "name": "@b2binpay/defi-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "new",
-   "id": "staccoverflow-xgas-app-7f2a9ef061",
-   "name": "xgas-mcp",
-   "tier": "executes"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "radar-agentkit-x402-df42b2e894",
-   "name": "radar-agentkit-x402",
-   "fromVersion": "1.0.5",
-   "toVersion": "1.0.5",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "agent-data-api-mcp-c5e1f13af8",
-   "name": "agent-data-api-mcp",
-   "fromVersion": "1.3.0",
-   "toVersion": "1.3.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "nirholas-bnbchain-mcp-7dbbc76f11",
-   "name": "nirholas/bnbchain-mcp",
-   "fromVersion": "1.1.0",
-   "toVersion": "1.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "acarchidi-agentforge-tools-3dbce4f291",
-   "name": "agentforge-tools",
-   "fromVersion": "0.6.0",
-   "toVersion": "0.6.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mavrkofficial-inkonchain-mcp-ad85187849",
-   "name": "inkonchain-mcp",
-   "fromVersion": "1.3.1",
-   "toVersion": "1.3.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "donnywin85-dex-data-mcp-8c5b6129c3",
-   "name": "donnywin85/dex-data-mcp",
-   "fromVersion": "1.7.0",
-   "toVersion": "1.7.0",
-   "fromSeal": "guarded",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "yss787976-ai-agentqubit-v2-0dc8383140",
-   "name": "@aqb-foundation/trade-mcp",
-   "fromVersion": "2.5.0",
-   "toVersion": "2.5.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "bitcompare-mcp-server-ee183367b6",
-   "name": "bitcompare/mcp-server",
-   "fromVersion": "1.2.0",
-   "toVersion": "1.2.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "base-token-guard-mcp-61dd1f7ffa",
-   "name": "base-token-guard-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "persistenceone-bridgekitty-4dad5fd528",
-   "name": "@persistenceone/bridgekitty",
-   "fromVersion": "0.4.3",
-   "toVersion": "0.4.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "duongnq2798-naysayer-1452d580ac",
-   "name": "duongnq2798/naysayer",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "lock-autopsy-3e47cbdeb1",
-   "name": "lock-autopsy",
-   "fromVersion": "0.3.3",
-   "toVersion": "0.3.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "kumbaya-xyz-kumbaya-agent-kit-5c28a48d30",
-   "name": "@kumbaya_xyz/kumbaya-mcp",
-   "fromVersion": "0.2.7",
-   "toVersion": "0.2.7",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "psorinionut-multiversx-sc-mcp-942d4a6848",
-   "name": "multiversx-sc-mcp",
-   "fromVersion": "1.2.3",
-   "toVersion": "1.2.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "prakhar-30-pawtom-swap-c0c127cf52",
-   "name": "@pawtom/mcp",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "sol-token-guard-mcp-93876c3250",
-   "name": "sol-token-guard-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "e2289450629-safeperp-mcp-client-b318eb3291",
-   "name": "safeperp-mcp",
-   "fromVersion": "0.2.0",
-   "toVersion": "0.2.0",
-   "fromSeal": "guarded",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "unitxfi-unitx-mcp-f7ab3c6c1c",
-   "name": "unitx-mcp",
-   "fromVersion": "2.5.0",
-   "toVersion": "2.5.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "x402-oracle-mcp-110d6bb379",
-   "name": "x402-oracle-mcp",
-   "fromVersion": "0.1.1",
-   "toVersion": "0.1.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "quantoracledev-quantoracle-f7930b1436",
-   "name": "quantoracledev/quantoracle",
-   "fromVersion": "2.4.2",
-   "toVersion": "2.4.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "feraterra-elizaos-plugin-feraterra-5f2ccd964a",
-   "name": "@feraterra/plugin-elizaos",
-   "fromVersion": "1.0.2",
-   "toVersion": "1.0.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "chain-token-guard-mcp-76cd2b9f45",
-   "name": "chain-token-guard-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "yummybait-fin-uniswap-tx-builder-mcp-4c8db39eb2",
-   "name": "@yummybait/uniswap-tx-builder-mcp",
-   "fromVersion": "0.4.3",
-   "toVersion": "0.4.3",
-   "fromSeal": "guarded",
-   "toSeal": "elevated"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "satohubai-mcp-8c4e24cbfe",
-   "name": "@satohub/mcp",
-   "fromVersion": "1.0.3",
-   "toVersion": "1.0.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "prakhar-30-poincare-a5d3e628bf",
-   "name": "@poincaretrade/mcp",
-   "fromVersion": "0.1.3",
-   "toVersion": "0.1.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "opacus-xyz-agentboard-dade177e0c",
-   "name": "opacus-kinetic-mcp",
-   "fromVersion": "0.2.5",
-   "toVersion": "0.2.5",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "lakshmikanth-3-herd-breaker-9a7f9a8ada",
-   "name": "herd-breaker-off-chain",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "fyllepo-qubic-mcp-fbde4d216d",
-   "name": "mcp-server-qubic",
-   "fromVersion": "0.4.1",
-   "toVersion": "0.4.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "health-guard-mcp-d5f4b4cc96",
-   "name": "health-guard-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "thryxagi-obsd-launchpad-8ca691f64c",
-   "name": "obsd-launchpad-mcp",
-   "fromVersion": "1.0.7",
-   "toVersion": "1.0.7",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "araxis33-aero-vote-radar-a0d72f7517",
-   "name": "aero-vote-radar",
-   "fromVersion": "0.2.2",
-   "toVersion": "0.2.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "tenzro-tenzro-sdk-typescript-48ca67debf",
-   "name": "tenzro-sdk",
-   "fromVersion": "0.7.0",
-   "toVersion": "0.7.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "univoucher-univoucher-mcp-d132ec19a4",
-   "name": "univoucher-mcp",
-   "fromVersion": "1.5.1",
-   "toVersion": "1.5.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "aave-mcp-ea632e5d72",
-   "name": "@aave/mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "guarded",
-   "toSeal": "guarded"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "clicks-protocol-clicks-protocol-9259e2c912",
-   "name": "clicks-protocol/clicks-protocol",
-   "fromVersion": "0.3.2",
-   "toVersion": "0.3.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "nirholas-lyra-tool-discovery-56765f2bb0",
-   "name": "@nirholas/lyra-tool-discovery",
-   "fromVersion": "0.1.4",
-   "toVersion": "0.1.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "true402-dev-ai-sdk-878962b9a6",
-   "name": "@true402.dev/ai-sdk",
-   "fromVersion": "1.4.4",
-   "toVersion": "1.4.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "aifinpay-skill-221e0d1b7a",
-   "name": "@aifinpay/skill",
-   "fromVersion": "2.17.1",
-   "toVersion": "2.17.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "kychee-com-run402-5c50d9096d",
-   "name": "run402-mcp",
-   "fromVersion": "4.172.1",
-   "toVersion": "4.173.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "chainswarm-chain-insights-48ae6502bd",
-   "name": "chain-insights",
-   "fromVersion": "0.115.2",
-   "toVersion": "0.115.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "fetcher-sh-npm-fetcher-sh-564010e179",
-   "name": "@fetcher-sh/api",
-   "fromVersion": "1.0.1",
-   "toVersion": "1.0.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "usebrainchain-brainchain-mcp-0ee707d3cb",
-   "name": "brainchain-mcp",
-   "fromVersion": "0.28.1",
-   "toVersion": "0.28.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mcp-server-feraterra-5ca3df6645",
-   "name": "mcp-server-feraterra",
-   "fromVersion": "3.9.3",
-   "toVersion": "3.9.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "rhein1-agoragentic-integrations-d3bd1941ce",
-   "name": "rhein1/agoragentic-integrations",
-   "fromVersion": "1.3.6",
-   "toVersion": "1.3.6",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "blockrunai-blockrun-mcp-3231e6444a",
-   "name": "blockrunai/blockrun-mcp",
-   "fromVersion": "0.60.3",
-   "toVersion": "0.60.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "vapi-network-vapi-network-d2f949ed18",
-   "name": "vAPI-Network/vapi-network",
-   "fromVersion": "0.22.1",
-   "toVersion": "0.22.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "1clawai-1claw-sdk-d0ee260fff",
-   "name": "@1claw/sdk",
-   "fromVersion": "0.63.26",
-   "toVersion": "0.63.26",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "priors-agents-priors-2862f932e4",
-   "name": "@priors/mcp",
-   "fromVersion": "0.25.0",
-   "toVersion": "0.25.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "stayfinmatch-skdatalabs-b2b-scrapers-mcp-04c0fd9d77",
-   "name": "skdatalabs-b2b-mcp",
-   "fromVersion": "2.5.0",
-   "toVersion": "2.6.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "alexar76-esim-operator-kit-35175bda31",
-   "name": "@aimarket/esim-rails",
-   "fromVersion": "0.5.1",
-   "toVersion": "0.5.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "kingefman1-cmyk-shield-mcp-7522be46cc",
-   "name": "@caelaralabs/shield-mcp",
-   "fromVersion": "1.7.3",
-   "toVersion": "1.7.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "drew-dot-com-charter-63175d37a1",
-   "name": "charter-mcp",
-   "fromVersion": "0.13.0",
-   "toVersion": "0.14.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "node01-dev-mem-mcp-9b9c2727a7",
-   "name": "mem-mcp",
-   "fromVersion": "1.9.2",
-   "toVersion": "1.9.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "apiguru-app-agent-kit-f501b63698",
-   "name": "apiguru-app/agent-kit",
-   "fromVersion": "1.1.77",
-   "toVersion": "1.1.77",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "sr33j-crowdcode-mcp-682825446c",
-   "name": "crowdcode-mcp",
-   "fromVersion": "0.13.12",
-   "toVersion": "0.13.12",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "2s-io-sdk-c2bfe7a264",
-   "name": "2s-io/sdk",
-   "fromVersion": "1.85.0",
-   "toVersion": "1.85.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "kingefman1-cmyk-caelara-mcp-aa1257cbe8",
-   "name": "@caelaralabs/mcp",
-   "fromVersion": "1.3.5",
-   "toVersion": "1.3.5",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "veniceai-venice-mcp-server-0a078382b5",
-   "name": "@veniceai/mcp-server",
-   "fromVersion": "0.3.2",
-   "toVersion": "0.3.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "xrpl-utilities-xrpl-utilities-mcp-951022b291",
-   "name": "@xrpl-utilities/mcp",
-   "fromVersion": "0.2.247",
-   "toVersion": "0.2.247",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "coreguard-global-coreguard-7ce653bbb3",
-   "name": "@coreguard/agent-commerce",
-   "fromVersion": "0.5.1",
-   "toVersion": "0.5.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "xilo-org-sdk-5d6d51878a",
-   "name": "@xilo-org/sdk",
-   "fromVersion": "0.1.0",
-   "toVersion": "0.1.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "goldmarklabs-crispparse-mcp-dd7b724fdb",
-   "name": "crispparse-mcp",
-   "fromVersion": "1.1.1",
-   "toVersion": "1.1.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "buoy-wallet-3d7edb84e8",
-   "name": "buoy-wallet",
-   "fromVersion": "0.0.14",
-   "toVersion": "0.0.14",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "runtensorgrid-tensorgrid-6ceafa66f0",
-   "name": "tensorgrid-mcp",
-   "fromVersion": "0.23.2",
-   "toVersion": "0.23.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "wowok-ai-agent-71033e415a",
-   "name": "@wowok/agent-mcp",
-   "fromVersion": "3.5.6",
-   "toVersion": "3.5.6",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "turnstiles-mcp-66fe4ce5e4",
-   "name": "turnstiles-mcp",
-   "fromVersion": "1.0.2",
-   "toVersion": "1.0.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "moonbeam-foundation-moonbeam-sdk-82f2238215",
-   "name": "@moonbeam-foundation/sdk",
-   "fromVersion": "0.13.11",
-   "toVersion": "0.13.12",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "ronin93-grindfree-agent-security-655271ea36",
-   "name": "@grindfree/agent-security-mcp",
-   "fromVersion": "0.14.0",
-   "toVersion": "0.14.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "dexter-dao-dexter-mcp-b6c47481ce",
-   "name": "@dexterai/x402-core",
-   "fromVersion": "1.5.2",
-   "toVersion": "1.5.2",
-   "fromSeal": "elevated",
-   "toSeal": "elevated"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "minia2auk-minia2a-mcp-4a17e83fce",
-   "name": "minia2auk/minia2a-mcp",
-   "fromVersion": "1.2.20",
-   "toVersion": "1.2.20",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "gadgethumans-dev-api-hub-d717a971f6",
-   "name": "gadgethumans-mcp",
-   "fromVersion": "1.2.4",
-   "toVersion": "1.2.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "jjanisheck-botvisibility-a55ed7ae7b",
-   "name": "botvisibility",
-   "fromVersion": "3.0.0",
-   "toVersion": "3.0.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "vana-com-vana-cli-db94068ce1",
-   "name": "vana-cli",
-   "fromVersion": "0.53.0",
-   "toVersion": "0.53.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "toll402-toll402-18707462f5",
-   "name": "toll402-mcp",
-   "fromVersion": "0.4.0",
-   "toVersion": "0.4.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "pieterjooste-agent-mediate-010b94c730",
-   "name": "@agent-mediate/mcp",
-   "fromVersion": "0.3.0",
-   "toVersion": "0.3.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "mcpgarden-api-42592c776b",
-   "name": "mcpgarden-api",
-   "fromVersion": "0.5.7",
-   "toVersion": "0.5.7",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "break-rocks-break-rocks-cli-1550fe4523",
-   "name": "breakrocks",
-   "fromVersion": "0.59.0",
-   "toVersion": "0.59.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "switch402-mcp-ed336b1d05",
-   "name": "switch402-mcp",
-   "fromVersion": "0.3.1",
-   "toVersion": "0.3.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "exactjsondev-exactjson-f0b95574df",
-   "name": "exactjson-mcp",
-   "fromVersion": "2.0.3",
-   "toVersion": "2.0.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "agentsearchhq-agentsearch-mcp-3e4a4f8c19",
-   "name": "@agentsearchhq/agentsearch-mcp",
-   "fromVersion": "1.9.1",
-   "toVersion": "1.9.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "nutshell2000-agent-data-tools-31c45ac2c1",
-   "name": "nutshell2000/agent-data-tools",
-   "fromVersion": "1.5.4",
-   "toVersion": "1.5.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "forgesworn-402-mcp-1dca2f6ad8",
-   "name": "402-mcp",
-   "fromVersion": "4.6.0",
-   "toVersion": "4.6.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "vaaya-ai-vaaya-mcp-247d6a7c52",
-   "name": "@vaaya/mcp",
-   "fromVersion": "0.8.4",
-   "toVersion": "0.8.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "founden-bot-peoplesearch-mcp-e1392000c3",
-   "name": "peoplesearch-mcp",
-   "fromVersion": "1.9.4",
-   "toVersion": "1.9.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "agenticfinancegraph-agentic-finance-graph-mcp-081e5099c1",
-   "name": "agentic-finance-graph",
-   "fromVersion": "0.3.14",
-   "toVersion": "0.3.14",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "clicloud-app-cli-8642a996ca",
-   "name": "@clicloud-app/mcp",
-   "fromVersion": "1.3.11",
-   "toVersion": "1.3.11",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "kjgueye-netintel-mcp-64e849fc35",
-   "name": "netintel-mcp",
-   "fromVersion": "1.1.73",
-   "toVersion": "1.1.73",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "backtrackco-tenjin-agent-17d8e19c2b",
-   "name": "tenjin-cli",
-   "fromVersion": "0.1.0-alpha.39",
-   "toVersion": "0.1.0-alpha.38",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "tornedahl-opennotary-mcp-faf03af58d",
-   "name": "opennotary-mcp",
-   "fromVersion": "1.3.3",
-   "toVersion": "1.3.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "fiderail-fiderail-1ceaca544d",
-   "name": "@fiderail/mcp",
-   "fromVersion": "2.4.5",
-   "toVersion": "2.4.5",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "degreesign-ds-mcp-b55469c70d",
-   "name": "@degreesign/mcp",
-   "fromVersion": "0.3.3",
-   "toVersion": "0.3.3",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "spendctl-mcp-server-977da9b427",
-   "name": "@spendctl/mcp-server",
-   "fromVersion": "0.13.1",
-   "toVersion": "0.13.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "dms1979-ingravity-security-e43e5e790a",
-   "name": "ingravity-security",
-   "fromVersion": "1.3.8",
-   "toVersion": "1.3.8",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "relsun369-dev-reltime-mcp-22800c62b1",
-   "name": "@rel-time/mcp-server",
-   "fromVersion": "3.0.3",
-   "toVersion": "3.0.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "sarmadahsan-paidfor-index-478f9c01f5",
-   "name": "@paidfor/mcp",
-   "fromVersion": "0.7.8",
-   "toVersion": "0.7.8",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "radarbg-radar-ai-cli-a060ea955d",
-   "name": "@martinpython/radar-ai",
-   "fromVersion": "1.5.2",
-   "toVersion": "1.5.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "celo-org-cpay-69113ecb92",
-   "name": "@celo/buy",
-   "fromVersion": "0.8.10",
-   "toVersion": "0.8.10",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "last-price-ai-last-price-ec561acf32",
-   "name": "@last-price/tools-mcp",
-   "fromVersion": "0.7.5",
-   "toVersion": "0.7.5",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "danielamodu-fuse-106a25e3f7",
-   "name": "fuse-agent",
-   "fromVersion": "0.2.1",
-   "toVersion": "0.2.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "blockparty-global-1s-mcp-2e187557d6",
-   "name": "blockparty-global/1s-mcp",
-   "fromVersion": "5.25.1",
-   "toVersion": "5.25.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "ccheez34-agent-referee-mcp-07686c49cd",
-   "name": "agent-referee-mcp",
-   "fromVersion": "0.8.5",
-   "toVersion": "0.8.5",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "souq-mcp-cf10c79286",
-   "name": "souq-mcp",
-   "fromVersion": "0.3.0",
-   "toVersion": "0.3.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "selat-ai-selat-cli-67c59d6c19",
-   "name": "@selat-ai/selat-cli",
-   "fromVersion": "0.17.19",
-   "toVersion": "0.17.19",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "ericchengech-xynaptic-catalog-9f1273dcab",
-   "name": "ericchengech/xynaptic-catalog",
-   "fromVersion": "1.3.21",
-   "toVersion": "1.3.21",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "agentsla-agentsla-sdk-83c1446cb5",
-   "name": "agentsla",
-   "fromVersion": "2.4.0",
-   "toVersion": "2.4.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "agoragentic-agoragentic-integrations-ad7c3cb7fa",
-   "name": "agoragentic",
-   "fromVersion": "1.7.6",
-   "toVersion": "1.7.6",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "romudille-bit-agentpay-0c1960986e",
-   "name": "@romudille/agentpay-mcp",
-   "fromVersion": "2.9.5",
-   "toVersion": "2.9.6",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "meanusarcanus-mcp-technical-verification-86b44b90c0",
-   "name": "mcp-technical-verification",
-   "fromVersion": "1.0.5",
-   "toVersion": "1.0.5",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "copay-mcp-d8bd698c18",
-   "name": "copay-mcp",
-   "fromVersion": "0.1.6",
-   "toVersion": "0.1.6",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "justhandledlabs-justhandled-agent-client-f2a0688386",
-   "name": "@justhandledlabs/agent-client",
-   "fromVersion": "0.11.1",
-   "toVersion": "0.11.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "massnerder-x402-scraper-mcp-3817a32ecb",
-   "name": "@massnerder/x402-scraper-mcp",
-   "fromVersion": "2.0.1",
-   "toVersion": "2.0.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "x402-scan-mcp-64c6b00f94",
-   "name": "x402-scan-mcp",
-   "fromVersion": "0.0.8",
-   "toVersion": "0.0.8",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "tereno-xyz-tereno-mcp-97d3c36e12",
-   "name": "tereno-mcp",
-   "fromVersion": "0.2.2",
-   "toVersion": "0.2.2",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "rooz21-x402-90b958161e",
-   "name": "@agentutility/mcp-browser-workflow",
-   "fromVersion": "0.1.3",
-   "toVersion": "0.1.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "lory97-tag-per-track-mcp-12045c8019",
-   "name": "tag-per-track-mcp",
-   "fromVersion": "1.8.1",
-   "toVersion": "1.8.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "autonomo-mcp-dc097d28dc",
-   "name": "autonomo-mcp",
-   "fromVersion": "0.1.7",
-   "toVersion": "0.1.7",
-   "fromSeal": "guarded",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "gaurav281290-agenthire-client-4516a38e6f",
-   "name": "agenthire",
-   "fromVersion": "0.4.1",
-   "toVersion": "0.4.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "xenarch-ai-xenarch-mcp-b107007682",
-   "name": "@xenarch/agent-mcp",
-   "fromVersion": "1.4.1",
-   "toVersion": "1.4.1",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "glibey-onchain-signals-6dfabe245f",
-   "name": "onchain-signals-mcp",
-   "fromVersion": "0.4.2",
-   "toVersion": "0.4.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "new",
-   "id": "forgemeshlabs-aso-audit-mcp-33626821c6",
-   "name": "@forgemeshlabs/aso-audit-mcp",
-   "tier": "payment"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "zkproofport-proofport-ai-5462c7dfce",
-   "name": "zkproofport/proofport-ai",
-   "fromVersion": "0.4.1",
-   "toVersion": "0.4.1",
-   "fromSeal": "guarded",
-   "toSeal": "guarded"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "har50-ngtchain-mcp-f9e16907ef",
-   "name": "@ngtchain/mcp",
-   "fromVersion": "1.7.4",
-   "toVersion": "1.7.4",
-   "fromSeal": "high",
-   "toSeal": "high"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "telegraphprotocol-telegraph-mcp-db4227b1d6",
-   "name": "@telegraphprotocol/telegraph-protocol-mcp",
-   "fromVersion": "2.4.3",
-   "toVersion": "2.4.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "minia2auk-minia2a-skill-8237e6d9e0",
-   "name": "minia2a-skill",
-   "fromVersion": "1.3.16",
-   "toVersion": "1.3.16",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "metamynd-agentsafe-guard-7d903f149d",
-   "name": "@metamynd/agentsafe-mcp-guard",
-   "fromVersion": "0.35.3",
-   "toVersion": "0.35.3",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "specstream-specstream-tools-fb1d6fcd80",
-   "name": "@specstream/langchain",
-   "fromVersion": "0.4.5",
-   "toVersion": "0.2.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "founden-bot-peoplesearch-js-943c113d54",
-   "name": "peoplesearch",
-   "fromVersion": "1.2.4",
-   "toVersion": "1.2.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "red-center-studio-agent-tollbooth-402-c6d6e3dd41",
-   "name": "Red-Center-Studio/agent-tollbooth-402",
-   "fromVersion": "1.4.1",
-   "toVersion": "1.4.1",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-21T19:06:27.753Z",
-   "type": "changed",
-   "id": "app-teck-agent-firewall-mcp-cbb79f7082",
-   "name": "App-Teck/agent-firewall-mcp",
-   "fromVersion": "0.1.4",
-   "toVersion": "0.1.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
   }
  ],
- "updatedAt": "2026-12-30T17:05:09.256Z"
+ "updatedAt": "2026-12-31T17:17:36.483Z"
 }
