@@ -1,36 +1,36 @@
 {
- "generatedAt": "2026-12-31T17:17:36.483Z",
+ "generatedAt": "2027-01-01T17:31:49.570Z",
  "schedule": "daily via .github/workflows/mcp-fiscal-daily.yml (runs on the default branch after merge)",
  "honesty": "Discovery is not inspection. Pending servers have no seal and unknown custody. Seals come from an automated evidence scan of README/docs (guarded = docs claim an affirmative typed control; unknown control never sustains guarded) plus a few human inspections; neither is a code audit.",
  "sources": [
   {
    "kind": "official-registry",
    "label": "Official MCP Registry",
-   "queriedAt": "2026-12-31T17:17:36.483Z",
-   "found": 2284,
-   "kept": 1693,
+   "queriedAt": "2027-01-01T17:31:49.570Z",
+   "found": 2302,
+   "kept": 1709,
    "error": null
   },
   {
    "kind": "npm",
    "label": "npm registry",
-   "queriedAt": "2026-12-31T17:17:36.483Z",
-   "found": 3746,
-   "kept": 3284,
+   "queriedAt": "2027-01-01T17:31:49.570Z",
+   "found": 3749,
+   "kept": 3289,
    "error": null
   },
   {
    "kind": "github",
    "label": "GitHub repository search",
-   "queriedAt": "2026-12-31T17:17:36.483Z",
-   "found": 1356,
-   "kept": 1350,
+   "queriedAt": "2027-01-01T17:31:49.570Z",
+   "found": 1362,
+   "kept": 1356,
    "error": null
   },
   {
    "kind": "crates.io",
    "label": "crates.io (Rust)",
-   "queriedAt": "2026-12-31T17:17:36.483Z",
+   "queriedAt": "2027-01-01T17:31:49.570Z",
    "found": 204,
    "kept": 68,
    "error": null
@@ -38,7 +38,7 @@
   {
    "kind": "awesome-lists",
    "label": "Awesome MCP lists (punkpeye, hive-intel, metatool-ai, wong2, appcypher)",
-   "queriedAt": "2026-12-31T17:17:36.483Z",
+   "queriedAt": "2027-01-01T17:31:49.570Z",
    "found": 653,
    "kept": 653,
    "error": null
@@ -46,7 +46,7 @@
   {
    "kind": "pypi",
    "label": "PyPI recent releases (name-filtered)",
-   "queriedAt": "2026-12-31T17:17:36.483Z",
+   "queriedAt": "2027-01-01T17:31:49.570Z",
    "found": 0,
    "kept": 0,
    "error": null
@@ -54,26 +54,26 @@
   {
    "kind": "curated-universe",
    "label": "Curated universe seed (807 deduped, evidence-scanned)",
-   "queriedAt": "2026-12-31T17:17:36.483Z",
+   "queriedAt": "2027-01-01T17:31:49.570Z",
    "found": 807,
    "kept": 807,
    "error": null
   }
  ],
  "coverage": {
-  "total": 4869,
+  "total": 4896,
   "inspected": 355,
-  "discovered": 4514,
-  "executes": 1225,
-  "custody": 67,
-  "payment": 2232,
-  "adjacent": 1345,
-  "missing": 388,
+  "discovered": 4541,
+  "executes": 1235,
+  "custody": 68,
+  "payment": 2233,
+  "adjacent": 1360,
+  "missing": 409,
   "seals": {
    "guarded": 44,
    "elevated": 55,
    "high": 256,
-   "pending": 4514
+   "pending": 4541
   },
   "controlTypes": {
    "human-approval": 28,
@@ -95,85 +95,103 @@
   "spendLimitDocumentedAmongInspected": 0,
   "networks": {
    "aptos": 3,
-   "arbitrum": 131,
+   "arbitrum": 127,
    "avalanche": 3,
-   "base": 422,
-   "bitcoin": 361,
-   "bnb-chain": 91,
+   "base": 419,
+   "bitcoin": 362,
+   "bnb-chain": 92,
    "cardano": 1,
    "cosmos": 1,
-   "ethereum": 663,
+   "ethereum": 668,
    "exchange-account": 225,
-   "hyperliquid": 354,
+   "hyperliquid": 360,
    "multichain": 36,
    "near": 1,
    "offchain-payment": 462,
    "optimism": 3,
-   "polygon": 119,
-   "solana": 959,
+   "polygon": 117,
+   "solana": 966,
    "sui": 8,
-   "tron": 51,
+   "tron": 56,
    "unknown": 255,
    "xrp": 35
   },
   "categories": {
    "bridge": 23,
    "defi": 37,
-   "dex": 306,
+   "dex": 307,
    "exchange": 168,
    "infra": 1,
-   "other": 675,
-   "payments": 2483,
+   "other": 681,
+   "payments": 2484,
    "stake": 14,
    "swap": 120,
-   "trading": 626,
-   "wallet": 381,
+   "trading": 636,
+   "wallet": 390,
    "yield": 35
   }
  },
  "recentChanges": [
   {
-   "at": "2026-12-31T17:17:36.483Z",
-   "type": "changed",
-   "id": "hifriendbot-agentwallet-mcp-93e535ccf4",
-   "name": "hifriendbot/agentwallet-mcp",
-   "fromVersion": "1.14.48",
-   "toVersion": "1.14.49",
-   "fromSeal": "guarded",
-   "toSeal": "guarded"
+   "at": "2027-01-01T17:31:49.570Z",
+   "type": "new",
+   "id": "com-2aml-wallet-screening-5e894a0f19",
+   "name": "2AML Wallet Screening",
+   "tier": "adjacent"
   },
   {
-   "at": "2026-12-31T17:17:36.483Z",
-   "type": "changed",
-   "id": "nirholas-ethereum-wallet-toolkit-6e456d029b",
-   "name": "nirholas/ethereum-wallet-toolkit",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
-   "fromSeal": "high",
-   "toSeal": "high"
+   "at": "2027-01-01T17:31:49.570Z",
+   "type": "new",
+   "id": "com-iraniwallet-rates-9d0bfac5c8",
+   "name": "IraniWallet Rates",
+   "tier": "executes"
   },
   {
-   "at": "2026-12-31T17:17:36.483Z",
+   "at": "2027-01-01T17:31:49.570Z",
+   "type": "new",
+   "id": "eu-walletwerk-walletwerk-0d1c86866e",
+   "name": "WalletWerk MCP Server",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2027-01-01T17:31:49.570Z",
+   "type": "new",
+   "id": "aeronnetwork-aeron-wallet-adee1c2876",
+   "name": "@aeronnetwork/wallet",
+   "tier": "custody"
+  },
+  {
+   "at": "2027-01-01T17:31:49.570Z",
    "type": "changed",
-   "id": "starl3xx-wallet-to-social-d44bd56d33",
-   "name": "starl3xx/wallet-to-social",
-   "fromVersion": "1.4.1",
-   "toVersion": "1.4.1",
+   "id": "blixtrade-multichain-wallet-tracker-321fe2ed49",
+   "name": "blixtrade/multichain-wallet-tracker",
+   "fromVersion": "1.0.1",
+   "toVersion": "1.0.1",
    "fromSeal": "pending",
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-31T17:17:36.483Z",
+   "at": "2027-01-01T17:31:49.570Z",
    "type": "changed",
    "id": "saver-solana-solsaver-sdk-6bc815ad8d",
    "name": "SAVER-Solana/solsaver-sdk",
-   "fromVersion": "0.24.0",
-   "toVersion": "0.25.0",
+   "fromVersion": "0.25.0",
+   "toVersion": "0.26.0",
    "fromSeal": "pending",
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-31T17:17:36.483Z",
+   "at": "2027-01-01T17:31:49.570Z",
+   "type": "changed",
+   "id": "pfeilisolana-scry-mcp-1b352e3203",
+   "name": "pfeilisolana/scry-mcp",
+   "fromVersion": "0.1.0",
+   "toVersion": "0.1.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2027-01-01T17:31:49.570Z",
    "type": "changed",
    "id": "xgbtxy-solana-perps-funding-guard-b6bd7e6ffa",
    "name": "xgbtxy/solana-perps-funding-guard",
@@ -183,34 +201,54 @@
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-31T17:17:36.483Z",
-   "type": "new",
+   "at": "2027-01-01T17:31:49.570Z",
+   "type": "changed",
    "id": "paulgeller39-cell-lanova-mcp-server-f3c8f92664",
    "name": "LanovaCrypto",
-   "tier": "adjacent"
-  },
-  {
-   "at": "2026-12-31T17:17:36.483Z",
-   "type": "changed",
-   "id": "dev-workers-angu-duel-meridian-402-crypto-55b63ba561",
-   "name": "Meridian-402 Crypto & DeFi MCP",
    "fromVersion": "1.1.0",
-   "toVersion": "1.9.4",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-31T17:17:36.483Z",
-   "type": "changed",
-   "id": "cryptopatrol-info-cryptopatrol-mcp-dcb6df8424",
-   "name": "CryptoPatrol",
-   "fromVersion": "1.2.1",
    "toVersion": "1.4.0",
    "fromSeal": "pending",
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-31T17:17:36.483Z",
+   "at": "2027-01-01T17:31:49.570Z",
+   "type": "changed",
+   "id": "com-richteg-crypto-f2592750e5",
+   "name": "RICHTEG Crypto (token prices by symbol or address, on-chain)",
+   "fromVersion": "0.5.4",
+   "toVersion": "0.5.5",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2027-01-01T17:31:49.570Z",
+   "type": "changed",
+   "id": "dev-workers-angu-duel-meridian-402-crypto-55b63ba561",
+   "name": "Meridian-402 Crypto & DeFi MCP",
+   "fromVersion": "1.9.4",
+   "toVersion": "1.9.19",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2027-01-01T17:31:49.570Z",
+   "type": "changed",
+   "id": "cryptopatrol-info-cryptopatrol-mcp-dcb6df8424",
+   "name": "CryptoPatrol",
+   "fromVersion": "1.4.0",
+   "toVersion": "1.5.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2027-01-01T17:31:49.570Z",
+   "type": "new",
+   "id": "io-cryptoslam-mcp-0467bee03f",
+   "name": "CryptoSlam",
+   "tier": "adjacent"
+  },
+  {
+   "at": "2027-01-01T17:31:49.570Z",
    "type": "changed",
    "id": "algovaultlabs-crypto-quant-signal-mcp-dd7a9d1cb0",
    "name": "algovaultlabs/crypto-quant-signal-mcp",
@@ -220,45 +258,34 @@
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-31T17:17:36.483Z",
-   "type": "new",
-   "id": "kai6iu-sec-edgar-crypto-finance-mcp-b00a1b3531",
-   "name": "SEC EDGAR XBRL, Crypto Arbitrage & ECB FX MCP",
-   "tier": "adjacent"
-  },
-  {
-   "at": "2026-12-31T17:17:36.483Z",
-   "type": "new",
-   "id": "io-github-sajjawalee-crypto-exchange-license-checker-a863b93f4d",
-   "name": "Crypto Exchange License & Warning Checker",
-   "tier": "adjacent"
-  },
-  {
-   "at": "2026-12-31T17:17:36.483Z",
-   "type": "new",
-   "id": "io-github-sajjawalee-crypto-phishing-sanctions-checker-2dff37dc69",
-   "name": "Crypto Phishing & Sanctions Checker",
-   "tier": "adjacent"
-  },
-  {
-   "at": "2026-12-31T17:17:36.483Z",
+   "at": "2027-01-01T17:31:49.570Z",
    "type": "changed",
-   "id": "org-kcbsolutions-crypto-cost-basis-d05e5a0581",
-   "name": "ChainIQ Crypto Tax, Cost Basis CSV & IRS Form 8949 (x402)",
-   "fromVersion": "1.11.0",
-   "toVersion": "1.12.0",
+   "id": "jegoba90-cryptocapi-mcp-c56c92fead",
+   "name": "@cryptocapi/mcp",
+   "fromVersion": "1.0.5",
+   "toVersion": "1.0.6",
    "fromSeal": "pending",
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-31T17:17:36.483Z",
+   "at": "2027-01-01T17:31:49.570Z",
+   "type": "changed",
+   "id": "turnazeynep081-mcp-crypto-fee-calculator-3c4b744dd5",
+   "name": "Crypto Fee Calculator",
+   "fromVersion": "1.0.0",
+   "toVersion": "1.0.0",
+   "fromSeal": "pending",
+   "toSeal": "pending"
+  },
+  {
+   "at": "2027-01-01T17:31:49.570Z",
    "type": "new",
-   "id": "com-cratpay-x402-payments-price-check-2ca2d35d28",
-   "name": "Find paid APIs and read any 402 price: x402, MPP, L402",
+   "id": "kbogseth-chainiq-crypto-tax-mcp-89fb89a749",
+   "name": "ChainIQ Crypto Tax, Cost Basis CSV & IRS Form 8949 (x402)",
    "tier": "payment"
   },
   {
-   "at": "2026-12-31T17:17:36.483Z",
+   "at": "2027-01-01T17:31:49.570Z",
    "type": "changed",
    "id": "base-buzz-paystage-8bab0c966b",
    "name": "@paystage/mcp",
@@ -268,43 +295,19 @@
    "toSeal": "pending"
   },
   {
-   "at": "2026-12-31T17:17:36.483Z",
+   "at": "2027-01-01T17:31:49.570Z",
+   "type": "new",
+   "id": "tech-freedompayments-payments-dadbaa9139",
+   "name": "FreedomPayments",
+   "tier": "payment"
+  },
+  {
+   "at": "2027-01-01T17:31:49.570Z",
    "type": "changed",
-   "id": "dextradingapp-dextrading-mcp-4bfe294b05",
-   "name": "DexTradingApp/dextrading-mcp",
-   "fromVersion": null,
-   "toVersion": "1.4.0",
-   "fromSeal": "pending",
-   "toSeal": "pending"
-  },
-  {
-   "at": "2026-12-31T17:17:36.483Z",
-   "type": "new",
-   "id": "com-gourdtrading-forum-a764204954",
-   "name": "Muse 匿名论坛",
-   "tier": "adjacent"
-  },
-  {
-   "at": "2026-12-31T17:17:36.483Z",
-   "type": "new",
-   "id": "com-hyperdash-hyperliquid-trading-c1c1d4b2a7",
-   "name": "Hyperliquid Trading MCP Server by Hyperdash",
-   "tier": "executes"
-  },
-  {
-   "at": "2026-12-31T17:17:36.483Z",
-   "type": "new",
-   "id": "com-pruviq-trading-strategy-backtest-results-211ca47b2f",
-   "name": "PRUVIQ: test a trading rule on past prices",
-   "tier": "executes"
-  },
-  {
-   "at": "2026-12-31T17:17:36.483Z",
-   "type": "changed",
-   "id": "synccode2017-syncedge-defi-mcp-91e03598fc",
-   "name": "syncedge-defi-mcp",
-   "fromVersion": "1.0.0",
-   "toVersion": "1.0.0",
+   "id": "btb-finance-btbfrontend-b1bc6d4165",
+   "name": "btb-finance/BTBFrontend",
+   "fromVersion": "1.2.1",
+   "toVersion": "1.2.3",
    "fromSeal": "pending",
    "toSeal": "pending"
   }
@@ -376,7 +379,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "16208a163d"
   },
@@ -446,7 +449,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "7e291d3326"
   },
@@ -513,7 +516,7 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "5cf6bfa4d6"
   },
@@ -581,9 +584,83 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "5cc9989d26"
+  },
+  {
+   "name": "Solana Agent Kit MCP adapter",
+   "maker": "SendAI",
+   "description": "Wallet implementation chosen by builder; documented setup uses private key. Broad action surface through Agent Kit plugins.",
+   "registryName": null,
+   "repo": "sendaifun/solana-agent-kit",
+   "packageName": "@solana-agent-kit/adapter-mcp",
+   "version": "2.0.7",
+   "website": "https://github.com/sendaifun/solana-agent-kit/tree/v2/packages/adapter-mcp",
+   "updatedAt": "2025-07-24T20:49:00.376Z",
+   "tier": "executes",
+   "category": "wallet",
+   "networks": [
+    "solana"
+   ],
+   "actions": [],
+   "sources": [
+    {
+     "kind": "npm",
+     "url": "https://www.npmjs.com/package/@solana-agent-kit/adapter-mcp"
+    },
+    {
+     "kind": "awesome:metatool-ai",
+     "url": "https://github.com/sendaifun/solana-agent-kit/tree/main/examples/agent-kit-mcp-server"
+    },
+    {
+     "kind": "inspection-source",
+     "url": "https://docs.sendai.fun/llms-full.txt"
+    }
+   ],
+   "controlTypes": [
+    "unknown"
+   ],
+   "id": "sendaifun-solana-agent-kit-aa9460a4da",
+   "stars": null,
+   "status": "inspected",
+   "seal": "high",
+   "inspection": {
+    "category": "wallet",
+    "checkedAt": "2026-12-18",
+    "custody": {
+     "en": "Wallet implementation chosen by builder; documented setup uses private key",
+     "pt": "Carteira escolhida por quem monta; setup documentado usa chave privada"
+    },
+    "depth": 86,
+    "guardrail": {
+     "en": "No documented spend limit or value approval found",
+     "pt": "Sem limite de gasto ou aprovação por valor documentados"
+    },
+    "id": "solana-agent-kit-mcp",
+    "maker": "SendAI",
+    "name": "Solana Agent Kit MCP adapter",
+    "networks": [
+     "solana"
+    ],
+    "rawPrivateKey": true,
+    "seal": "high",
+    "signing": {
+     "en": "Broad action surface through Agent Kit plugins",
+     "pt": "Superfície ampla de ações pelos plugins do Agent Kit"
+    },
+    "source": "https://docs.sendai.fun/llms-full.txt",
+    "spendLimitDocumented": false,
+    "verdict": {
+     "en": "Powerful and dangerous without an external policy layer.",
+     "pt": "Poderoso e perigoso sem uma camada externa de política."
+    },
+    "kind": "human"
+   },
+   "firstSeenAt": "2026-12-18T23:57:32.695Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
+   "missingSince": null,
+   "fingerprint": "be5f05e0fc"
   },
   {
    "name": "SendAI solana-mcp",
@@ -646,78 +723,9 @@
     "kind": "human"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "3f7c23e8ed"
-  },
-  {
-   "name": "Solana Agent Kit MCP adapter",
-   "maker": "SendAI",
-   "description": "Wallet implementation chosen by builder; documented setup uses private key. Broad action surface through Agent Kit plugins.",
-   "registryName": null,
-   "repo": "sendaifun/solana-agent-kit",
-   "packageName": null,
-   "version": null,
-   "website": "https://github.com/sendaifun/solana-agent-kit/tree/main/examples/agent-kit-mcp-server",
-   "updatedAt": null,
-   "tier": "executes",
-   "category": "wallet",
-   "networks": [
-    "solana"
-   ],
-   "actions": [],
-   "sources": [
-    {
-     "kind": "awesome:metatool-ai",
-     "url": "https://github.com/sendaifun/solana-agent-kit/tree/main/examples/agent-kit-mcp-server"
-    },
-    {
-     "kind": "inspection-source",
-     "url": "https://docs.sendai.fun/llms-full.txt"
-    }
-   ],
-   "controlTypes": [
-    "unknown"
-   ],
-   "id": "sendaifun-solana-agent-kit-aa9460a4da",
-   "status": "inspected",
-   "seal": "high",
-   "inspection": {
-    "category": "wallet",
-    "checkedAt": "2026-12-18",
-    "custody": {
-     "en": "Wallet implementation chosen by builder; documented setup uses private key",
-     "pt": "Carteira escolhida por quem monta; setup documentado usa chave privada"
-    },
-    "depth": 86,
-    "guardrail": {
-     "en": "No documented spend limit or value approval found",
-     "pt": "Sem limite de gasto ou aprovação por valor documentados"
-    },
-    "id": "solana-agent-kit-mcp",
-    "maker": "SendAI",
-    "name": "Solana Agent Kit MCP adapter",
-    "networks": [
-     "solana"
-    ],
-    "rawPrivateKey": true,
-    "seal": "high",
-    "signing": {
-     "en": "Broad action surface through Agent Kit plugins",
-     "pt": "Superfície ampla de ações pelos plugins do Agent Kit"
-    },
-    "source": "https://docs.sendai.fun/llms-full.txt",
-    "spendLimitDocumented": false,
-    "verdict": {
-     "en": "Powerful and dangerous without an external policy layer.",
-     "pt": "Poderoso e perigoso sem uma camada externa de política."
-    },
-    "kind": "human"
-   },
-   "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
-   "missingSince": null,
-   "fingerprint": "006491ef91"
   },
   {
    "name": "@quidli/connect-mcp",
@@ -726,9 +734,9 @@
    "registryName": null,
    "repo": "quidli/connect-mcp",
    "packageName": "@quidli/connect-mcp",
-   "version": "0.6.74",
+   "version": "0.6.76",
    "website": "https://connect.quidli.xyz",
-   "updatedAt": "2026-12-31T11:09:45.839Z",
+   "updatedAt": "2027-01-01T10:22:11.703Z",
    "tier": "executes",
    "category": "payments",
    "networks": [
@@ -772,9 +780,9 @@
     "guardSnippet": null
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
-   "fingerprint": "e58bf0b255"
+   "fingerprint": "e3f54a4bd9"
   },
   {
    "name": "hifriendbot/agentwallet-mcp",
@@ -844,7 +852,7 @@
     "guardSnippet": "a spend policy that approval is sent under the payment's own reservation, made before the approval is broadcast, so the pair is one ledger line and nothing is broadcast for a payment the budget refuses, since 1.14.17). An `upto`"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "9676b5f2eb"
   },
@@ -901,7 +909,7 @@
     "guardSnippet": "coin's picture never breaks when the original disappears. ## Safety model - **Prepare, never sign.** Every money tool creates an *intent* and shows a card. Signing happens only through `c"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "55ab91e401"
   },
@@ -956,7 +964,7 @@
     "guardSnippet": ", or fitness for any purpose. **ALWAYS:** - Audit the code yourself before any use - Use hardware wallets for significant funds - Understand that vanity address generation has inherent risks - Generate ke"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "1390149c8f"
   },
@@ -1018,7 +1026,7 @@
     "guardSnippet": null
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "f786695fcb"
   },
@@ -1070,7 +1078,7 @@
     "guardSnippet": "x402 v2 seller + the official facilitator over a # simulated Base USDC ledger (real signatures, no funds) npm run test:smoke # live: boots against the real Bazaar and asserts the"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "1232b3d6eb"
   },
@@ -1135,7 +1143,7 @@
     "guardSnippet": "Your agent gets an API key, never a private key, and every action is checked against the spending limits, allowlist and testnet-only rules you set in [OpenClawCash](https://openclawcash.com) be"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "c14cc21539"
   },
@@ -1189,7 +1197,7 @@
     "guardSnippet": "transaction fields (to, value, gasLimit, etc.) | | `sign-unsigned-hex` | Sign a pre-built unsigned transaction hex | | `sign-typed-data` | Sign an EIP-712 typed-data message (the x402 gasless path — e"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "0008b83d66"
   },
@@ -1260,7 +1268,7 @@
     "guardSnippet": null
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "23a2640d6d"
   },
@@ -1315,7 +1323,7 @@
     "guardSnippet": "wn Fere wallets, always after you confirm. ### Do I need API keys or a private key? No. You sign in to Fere once through OAuth in your browser. The plugin stores no keys or secrets. ###"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "1742e227e1"
   },
@@ -1376,7 +1384,7 @@
     "guardSnippet": "const fw = await viper.simulateTx({ transaction: unsignedTxBase64, maxSolOut: 0.5 }); // never sign when fw.verdict === \"BLOCK\" const b = await viper.basePreflight({ address: \"0x940181a94A3"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "76e6ee1892"
   },
@@ -1430,7 +1438,7 @@
     "guardSnippet": "agent wallet to a legally registered corporate entity with defined liability coverage and per-transaction limits. 4. **Machine Discovery & Self-Describing Agents:** Complete `llms.txt`, `/.well-known/a"
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "9070bab260"
   },
@@ -1483,7 +1491,7 @@
     "guardSnippet": null
    },
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "missingSince": null,
    "fingerprint": "44f2da86f2"
   },
@@ -1511,7 +1519,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "curated": true,
    "popularity": 406,
    "controlTypes": [
@@ -1558,7 +1566,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "curated": true,
    "popularity": 1911,
    "controlTypes": [
@@ -1605,7 +1613,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "curated": true,
    "popularity": 530,
    "controlTypes": [
@@ -1652,7 +1660,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "curated": true,
    "popularity": 286,
    "controlTypes": [
@@ -1708,7 +1716,7 @@
     }
    ],
    "firstSeenAt": "2026-12-18T23:57:32.695Z",
-   "lastSeenAt": "2026-12-31T17:17:36.483Z",
+   "lastSeenAt": "2027-01-01T17:31:49.570Z",
    "curated": true,
    "popularity": 2109,
    "controlTypes": [
